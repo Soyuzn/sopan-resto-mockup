@@ -72,7 +72,13 @@ export function validate(d: any, slug: string): string[] {
   if (d.slug !== slug) e.push(`slug "${d.slug}" harus sama dengan nama file "${slug}"`);
   if (typeof d.whatsapp === "string" && !/^62\d{8,13}$/.test(d.whatsapp)) e.push("whatsapp harus format 62xxxxxxxxxx tanpa + atau spasi");
   if (typeof d.brandColor === "string" && !/^#[0-9a-fA-F]{6}$/.test(d.brandColor)) e.push("brandColor harus hex 6 digit, misal #b88f4d");
-  if (typeof d.heroImage === "string" && !d.heroImage.startsWith("/")) e.push("heroImage harus path lokal yang diawali /");
+  // Local images must exist, so a typo in a /library/... or /restaurants/... path fails the build.
+  const file = (v: unknown, k: string) => {
+    if (typeof v !== "string" || !v.trim()) return;
+    if (!v.startsWith("/")) return e.push(`${k} harus path lokal yang diawali /`);
+    if (!fs.existsSync(path.join(process.cwd(), "public", v))) e.push(`${k} tidak ditemukan: public${v}`);
+  };
+  file(d.heroImage, "heroImage");
   if (!Array.isArray(d.categories) || d.categories.length === 0) e.push("categories harus array berisi minimal 1 kategori");
   else
     d.categories.forEach((c: { name?: unknown; items?: unknown[] } | null, i: number) => {
@@ -85,6 +91,7 @@ export function validate(d: any, slug: string): string[] {
         if (typeof it?.description !== "string") e.push(`${q}.description harus string`);
         if (!Number.isInteger(it?.price) || (it?.price as number) < 0) e.push(`${q}.price harus bilangan bulat rupiah, misal 32000`);
         str(it?.image, `${q}.image`);
+        file(it?.image, `${q}.image`);
         if (typeof it?.available !== "boolean") e.push(`${q}.available harus true atau false`);
       });
     });

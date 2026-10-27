@@ -143,18 +143,23 @@ Panduan isi opsi dan promo:
 
 - **Jangan download atau pakai foto dari GoFood, GrabFood, ShopeeFood, Google Maps, atau Instagram resto.** Foto di sana milik platform atau fotografer, dan scraping melanggar ToS.
 - Info teks publik yang umum (nama, alamat, jam buka, kategori masakan) boleh dicari lewat web search untuk dirangkum, dengan sumber dicatat di `meta.sources`.
-- Foto untuk skema a: pakai foto bebas lisensi (Unsplash/Pexels) yang sesuai jenis makanan, atau aset contoh dari Figma.
-- Foto untuk skema b: pakai foto dari owner. Kompres ke WebP, lebar maks 1200px.
-- Simpan aset di `public/restaurants/<slug>/`.
+- **Perpustakaan foto generik** (`public/library/`, daftar di `data/library.json`): 50 foto menu Indonesia umum + 3 foto hero, gaya seragam (piring keramik krem, kain linen, cahaya hangat). Sumbernya gambar AI dari Figma (file "Sopan Resto Mockup · Photo Library", key `mRtxjGnbmmWMcdOb1olZt0`) dan contoh SONAR, jadi aman dipakai tanpa atribusi.
+  - Cara pakai: cari menu di `data/library.json` lewat `name` atau `keywords`, lalu tulis path-nya langsung di JSON resto (misal `"image": "/library/soto-ayam.webp"`, `"heroImage": "/library/hero-meja-nusantara.webp"`). Tidak perlu menyalin file.
+  - Menu yang tidak ada padanannya: pakai foto paling mirip dari kategori yang sama (misal "Soto Betawi" pakai `soto-ayam`), lalu catat `"image: <nama menu>"` di `meta.needsConfirmation`.
+  - Kalau perpustakaan perlu ditambah, itu pekerjaan template (bukan sesi lead): generate di file Figma di atas dengan prompt gaya yang sama, kompres (menu 400px, hero 1200px), lalu tambahkan entri di `data/library.json`.
+- Foto untuk skema a: **pakai perpustakaan dulu**. Cari foto bebas lisensi (Unsplash/Pexels) hanya kalau tidak ada yang cukup mirip.
+- Foto untuk skema b: pakai foto dari owner. Kompres ke WebP (`cwebp -q 80 -resize 1200 0`), lebar maks 1200px. Menu yang tidak ada fotonya dari owner boleh pakai perpustakaan.
+- Simpan aset khusus resto di `public/restaurants/<slug>/`.
+- Validator memeriksa semua path gambar benar-benar ada di `public/`, jadi salah ketik nama foto membuat build gagal.
 
 ## Alur kerja per lead
 
 1. Terima input (skema a atau b, lihat `PROMPTS.md`)
 2. Kumpulkan/rapikan data → tulis `data/restaurants/<slug>.json`
 3. Siapkan aset gambar
-4. `npm run build` harus lolos
-5. Commit + push ke `main` → Vercel auto deploy (Claude Code perlu izin `git push`; kalau ditolak, catat sebagai intervensi)
-6. Cek halaman live di mobile viewport (390px):
+4. `npm test` dan `npm run build` harus lolos
+5. Commit + push ke `main` → Vercel auto deploy (sekitar 40 detik; cek dengan `vercel ls sopan-resto-mockup`). Izin `git add`, `git commit`, `git push`, `npm test`, `npm run build`, `npm run qa` sudah diberikan di `.claude/settings.json`; force push diblokir.
+6. QA live: jalankan `npm run qa -- <slug>` setelah deploy Ready. Skripnya (`scripts/qa.mjs`, Playwright dengan Chrome lokal) membaca JSON resto, menjalankan semua cek di bawah di 390px (landing juga di 1440px), menyimpan screenshot ke `qa-output/<slug>/`, dan keluar dengan error kalau ada yang gagal. Lihat screenshot `390-1-landing.png` dan `390-4-checkout.png` untuk cek visual. Yang dicek:
    - Landing tampil, foto termuat, tidak ada scroll horizontal
    - Tambah menu tanpa opsi: keranjang langsung terbuka
    - Tambah menu dengan opsi: tombol nonaktif sebelum grup wajib dipilih, harga ikut opsi, varian tampil di keranjang
@@ -162,6 +167,7 @@ Panduan isi opsi dan promo:
    - Halaman muncul dengan show-up bertahap, dan kartu menu muncul halus saat di-scroll (tidak ada yang tetap tersembunyi)
    - Checkout: Antar terpilih default, peta tampil di area resto, cari alamat memindahkan pin, foto produk tampil di "Pesanan kamu", bar Bayar menempel di bawah layar mobile
    - Ubah qty dan hapus di keranjang, lalu checkout sampai konfirmasi; cek pesan WA berisi varian dan diskon
+   - Kalau ada cek yang gagal karena template (bukan data lead), catat sebagai temuan di laporan, jangan ubah template
 7. Isi laporan sesuai `REPORT.md`
 8. Kirim: URL live + draft pesan WA singkat untuk tim customer
 

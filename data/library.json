@@ -1,0 +1,323 @@
+{
+  "_note": "Foto generik untuk lead tanpa foto owner. Gambar AI dari Figma (file Sopan Resto Mockup · Photo Library, mRtxjGnbmmWMcdOb1olZt0) dan contoh SONAR. Pakai path di field image/heroImage apa adanya.",
+  "photos": [
+    {
+      "image": "/library/nasi-goreng.webp",
+      "name": "Nasi Goreng",
+      "category": "nasi",
+      "keywords": "nasi goreng kampung, nasi goreng spesial, fried rice"
+    },
+    {
+      "image": "/library/nasi-uduk.webp",
+      "name": "Nasi Uduk",
+      "category": "nasi",
+      "keywords": "nasi lemak, nasi gurih"
+    },
+    {
+      "image": "/library/nasi-kuning.webp",
+      "name": "Nasi Kuning",
+      "category": "nasi",
+      "keywords": "tumpeng mini"
+    },
+    {
+      "image": "/library/nasi-campur.webp",
+      "name": "Nasi Campur",
+      "category": "nasi",
+      "keywords": "nasi rames, nasi rames komplit"
+    },
+    {
+      "image": "/library/nasi-padang.webp",
+      "name": "Nasi Padang",
+      "category": "nasi",
+      "keywords": "nasi gulai, nasi kapau"
+    },
+    {
+      "image": "/library/nasi-pecel.webp",
+      "name": "Nasi Pecel",
+      "category": "nasi",
+      "keywords": "pecel madiun, nasi sayur kacang"
+    },
+    {
+      "image": "/library/nasi-gudeg.webp",
+      "name": "Nasi Gudeg",
+      "category": "nasi",
+      "keywords": "gudeg jogja, gudeg krecek"
+    },
+    {
+      "image": "/library/ayam-bakar.webp",
+      "name": "Nasi Ayam Bakar",
+      "category": "ayam",
+      "keywords": "ayam bakar madu, ayam bakar kecap"
+    },
+    {
+      "image": "/library/ayam-goreng.webp",
+      "name": "Ayam Goreng Kremes",
+      "category": "ayam",
+      "keywords": "ayam goreng, ayam kremes, ayam penyet"
+    },
+    {
+      "image": "/library/ayam-geprek.webp",
+      "name": "Ayam Geprek",
+      "category": "ayam",
+      "keywords": "ayam penyet, ayam sambal bawang"
+    },
+    {
+      "image": "/library/bebek-goreng.webp",
+      "name": "Bebek Goreng",
+      "category": "ayam",
+      "keywords": "bebek bakar, bebek madura"
+    },
+    {
+      "image": "/library/sate.webp",
+      "name": "Sate Ayam",
+      "category": "lauk",
+      "keywords": "sate madura, sate kambing, satay"
+    },
+    {
+      "image": "/library/rendang.webp",
+      "name": "Rendang Sapi",
+      "category": "lauk",
+      "keywords": "nasi rendang, daging sapi"
+    },
+    {
+      "image": "/library/ikan-bakar.webp",
+      "name": "Ikan Bakar",
+      "category": "seafood",
+      "keywords": "ikan bakar kecap, ikan nila bakar, ikan gurame"
+    },
+    {
+      "image": "/library/pecel-lele.webp",
+      "name": "Pecel Lele",
+      "category": "seafood",
+      "keywords": "lele goreng, ikan goreng"
+    },
+    {
+      "image": "/library/udang-saus-padang.webp",
+      "name": "Udang Saus Padang",
+      "category": "seafood",
+      "keywords": "udang balado, seafood saus"
+    },
+    {
+      "image": "/library/cumi-goreng-tepung.webp",
+      "name": "Cumi Goreng Tepung",
+      "category": "seafood",
+      "keywords": "calamari, cumi crispy"
+    },
+    {
+      "image": "/library/soto-ayam.webp",
+      "name": "Soto Ayam",
+      "category": "berkuah",
+      "keywords": "soto lamongan, soto kudus, sop ayam"
+    },
+    {
+      "image": "/library/sop-buntut.webp",
+      "name": "Sop Buntut",
+      "category": "berkuah",
+      "keywords": "sop iga, sup daging"
+    },
+    {
+      "image": "/library/rawon.webp",
+      "name": "Rawon",
+      "category": "berkuah",
+      "keywords": "rawon daging"
+    },
+    {
+      "image": "/library/gulai-kambing.webp",
+      "name": "Gulai Kambing",
+      "category": "berkuah",
+      "keywords": "kari kambing, tongseng, gulai sapi"
+    },
+    {
+      "image": "/library/bakso.webp",
+      "name": "Bakso",
+      "category": "berkuah",
+      "keywords": "bakso urat, bakso sapi, mie bakso"
+    },
+    {
+      "image": "/library/mie-goreng.webp",
+      "name": "Mie Goreng",
+      "category": "mie",
+      "keywords": "mie goreng jawa, bakmi goreng"
+    },
+    {
+      "image": "/library/mie-ayam.webp",
+      "name": "Mie Ayam",
+      "category": "mie",
+      "keywords": "mie ayam pangsit, bakmi ayam"
+    },
+    {
+      "image": "/library/mie-rebus.webp",
+      "name": "Mie Rebus",
+      "category": "mie",
+      "keywords": "mie kuah, mie godog, mie jawa kuah"
+    },
+    {
+      "image": "/library/kwetiau.webp",
+      "name": "Kwetiau Siram",
+      "category": "mie",
+      "keywords": "kwetiau goreng, kwetiau kuah, ifumie"
+    },
+    {
+      "image": "/library/bihun-goreng.webp",
+      "name": "Bihun Goreng",
+      "category": "mie",
+      "keywords": "bihun, soun goreng"
+    },
+    {
+      "image": "/library/capcay.webp",
+      "name": "Capcay",
+      "category": "sayur",
+      "keywords": "cap cay, sayur campur, tumis sayur"
+    },
+    {
+      "image": "/library/gado-gado.webp",
+      "name": "Gado-gado",
+      "category": "sayur",
+      "keywords": "ketoprak, karedok, lotek"
+    },
+    {
+      "image": "/library/siomay.webp",
+      "name": "Siomay",
+      "category": "camilan",
+      "keywords": "siomay bandung, dimsum"
+    },
+    {
+      "image": "/library/batagor.webp",
+      "name": "Batagor",
+      "category": "camilan",
+      "keywords": "bakso tahu goreng"
+    },
+    {
+      "image": "/library/pangsit.webp",
+      "name": "Pangsit Goreng",
+      "category": "camilan",
+      "keywords": "dimsum goreng, wonton"
+    },
+    {
+      "image": "/library/tahu.webp",
+      "name": "Tahu Crispy",
+      "category": "camilan",
+      "keywords": "tahu goreng, tahu cabai garam"
+    },
+    {
+      "image": "/library/tempe-mendoan.webp",
+      "name": "Tempe Mendoan",
+      "category": "camilan",
+      "keywords": "tempe goreng, gorengan"
+    },
+    {
+      "image": "/library/pisang-goreng.webp",
+      "name": "Pisang Goreng",
+      "category": "camilan",
+      "keywords": "pisang krispi, gorengan manis"
+    },
+    {
+      "image": "/library/kentang-goreng.webp",
+      "name": "Kentang Goreng",
+      "category": "camilan",
+      "keywords": "french fries"
+    },
+    {
+      "image": "/library/martabak-telur.webp",
+      "name": "Martabak Telur",
+      "category": "camilan",
+      "keywords": "martabak asin, murtabak"
+    },
+    {
+      "image": "/library/es-teh.webp",
+      "name": "Es Teh",
+      "category": "minuman",
+      "keywords": "teh manis, es teh melati, teh tawar"
+    },
+    {
+      "image": "/library/es-lemon-tea.webp",
+      "name": "Es Lemon Tea",
+      "category": "minuman",
+      "keywords": "lemon tea, ice tea"
+    },
+    {
+      "image": "/library/teh-tarik.webp",
+      "name": "Teh Tarik",
+      "category": "minuman",
+      "keywords": "teh susu, milk tea"
+    },
+    {
+      "image": "/library/es-jeruk.webp",
+      "name": "Es Jeruk",
+      "category": "minuman",
+      "keywords": "jus jeruk, orange juice"
+    },
+    {
+      "image": "/library/jus-alpukat.webp",
+      "name": "Jus Alpukat",
+      "category": "minuman",
+      "keywords": "avocado juice, jus buah"
+    },
+    {
+      "image": "/library/jus-mangga.webp",
+      "name": "Jus Mangga",
+      "category": "minuman",
+      "keywords": "mango juice, jus buah"
+    },
+    {
+      "image": "/library/es-kelapa-muda.webp",
+      "name": "Es Kelapa Muda",
+      "category": "minuman",
+      "keywords": "es degan, kelapa"
+    },
+    {
+      "image": "/library/kopi-susu.webp",
+      "name": "Es Kopi Susu",
+      "category": "minuman",
+      "keywords": "kopi susu gula aren, latte, kopi kekinian"
+    },
+    {
+      "image": "/library/kopi-hitam.webp",
+      "name": "Kopi Hitam",
+      "category": "minuman",
+      "keywords": "kopi tubruk, americano"
+    },
+    {
+      "image": "/library/es-cokelat.webp",
+      "name": "Es Cokelat",
+      "category": "minuman",
+      "keywords": "chocolate, milo"
+    },
+    {
+      "image": "/library/wedang-jahe.webp",
+      "name": "Wedang Jahe",
+      "category": "minuman",
+      "keywords": "jahe hangat, wedang"
+    },
+    {
+      "image": "/library/es-campur.webp",
+      "name": "Es Campur",
+      "category": "dessert",
+      "keywords": "es buah, es teler"
+    },
+    {
+      "image": "/library/es-cendol.webp",
+      "name": "Es Cendol",
+      "category": "dessert",
+      "keywords": "dawet, es dawet"
+    },
+    {
+      "image": "/library/hero-rendang.webp",
+      "name": "Hero: rendang dan nasi (gelap, hangat)",
+      "category": "hero",
+      "keywords": "masakan padang, nusantara, rumahan"
+    },
+    {
+      "image": "/library/hero-meja-nusantara.webp",
+      "name": "Hero: meja penuh hidangan nusantara (gelap)",
+      "category": "hero",
+      "keywords": "rumah makan, keluarga, prasmanan"
+    },
+    {
+      "image": "/library/hero-kafe.webp",
+      "name": "Hero: meja kafe terang, kopi dan camilan",
+      "category": "hero",
+      "keywords": "kafe, kopi, coffee shop, brunch"
+    }
+  ]
+}

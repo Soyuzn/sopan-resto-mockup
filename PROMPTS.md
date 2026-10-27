@@ -31,14 +31,14 @@ Input:
 - Nama restoran: <NAMA>
 - Kota: <KOTA>
 
-Cari info publik (nama, alamat, jam buka, jenis masakan, menu populer, kisaran harga) lewat web search. Jangan ambil foto dari platform delivery atau Google Maps; pakai foto bebas lisensi sesuai jenis makanan. Tandai semua data yang tidak pasti di meta.needsConfirmation.
+Cari info publik (nama, alamat, jam buka, jenis masakan, menu populer, kisaran harga) lewat web search. Jangan ambil foto dari platform delivery, Google, atau Google Maps. Pakai foto dari perpustakaan `data/library.json` (lihat CLAUDE.md); hanya kalau tidak ada yang mirip, pakai foto bebas lisensi. Tandai semua data yang tidak pasti di meta.needsConfirmation.
 
 Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Tambahkan opsi sederhana per kategori: level pedas untuk makanan berbumbu, ukuran untuk minuman. Tambahan harga Rp0 kecuali ada sumber.
 - Isi promo contoh (min Rp100.000, diskon 55%, maks Rp30.000) supaya banner promo tampil.
 - Catat "options" dan "promo" di meta.needsConfirmation.
 
-Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk checklist QA langkah 6 (opsi menu, keranjang terbuka saat tambah, confetti saat promo tercapai, foto produk di checkout, animasi muncul dan scroll), lalu isi laporan sesuai REPORT.md.
+Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 6 dengan `npm run qa -- <slug>` (semua cek harus PASS), lalu isi laporan sesuai REPORT.md.
 Catat jam mulai sekarang.
 ```
 
@@ -58,13 +58,13 @@ Input:
 - Varian/opsi menu (opsional): <misal level pedas, ukuran minuman, beserta tambahan harga>
 - Promo (opsional): <misal diskon 20% min belanja Rp100.000>
 
-Gunakan hanya data dari input ini. Jangan melakukan web search kecuali untuk hal yang benar-benar kosong, dan catat kalau melakukannya.
+Gunakan hanya data dari input ini. Jangan melakukan web search kecuali untuk hal yang benar-benar kosong, dan catat kalau melakukannya. Menu tanpa foto dari owner boleh memakai foto perpustakaan `data/library.json`.
 
 Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Kalau owner memberi varian (level pedas, ukuran, topping) dan promo, pakai persis seperti itu.
 - Kalau tidak ada, tambahkan opsi generik Rp0 dan promo contoh, lalu catat "options" dan "promo" di meta.needsConfirmation.
 
-Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk checklist QA langkah 6 (opsi menu, keranjang terbuka saat tambah, confetti saat promo tercapai, foto produk di checkout, animasi muncul dan scroll), lalu isi laporan sesuai REPORT.md.
+Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 6 dengan `npm run qa -- <slug>` (semua cek harus PASS), lalu isi laporan sesuai REPORT.md.
 Catat jam mulai sekarang.
 ```
 

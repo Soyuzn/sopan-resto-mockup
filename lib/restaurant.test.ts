@@ -1,5 +1,6 @@
 // Run: npm test
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { test } from "node:test";
 import { discountFor } from "./format.ts";
 import { getRestaurant, listSlugs, validate } from "./restaurant.ts";
@@ -16,6 +17,17 @@ test("validator reports readable errors", () => {
   const e = validate(d, "contoh");
   assert.equal(e.length, 3, e.join("\n"));
   assert.match(e.join(), /whatsapp[^]*brandColor[^]*price/);
+});
+
+test("validator rejects missing image files", () => {
+  const d = structuredClone(getRestaurant("contoh")!) as unknown as Record<string, unknown>;
+  d.heroImage = "/library/tidak-ada.webp";
+  assert.match(validate(d, "contoh").join(), /heroImage tidak ditemukan/);
+});
+
+test("every library photo in the manifest exists", () => {
+  const lib = JSON.parse(fs.readFileSync("data/library.json", "utf8")) as { photos: { image: string }[] };
+  for (const p of lib.photos) assert.ok(fs.existsSync(`public${p.image}`), p.image);
 });
 
 test("validator checks options and promo", () => {
