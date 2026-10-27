@@ -30,6 +30,17 @@ test("every library photo in the manifest exists", () => {
   for (const p of lib.photos) assert.ok(fs.existsSync(`public${p.image}`), p.image);
 });
 
+test("validator checks template and brand contrast", () => {
+  const d = structuredClone(getRestaurant("contoh")!) as unknown as Record<string, unknown>;
+  d.template = "retro";
+  assert.match(validate(d, "contoh").join(), /template harus salah satu/);
+  d.template = "simple";
+  d.brandColor = "#f6f3e8"; // cream on white
+  assert.match(validate(d, "contoh").join(), /kurang kontras di template simple/);
+  d.brandColor = "#de392d";
+  assert.equal(validate(d, "contoh").length, 0);
+});
+
 test("validator checks options and promo", () => {
   const d = structuredClone(getRestaurant("contoh")!) as unknown as Record<string, unknown>;
   (d.categories as { options?: unknown }[])[0].options = [{ name: "Level pedas", required: "ya", choices: [{ name: "Pedas", price: 0 }] }];

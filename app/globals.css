@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* Tokens from Figma "02 · Sofra / Classic warm dining" (3893:833). --ds-brand is overridden per restaurant. */
+/* Tokens per template, from the SONAR "Dapur Saji" reference frames. --ds-brand is overridden per restaurant.
+   Default (classic): "02 · Sofra / Classic warm dining" (3893:833). */
 :root {
   --ds-bg: #15211e;
   --ds-surface: #1d2a25;
@@ -9,7 +10,86 @@
   --ds-muted: #b9c0b7;
   --ds-brand: #b88f4d;
   --ds-onbrand: #ffffff;
+  --ds-card-bg: var(--ds-bg);
+  --ds-card-ink: var(--ds-ink);
+  --ds-card-muted: var(--ds-muted);
+  --ds-accent: var(--ds-brand);
+  --ds-error: #f28b82;
+  --ds-herotext: var(--ds-ink);
+  --ds-backdrop: var(--ds-surface);
+  --ds-radius: 0px;
+  --ds-card-radius: 0px;
+  --ds-photo-radius: 4px;
+  --ds-font-display: var(--font-gilda);
+  --ds-font-nav: var(--font-jost);
 }
+
+/* "01 · Qitchen / Luxury photographic" (3893:91) */
+:root:has([data-template="luxury"]) {
+  --ds-bg: #0b0b0a;
+  --ds-surface: #171714;
+  --ds-line: #34342d;
+  --ds-ink: #efebdd;
+  --ds-muted: #9e9b91;
+  --ds-card-muted: #aaa79b;
+  --ds-radius: 6px;
+  --ds-card-radius: 16px;
+  --ds-photo-radius: 8px;
+  --ds-font-display: var(--font-forum);
+  --ds-font-nav: var(--font-dm);
+}
+
+/* "03 · Savaro / Simple" (3893:1575) */
+:root:has([data-template="simple"]) {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-line: #e8d5d1;
+  --ds-ink: #20201e;
+  --ds-muted: #7d766f;
+  --ds-error: #b3261e;
+  --ds-backdrop: #f6f1e8;
+  --ds-photo-radius: 0px;
+  --ds-font-display: var(--font-bricolage);
+  --ds-font-nav: var(--font-dm);
+}
+
+/* "04 · Bramble / Neighbourhood editorial" (3893:1204) */
+:root:has([data-template="editorial"]) {
+  --ds-bg: #e8ebdd;
+  --ds-surface: #f4f4e7;
+  --ds-line: #b7c0a5;
+  --ds-ink: #34462e;
+  --ds-muted: #69765f;
+  --ds-error: #b3261e;
+  --ds-herotext: #fffad2;
+  --ds-photo-radius: 9999px;
+  --ds-font-display: var(--font-forum);
+  --ds-font-nav: var(--font-dm);
+}
+
+/* "05 · StreetWok / Playful" (3893:462). Dish cards are cream on black; checkout surfaces stay dark. */
+:root:has([data-template="playful"]) {
+  --ds-bg: #0d0c0b;
+  --ds-surface: #1a1815;
+  --ds-line: #4c473d;
+  --ds-ink: #f1e8d3;
+  --ds-muted: #aca99e;
+  --ds-card-bg: #f1e8d3;
+  --ds-card-ink: #181612;
+  --ds-card-muted: #6f6759;
+  --ds-accent: #f5a8c1;
+  --ds-radius: 9999px;
+  --ds-photo-radius: 0px;
+  --ds-font-display: var(--font-shoulders);
+  --ds-font-nav: var(--font-dm);
+}
+
+/* Template-specific tweaks: e.g. `luxury:uppercase`. */
+@custom-variant classic (&:where([data-template="classic"] *));
+@custom-variant luxury (&:where([data-template="luxury"] *));
+@custom-variant simple (&:where([data-template="simple"] *));
+@custom-variant editorial (&:where([data-template="editorial"] *));
+@custom-variant playful (&:where([data-template="playful"] *));
 
 @theme inline {
   --color-page: var(--ds-bg);
@@ -19,9 +99,18 @@
   --color-muted: var(--ds-muted);
   --color-brand: var(--ds-brand);
   --color-onbrand: var(--ds-onbrand);
-  --font-display: var(--font-gilda);
+  --color-card: var(--ds-card-bg);
+  --color-card-ink: var(--ds-card-ink);
+  --color-card-muted: var(--ds-card-muted);
+  --color-accent: var(--ds-accent);
+  --color-error: var(--ds-error);
+  --color-herotext: var(--ds-herotext);
+  --color-backdrop: var(--ds-backdrop);
+  --font-display: var(--ds-font-display);
   --font-sans: var(--font-dm);
-  --font-nav: var(--font-jost);
+  --font-nav: var(--ds-font-nav);
+  --font-neon: var(--font-tilt);
+  --font-mono: var(--font-jetbrains);
 }
 
 html {
@@ -76,6 +165,10 @@ body:has(dialog[open]) {
   .pop {
     animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
+  /* Playful dish ticker: the text is repeated 4x, so sliding by a quarter loops seamlessly. */
+  .ticker {
+    animation: ticker 40s linear infinite;
+  }
   .press {
     transition: transform 0.12s ease-out, opacity 0.15s, background-color 0.2s, border-color 0.2s;
   }
@@ -114,6 +207,12 @@ body:has(dialog[open]) {
   30%,
   100% {
     transform: translateX(100%);
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-25%);
   }
 }
 

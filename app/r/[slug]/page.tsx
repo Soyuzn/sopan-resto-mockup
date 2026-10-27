@@ -13,17 +13,20 @@ import { getRestaurant } from "@/lib/restaurant";
 export default async function RestaurantPage({ params }: { params: Promise<{ slug: string }> }) {
   const r = getRestaurant((await params).slug);
   if (!r) notFound();
+  const template = r.template ?? "classic";
   return (
     <>
-      <Header name={r.name} slug={r.slug} />
-      <main>
+      <div className="relative">
+        <Header name={r.name} slug={r.slug} template={template} overlay={template === "editorial"} place={r.city} />
         <Hero r={r} />
+      </div>
+      <main>
         <InfoBar r={r} />
         <div id="menu" className="scroll-mt-16 md:scroll-mt-[72px]">
           <CategoryNav categories={r.categories} />
           <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 pt-3 pb-6 md:gap-6 md:px-16">
             {r.categories.map((c, i) => (
-              <MenuSection key={c.name} category={c} index={i} />
+              <MenuSection key={c.name} category={c} index={i} template={template} restaurant={r.name} />
             ))}
           </div>
         </div>

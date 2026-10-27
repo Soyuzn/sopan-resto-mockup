@@ -10,7 +10,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
   if (!r) notFound();
   return (
     <>
-      <Header name={r.name} slug={r.slug} />
+      <Header name={r.name} slug={r.slug} template={r.template} />
       <main className="mx-auto max-w-[1440px] px-4 pt-2 pb-10 md:px-16 md:pt-6">
         <PageHeading href={`/r/${r.slug}`} back="Menu" title="Checkout" />
         <Checkout restaurantName={r.name} restaurantAddress={r.address} />

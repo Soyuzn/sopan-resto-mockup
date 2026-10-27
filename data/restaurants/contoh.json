@@ -8,6 +8,7 @@
   "whatsapp": "6281200000000",
   "brandColor": "#b88f4d",
   "heroImage": "/restaurants/contoh/hero.webp",
+  "template": "classic",
   "categories": [
     {
       "name": "Nasi",

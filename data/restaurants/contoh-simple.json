@@ -1,0 +1,141 @@
+{
+  "slug": "contoh-simple",
+  "name": "Ayam Goreng Kremes Bu Ratna",
+  "tagline": "Ayam goreng kremes renyah, sambal bawang, nasi hangat.",
+  "city": "Jakarta",
+  "address": "Jl. Contoh Raya No. 8, Jakarta",
+  "hours": "Setiap hari, 10.00 sampai 22.00",
+  "whatsapp": "6281200000000",
+  "brandColor": "#de392d",
+  "heroImage": "/library/hero-meja-nusantara.webp",
+  "template": "simple",
+  "headline": "Ayam kremes. Bikin nagih.",
+  "categories": [
+    {
+      "name": "Ayam",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Ayam Goreng Kremes",
+          "description": "Ayam kampung goreng dengan kremesan renyah, lalapan segar, dan sambal bawang ulek dadakan.",
+          "price": 28000,
+          "image": "/library/ayam-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Ayam Geprek Sambal Bawang",
+          "description": "Ayam crispy, sambal bawang ulek.",
+          "price": 25000,
+          "image": "/library/ayam-geprek.webp",
+          "available": true
+        },
+        {
+          "name": "Ayam Bakar Madu",
+          "description": "Ayam bakar manis, sambal kecap.",
+          "price": 30000,
+          "image": "/library/ayam-bakar.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Nasi & Lauk",
+      "items": [
+        {
+          "name": "Nasi Uduk Komplit",
+          "description": "Nasi uduk, telur, tempe orek.",
+          "price": 22000,
+          "image": "/library/nasi-uduk.webp",
+          "available": true
+        },
+        {
+          "name": "Tempe Mendoan",
+          "description": "Tempe tipis, tepung bumbu.",
+          "price": 12000,
+          "image": "/library/tempe-mendoan.webp",
+          "available": true
+        },
+        {
+          "name": "Tahu Crispy",
+          "description": "Tahu renyah, cabai garam.",
+          "price": 12000,
+          "image": "/library/tahu.webp",
+          "available": false
+        }
+      ]
+    },
+    {
+      "name": "Minuman",
+      "options": [
+        {
+          "name": "Ukuran",
+          "required": true,
+          "choices": [
+            {
+              "name": "Reguler",
+              "price": 0
+            },
+            {
+              "name": "Besar",
+              "price": 5000
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Es Teh Manis",
+          "description": "Teh melati, gula pas.",
+          "price": 6000,
+          "image": "/library/es-teh.webp",
+          "available": true
+        },
+        {
+          "name": "Es Jeruk",
+          "description": "Jeruk peras segar.",
+          "price": 10000,
+          "image": "/library/es-jeruk.webp",
+          "available": true
+        },
+        {
+          "name": "Es Lemon Tea",
+          "description": "Teh dan lemon segar.",
+          "price": 12000,
+          "image": "/library/es-lemon-tea.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 100000,
+    "percent": 55,
+    "maxDiscount": 30000
+  },
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "Contoh template, data fiktif"
+    ],
+    "needsConfirmation": []
+  }
+}

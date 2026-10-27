@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --test lib/*.test.ts",
-    "qa": "node scripts/qa.mjs"
+    "qa": "caffeinate -dimsu node scripts/qa.mjs"
   },
   "dependencies": {
     "next": "15.5.28",

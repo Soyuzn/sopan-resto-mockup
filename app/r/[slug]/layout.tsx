@@ -23,7 +23,8 @@ export default async function RestaurantLayout({ children, params }: Props) {
   if (!r) notFound();
   const theme = { "--ds-brand": r.brandColor, "--ds-onbrand": onBrand(r.brandColor) } as React.CSSProperties;
   return (
-    <div style={theme} className="min-h-dvh bg-page">
+    // data-template switches the token set in globals.css (:root:has([data-template=...])).
+    <div style={theme} data-template={r.template ?? "classic"} className="min-h-dvh bg-page text-ink">
       <DemoBanner name={r.name} />
       <CartProvider slug={r.slug} promo={r.promo}>{children}</CartProvider>
     </div>

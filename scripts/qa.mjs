@@ -1,5 +1,6 @@
 // Live QA for one restaurant page, driven by its JSON. Uses the Chrome installed on this machine.
 // Usage: npm run qa -- <slug> [baseUrl]   (default baseUrl: production)
+// `npm run qa` wraps this in `caffeinate` so the Mac display can't sleep mid-run (headless Chrome quits when it does).
 // Screenshots go to qa-output/<slug>/. Exits 1 if any check fails.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";

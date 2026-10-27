@@ -75,7 +75,7 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
 
   const error = (k: string) =>
     errors[k] && (
-      <p role="alert" className="mt-1.5 text-sm text-[#f28b82]">
+      <p role="alert" className="mt-1.5 text-sm text-error">
         {errors[k]}
       </p>
     );

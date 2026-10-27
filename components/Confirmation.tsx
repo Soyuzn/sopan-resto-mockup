@@ -87,9 +87,10 @@ export default function Confirmation({ slug, restaurant, whatsapp }: { slug: str
 
       <div className="flex items-center gap-4 border border-line bg-page p-4">
         {order.payment === "QRIS" && (
-          <div aria-hidden className="grid size-20 shrink-0 grid-cols-5 gap-0.5 bg-white p-1.5">
+          // A QR is always black on white, whatever the template's colors.
+          <div aria-hidden className="grid size-20 shrink-0 grid-cols-5 gap-0.5 border border-line bg-white p-1.5">
             {Array.from({ length: 25 }, (_, i) => (
-              <span key={i} className={(i * 7) % 3 === 0 || [0, 4, 20].includes(i) ? "bg-page" : ""} />
+              <span key={i} className={(i * 7) % 3 === 0 || [0, 4, 20].includes(i) ? "bg-black" : ""} />
             ))}
           </div>
         )}

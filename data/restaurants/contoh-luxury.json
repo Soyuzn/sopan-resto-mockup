@@ -1,0 +1,145 @@
+{
+  "slug": "contoh-luxury",
+  "name": "Rumah Makan Nusantara Senja",
+  "tagline": "Masakan Nusantara pilihan, disajikan perlahan.",
+  "city": "Jakarta",
+  "address": "Jl. Contoh Raya No. 8, Jakarta",
+  "hours": "Setiap hari, 10.00 sampai 22.00",
+  "whatsapp": "6281200000000",
+  "brandColor": "#d2c6a8",
+  "heroImage": "/library/hero-rendang.webp",
+  "template": "luxury",
+  "headline": "Rasa Nusantara",
+  "categories": [
+    {
+      "name": "Hidangan Utama",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Rendang Sapi Wagyu",
+          "description": "Rendang sapi wagyu dimasak delapan jam dengan rempah Minang, disajikan bersama sambal hijau.",
+          "price": 128000,
+          "image": "/library/rendang.webp",
+          "available": true
+        },
+        {
+          "name": "Bebek Goreng Kremes",
+          "description": "Bebek muda, sambal korek, lalapan.",
+          "price": 98000,
+          "image": "/library/bebek-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Ikan Bakar Jimbaran",
+          "description": "Kakap merah, sambal matah.",
+          "price": 115000,
+          "image": "/library/ikan-bakar.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Sup",
+      "items": [
+        {
+          "name": "Sop Buntut",
+          "description": "Buntut sapi, kuah bening rempah.",
+          "price": 108000,
+          "image": "/library/sop-buntut.webp",
+          "available": true
+        },
+        {
+          "name": "Rawon Iga",
+          "description": "Iga sapi, kuah kluwek, telur asin.",
+          "price": 96000,
+          "image": "/library/rawon.webp",
+          "available": true
+        },
+        {
+          "name": "Gulai Kambing",
+          "description": "Kambing muda, santan kental.",
+          "price": 92000,
+          "image": "/library/gulai-kambing.webp",
+          "available": false
+        }
+      ]
+    },
+    {
+      "name": "Minuman",
+      "options": [
+        {
+          "name": "Gula",
+          "required": false,
+          "choices": [
+            {
+              "name": "Normal",
+              "price": 0
+            },
+            {
+              "name": "Sedikit",
+              "price": 0
+            },
+            {
+              "name": "Tanpa gula",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Wedang Jahe Serai",
+          "description": "Jahe merah, serai, gula aren.",
+          "price": 38000,
+          "image": "/library/wedang-jahe.webp",
+          "available": true
+        },
+        {
+          "name": "Teh Tarik",
+          "description": "Teh pekat dan susu, berbusa.",
+          "price": 35000,
+          "image": "/library/teh-tarik.webp",
+          "available": true
+        },
+        {
+          "name": "Kopi Tubruk Toraja",
+          "description": "Biji Toraja, diseduh tubruk.",
+          "price": 42000,
+          "image": "/library/kopi-hitam.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 400000,
+    "percent": 20,
+    "maxDiscount": 100000
+  },
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "Contoh template, data fiktif"
+    ],
+    "needsConfirmation": []
+  }
+}

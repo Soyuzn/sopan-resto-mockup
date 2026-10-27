@@ -1,0 +1,158 @@
+{
+  "slug": "contoh-editorial",
+  "name": "Kedai Kopi dan Dapur Teras Hijau",
+  "tagline": "Kopi, sarapan, dan makan siang di teras yang teduh.",
+  "city": "Jakarta",
+  "address": "Jl. Contoh Raya No. 8, Jakarta",
+  "hours": "Setiap hari, 10.00 sampai 22.00",
+  "whatsapp": "6281200000000",
+  "brandColor": "#34462e",
+  "heroImage": "/library/hero-kafe.webp",
+  "template": "editorial",
+  "categories": [
+    {
+      "name": "Makan",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Nasi Goreng Teras",
+          "description": "Nasi goreng kampung, telur mata sapi.",
+          "price": 38000,
+          "image": "/library/nasi-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Gado-gado Siram",
+          "description": "Sayur rebus, saus kacang, kerupuk.",
+          "price": 32000,
+          "image": "/library/gado-gado.webp",
+          "available": true
+        },
+        {
+          "name": "Capcay Kuah",
+          "description": "Sayur segar, udang, bakso ikan.",
+          "price": 35000,
+          "image": "/library/capcay.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Camilan",
+      "items": [
+        {
+          "name": "Pisang Goreng",
+          "description": "Pisang raja, taburan gula.",
+          "price": 22000,
+          "image": "/library/pisang-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Kentang Goreng",
+          "description": "Kentang renyah, saus sambal.",
+          "price": 25000,
+          "image": "/library/kentang-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Martabak Telur",
+          "description": "Telur, daging, daun bawang.",
+          "price": 34000,
+          "image": "/library/martabak-telur.webp",
+          "available": false
+        }
+      ]
+    },
+    {
+      "name": "Kopi & Minuman",
+      "options": [
+        {
+          "name": "Ukuran",
+          "required": true,
+          "choices": [
+            {
+              "name": "Reguler",
+              "price": 0
+            },
+            {
+              "name": "Besar",
+              "price": 5000
+            }
+          ]
+        },
+        {
+          "name": "Gula",
+          "required": false,
+          "choices": [
+            {
+              "name": "Normal",
+              "price": 0
+            },
+            {
+              "name": "Sedikit",
+              "price": 0
+            },
+            {
+              "name": "Tanpa gula",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Es Kopi Susu Aren",
+          "description": "Espresso, susu, gula aren.",
+          "price": 28000,
+          "image": "/library/kopi-susu.webp",
+          "available": true
+        },
+        {
+          "name": "Jus Alpukat",
+          "description": "Alpukat mentega, cokelat.",
+          "price": 30000,
+          "image": "/library/jus-alpukat.webp",
+          "available": true
+        },
+        {
+          "name": "Es Kelapa Muda",
+          "description": "Kelapa muda segar.",
+          "price": 25000,
+          "image": "/library/es-kelapa-muda.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 100000,
+    "percent": 55,
+    "maxDiscount": 30000
+  },
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "Contoh template, data fiktif"
+    ],
+    "needsConfirmation": []
+  }
+}

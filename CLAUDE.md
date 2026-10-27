@@ -16,14 +16,58 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
 
 ## Sumber desain
 
-- Figma file key: `A9Qge7GiORgC0rpzLM4QuW` (file SONAR)
-- Frame acuan menu: node `3911:1339` ("Full menu · two columns / full-width price and action")
+- Figma file key: `A9Qge7GiORgC0rpzLM4QuW` (file SONAR), page "Campaign / Restoran", section "Dapur Saji / Homepage · Reference reconstructions"
+- 5 template, masing-masing punya frame referensi berwarna (dan wireframe abu-abu R1 sampai R5 di `3944:162`, `3944:366`, `3944:570`, `3944:777`, `3944:968`):
+
+| `template` | Frame referensi | Node |
+|---|---|---|
+| `classic` | 02 · Sofra / Classic warm dining | `3893:833` |
+| `luxury` | 01 · Qitchen / Luxury photographic | `3893:91` |
+| `simple` | 03 · Savaro / Simple | `3893:1575` |
+| `editorial` | 04 · Bramble / Neighbourhood editorial | `3893:1204` |
+| `playful` | 05 · StreetWok / Playful | `3893:462` |
+
+  Figma hanya punya versi desktop (1440px). Layout mobile kelima template dirancang sendiri mengikuti visual system yang sama.
+- Frame acuan menu classic: node `3911:1339` ("Full menu · two columns / full-width price and action")
   - Section per kategori (Nasi, Mie, Lauk & Camilan, Minuman), judul kategori + jumlah menu
   - Dish row 2 kolom dengan divider tengah
   - Item: foto 104x104 rounded, nama, deskripsi 1 baris, harga, tombol "+ Tambah" (state "Habis" untuk stok kosong)
 - Header/hero dan frame checkout ada di page yang sama. Telusuri parent dan sibling frame dari node di atas via Figma MCP sebelum implementasi.
 - Aset dari Figma boleh dipakai ulang (ikon, ilustrasi, foto contoh).
 - Visual harus konsisten dengan flow SONAR yang sudah ada.
+
+## Template (pilih satu per resto)
+
+Satu codebase, 5 gaya. Pilih lewat field `template` di JSON resto (tanpa field = `classic`). Cart, sheet opsi, checkout, dan konfirmasi sama di semua template, hanya warna, font, dan radiusnya yang mengikuti template. Yang berbeda strukturnya: header, hero, kartu menu, grid, dan tab kategori.
+
+| `template` | Kesan | Cocok untuk | Font judul | `brandColor` default |
+|---|---|---|---|---|
+| `classic` | Gelap hijau hutan + emas, hangat, serif | Rumah makan keluarga, masakan rumahan Indonesia, harga menengah | Gilda Display | `#b88f4d` |
+| `luxury` | Hitam + champagne, foto besar membulat, huruf kapital tipis | Fine dining, resto premium, steak, modern Indonesian, harga tinggi, suasana malam | Forum | `#d2c6a8` |
+| `simple` | Putih + satu warna brand kuat, foto menu besar, huruf tebal | Fast casual, ayam goreng/geprek, burger, menu andalan sedikit, brand berwarna mencolok, anak muda | Bricolage Grotesque | `#de392d` |
+| `editorial` | Hijau sage lembut, nama resto raksasa di atas foto, foto menu bulat | Kafe, coffee shop, brunch, bistro, makanan sehat, suasana santai | Forum | `#34462e` |
+| `playful` | Hitam + merah + neon pink, huruf kondensed besar, kartu krem, ticker berjalan | Street food, mie/wok, bakso, seblak, kaki lima modern, late night, anak muda | Big Shoulders + Tilt Neon | `#d83a29` |
+
+Cara memilih (urut dari yang paling menentukan):
+1. **Kategori dan kisaran harga.** Harga rata-rata di atas Rp75.000 dan konsep dine-in premium: `luxury`. Kafe atau kopi sebagai menu utama: `editorial`. Satu menu andalan yang jelas (ayam goreng, geprek, burger): `simple`. Mie, bakso, wok, jajanan kaki lima: `playful`. Selain itu (rumah makan, warung keluarga, masakan daerah): `classic`.
+2. **Warna brand resto** (logo, papan nama, kemasan). Kalau warna brand merah atau oranye terang, `simple` atau `playful` biasanya paling pas. Hijau, krem, atau cokelat: `editorial` atau `classic`. Hitam, emas, atau monokrom: `luxury`.
+3. **Kesan dari foto atau ulasan publik.** Ramai dan muda: `playful`. Tenang dan estetik: `editorial`. Elegan: `luxury`.
+4. Kalau ragu, pakai `classic`.
+
+Catat template dan alasannya di laporan (bagian Ringkasan di `REPORT.md`).
+
+Aturan per template:
+- `brandColor` dipakai untuk harga dan tombol di atas latar template, jadi validator menolak warna yang kontrasnya di bawah 3:1 terhadap latar (misal krem di `simple` yang putih). Kalau warna brand asli resto gagal, pakai versi yang lebih gelap atau lebih terang dari warna yang sama, atau pakai default template.
+- `headline` (opsional, maksimal 40 karakter): kalimat pendek untuk hero `luxury`, `simple`, dan `playful`. Pakai titik untuk memecah baris di `simple` dan `playful`, misal `"Ayam kremes. Bikin nagih."`. Tanpa `headline`, hero memakai nama resto (`playful` memakai "Hangat. Cepat.").
+- `simple` memakai foto menu pertama yang tersedia sebagai foto hero dan sebagai "favorit". Taruh menu andalan di urutan pertama.
+- `luxury` memakai foto dua menu pertama yang tersedia untuk tile di samping hero (desktop).
+- `playful` menampilkan semua nama menu di ticker dan menu pertama di tiket "MENU PILIHAN". Jam buka di papan neon diambil dari `hours` kalau formatnya "10.00 sampai 21.00".
+- `editorial` menampilkan nama resto sangat besar di tengah foto hero, jadi `heroImage` harus foto suasana atau meja yang tidak terlalu ramai di tengah.
+
+Contoh live tiap template (data fiktif, untuk dilihat tim dan untuk QA):
+`/r/contoh` (classic), `/r/contoh-luxury`, `/r/contoh-simple`, `/r/contoh-editorial`, `/r/contoh-playful`.
+
+Kode: token warna dan font per template di `app/globals.css` (`:root:has([data-template=...])`), variant Tailwind `luxury:`, `simple:`, `editorial:`, `playful:`, `classic:` untuk perbedaan kecil, dan komponen `Hero`, `Header`, `DishCard`, `MenuSection`, `CategoryNav` untuk perbedaan struktur. Daftar template dan warna default di `lib/format.ts` (`TEMPLATES`).
 
 ## Stack
 
@@ -92,7 +136,9 @@ CSS ada di `app/globals.css`, ditambah `components/Reveal.tsx` untuk scroll. Sem
   "hours": "Setiap hari, 10.00 sampai 21.00",
   "whatsapp": "62812xxxxxxx",
   "brandColor": "#hex",
-  "heroImage": "/restaurants/<slug>/hero.jpg",
+  "heroImage": "/library/hero-meja-nusantara.webp",
+  "template": "classic | luxury | simple | editorial | playful",
+  "headline": "Opsional. Ayam kremes. Bikin nagih.",
   "categories": [
     {
       "name": "Nasi",
@@ -132,11 +178,12 @@ Field yang tidak diketahui: isi dengan placeholder yang wajar dan catat di `meta
 Format yang divalidasi saat build (`npm test` atau `npm run build` gagal dengan daftar error kalau salah):
 - `whatsapp`: `62812...` tanpa `+`/spasi. `brandColor`: hex 6 digit. `price`: angka rupiah tanpa titik.
 - `options` (opsional) boleh di level **kategori** (berlaku untuk semua menu di kategori itu) atau di level **item** (menimpa opsi kategori; `"options": []` berarti menu itu tanpa opsi). Tiap grup: `name`, `required`, dan minimal 2 `choices` berisi `{ name, price }`. `price` adalah tambahan harga (0 = gratis). Satu grup = pilih satu.
-- `promo` (opsional): `minSubtotal`, `percent` (1 sampai 100), `maxDiscount` opsional. Tanpa `promo`, banner tidak muncul.
+- `promo` (opsional): `minSubtotal`, `percent` (1 sampai 100), `maxDiscount` opsional. Tanpa `promo`, banner tidak muncul. Atur `minSubtotal` sekitar 3 sampai 4 kali harga menu rata-rata, supaya satu item saja belum memenuhi syarat dan banner "Tambah RpX lagi" sempat terlihat (QA akan gagal kalau item pertama langsung memenuhi syarat).
+- `template` (opsional, default `classic`) dan `headline` (opsional): lihat bagian Template.
 
 Panduan isi opsi dan promo:
 - Buat sederhana: maksimal 2 grup per kategori. Pola umum: makanan berbumbu → "Level pedas" (wajib, Rp0) dan "Porsi" (opsional, Jumbo berbayar). Minuman → "Ukuran" (wajib) dan "Gula" atau "Es" (opsional). Camilan biasanya tanpa opsi, supaya tombol tambah langsung membuka keranjang.
-- Skema a: opsi generik boleh ditambahkan sebagai contoh, dengan semua tambahan harga Rp0 kecuali ada sumber. Promo boleh diisi sebagai contoh fitur (misal min Rp100.000, 55%, maks Rp30.000). Catat `"options"` dan `"promo"` di `meta.needsConfirmation`.
+- Skema a: opsi generik boleh ditambahkan sebagai contoh, dengan semua tambahan harga Rp0 kecuali ada sumber. Promo boleh diisi sebagai contoh fitur (misal min Rp100.000, 55%, maks Rp30.000 untuk harga menu sekitar Rp25.000 sampai Rp35.000; sesuaikan untuk resto yang lebih mahal). Catat `"options"` dan `"promo"` di `meta.needsConfirmation`.
 - Skema b: pakai opsi dan promo dari owner. Kalau owner tidak memberi, opsi generik Rp0 boleh, promo boleh sebagai contoh, dan keduanya dicatat di `needsConfirmation`.
 
 ## Aturan aset dan data
@@ -155,11 +202,11 @@ Panduan isi opsi dan promo:
 ## Alur kerja per lead
 
 1. Terima input (skema a atau b, lihat `PROMPTS.md`)
-2. Kumpulkan/rapikan data → tulis `data/restaurants/<slug>.json`
+2. Kumpulkan/rapikan data, **pilih template** (lihat bagian Template), lalu tulis `data/restaurants/<slug>.json`
 3. Siapkan aset gambar
 4. `npm test` dan `npm run build` harus lolos
 5. Commit + push ke `main` → Vercel auto deploy (sekitar 40 detik; cek dengan `vercel ls sopan-resto-mockup`). Izin `git add`, `git commit`, `git push`, `npm test`, `npm run build`, `npm run qa` sudah diberikan di `.claude/settings.json`; force push diblokir.
-6. QA live: jalankan `npm run qa -- <slug>` setelah deploy Ready. Skripnya (`scripts/qa.mjs`, Playwright dengan Chrome lokal) membaca JSON resto, menjalankan semua cek di bawah di 390px (landing juga di 1440px), menyimpan screenshot ke `qa-output/<slug>/`, dan keluar dengan error kalau ada yang gagal. Lihat screenshot `390-1-landing.png` dan `390-4-checkout.png` untuk cek visual. Yang dicek:
+6. QA live: jalankan `npm run qa -- <slug>` setelah deploy Ready (skrip sudah dibungkus `caffeinate` supaya layar Mac tidak tidur di tengah QA). Skripnya (`scripts/qa.mjs`, Playwright dengan Chrome lokal) membaca JSON resto, menjalankan semua cek di bawah di 390px (landing juga di 1440px), menyimpan screenshot ke `qa-output/<slug>/`, dan keluar dengan error kalau ada yang gagal. Lihat screenshot `390-1-landing.png` dan `390-4-checkout.png` untuk cek visual. Yang dicek:
    - Landing tampil, foto termuat, tidak ada scroll horizontal
    - Tambah menu tanpa opsi: keranjang langsung terbuka
    - Tambah menu dengan opsi: tombol nonaktif sebelum grup wajib dipilih, harga ikut opsi, varian tampil di keranjang

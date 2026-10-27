@@ -6,7 +6,7 @@ export default function InfoBar({ r }: { r: Restaurant }) {
     <div style={{ "--d": "440ms" } as React.CSSProperties} className="rise mx-auto flex max-w-[1440px] items-start gap-3 px-4 py-3 text-sm leading-5 md:items-center md:px-16 md:py-2 md:min-h-[60px]">
       <span className="icon mt-px size-[18px] md:mt-0" style={{ "--src": "url(/icon-pin.svg)" } as React.CSSProperties} />
       <p className="text-muted">
-        <span className="font-semibold text-ink">{r.city}</span> · {r.address} · Buka {r.hours.charAt(0).toLowerCase() + r.hours.slice(1)}
+        <span className="font-semibold text-ink">{r.city}</span> · {r.address} · {r.hours}
       </p>
     </div>
   );

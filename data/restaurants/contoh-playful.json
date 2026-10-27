@@ -1,0 +1,161 @@
+{
+  "slug": "contoh-playful",
+  "name": "Mie Wok Kaki Lima Bang Jago",
+  "tagline": "Masakan Indonesia, dimasak saat kamu pesan.",
+  "city": "Jakarta",
+  "address": "Jl. Contoh Raya No. 8, Jakarta",
+  "hours": "Setiap hari, 10.00 sampai 22.00",
+  "whatsapp": "6281200000000",
+  "brandColor": "#d83a29",
+  "heroImage": "/library/hero-meja-nusantara.webp",
+  "template": "playful",
+  "headline": "Hangat. Cepat.",
+  "categories": [
+    {
+      "name": "Mie",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Mie Goreng Wok",
+          "description": "Mie, ayam, sayur, api besar.",
+          "price": 25000,
+          "image": "/library/mie-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Mie Rebus Jawa",
+          "description": "Kuah gurih, telur, sawi.",
+          "price": 25000,
+          "image": "/library/mie-rebus.webp",
+          "available": true
+        },
+        {
+          "name": "Kwetiau Siram",
+          "description": "Kwetiau, ayam, kuah kental.",
+          "price": 28000,
+          "image": "/library/kwetiau.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Nasi",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Nasi Goreng Gila",
+          "description": "Nasi, sosis, bakso, telur orak.",
+          "price": 27000,
+          "image": "/library/nasi-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Bihun Goreng",
+          "description": "Bihun, ayam, kol, bawang goreng.",
+          "price": 23000,
+          "image": "/library/bihun-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Nasi Udang Padang",
+          "description": "Udang, saus padang pedas.",
+          "price": 38000,
+          "image": "/library/udang-saus-padang.webp",
+          "available": false
+        }
+      ]
+    },
+    {
+      "name": "Minuman",
+      "options": [
+        {
+          "name": "Ukuran",
+          "required": true,
+          "choices": [
+            {
+              "name": "Reguler",
+              "price": 0
+            },
+            {
+              "name": "Besar",
+              "price": 5000
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Es Teh Jumbo",
+          "description": "Teh manis, es batu banyak.",
+          "price": 8000,
+          "image": "/library/es-teh.webp",
+          "available": true
+        },
+        {
+          "name": "Es Cokelat",
+          "description": "Cokelat pekat, susu.",
+          "price": 15000,
+          "image": "/library/es-cokelat.webp",
+          "available": true
+        },
+        {
+          "name": "Es Cendol",
+          "description": "Cendol, santan, gula merah.",
+          "price": 15000,
+          "image": "/library/es-cendol.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 100000,
+    "percent": 55,
+    "maxDiscount": 30000
+  },
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "Contoh template, data fiktif"
+    ],
+    "needsConfirmation": []
+  }
+}

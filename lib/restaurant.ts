@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Promo } from "./format.ts";
+import { contrast, TEMPLATES, type Promo, type Template } from "./format.ts";
 
-export type { Promo };
+export type { Promo, Template };
 
 // Single-choice group, e.g. "Level pedas" or "Ukuran". price is the extra charge (0 = free).
 export type OptionGroup = { name: string; required: boolean; choices: { name: string; price: number }[] };
@@ -30,6 +30,9 @@ export type Restaurant = {
   whatsapp: string;
   brandColor: string;
   heroImage: string;
+  template?: Template;
+  // Short punchy hero line for simple/playful/luxury, e.g. "Ayam kremes. Bikin nagih." Falls back to name.
+  headline?: string;
   categories: Category[];
   promo?: Promo;
   meta: {
@@ -72,6 +75,14 @@ export function validate(d: any, slug: string): string[] {
   if (d.slug !== slug) e.push(`slug "${d.slug}" harus sama dengan nama file "${slug}"`);
   if (typeof d.whatsapp === "string" && !/^62\d{8,13}$/.test(d.whatsapp)) e.push("whatsapp harus format 62xxxxxxxxxx tanpa + atau spasi");
   if (typeof d.brandColor === "string" && !/^#[0-9a-fA-F]{6}$/.test(d.brandColor)) e.push("brandColor harus hex 6 digit, misal #b88f4d");
+  const t = d.template ?? "classic";
+  if (!(t in TEMPLATES)) e.push(`template harus salah satu dari: ${Object.keys(TEMPLATES).join(", ")}`);
+  // Prices and buttons use brandColor on the page background, so it has to stay readable there.
+  else if (/^#[0-9a-fA-F]{6}$/.test(d.brandColor ?? "")) {
+    const c = contrast(d.brandColor, TEMPLATES[t as Template].bg);
+    if (c < 3) e.push(`brandColor ${d.brandColor} kurang kontras di template ${t} (${c.toFixed(1)}:1, minimal 3:1). Contoh yang aman: ${TEMPLATES[t as Template].brand}`);
+  }
+  if (d.headline !== undefined && (typeof d.headline !== "string" || !d.headline.trim() || d.headline.length > 40)) e.push("headline harus teks pendek, maksimal 40 karakter");
   // Local images must exist, so a typo in a /library/... or /restaurants/... path fails the build.
   const file = (v: unknown, k: string) => {
     if (typeof v !== "string" || !v.trim()) return;
