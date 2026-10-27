@@ -8,6 +8,12 @@
   "whatsapp": "6281200000000",
   "brandColor": "#B5561C",
   "heroImage": "/library/hero-meja-nusantara.webp",
+  "templates": [
+    "simple",
+    "classic",
+    "playful"
+  ],
+  "headline": "Ayam kremes. Renyah gurih.",
   "categories": [
     {
       "name": "Paket Nasi",
@@ -410,7 +416,8 @@
       "image: Sayur Asem",
       "image: Nasi Putih",
       "image: Teh Manis Hangat",
-      "heroImage"
+      "heroImage",
+      "logo (logo resmi belum ketemu lewat Google; minta file dari owner)"
     ]
   }
 }
