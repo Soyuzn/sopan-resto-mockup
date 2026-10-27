@@ -15,11 +15,12 @@
 - Logo resmi kemudian diberikan tim Sopan: dipotong margin putihnya dan dipasang di header (chip putih, terbaca di ketiga versi). `brandColor` diganti dari tebakan `#B5561C` ke merah logo `#dd1b1b`, lolos cek kontras di ketiga template.
 
 ## Usage
-- Token input / output: tidak terukur (sesi interaktif di desktop app; cek usage akun sebelum/sesudah)
-- Biaya: tidak terukur
-- Jumlah turn: 1 prompt user
-- Jumlah tool call: sekitar 30
-- Jumlah web search / fetch: 3 search, 4 fetch
+Diukur dari transkrip lokal Claude Code (`~/.claude/projects/.../f594119e-*.jsonl`), hanya prompt pertama (01:00 sampai 01:32, termasuk QA ulang). Penambahan 3 template dan logo setelahnya dikerjakan di sesi lain dan tidak dihitung.
+- Token input / output: 3,30 juta input (58 tanpa cache, 87.036 tulis cache, 3.212.275 baca cache) / 15.719 output
+- Biaya: setara API sekitar US$1,65 (Opus 5.5: input $4, output $20, tulis cache 1 jam $8, baca cache $0,20 per juta token). Di paket langganan ini memotong kuota, bukan tagihan.
+- Jumlah turn: 1 prompt user, 28 panggilan model
+- Jumlah tool call: 40
+- Jumlah web search / fetch: 7
 
 ## Waktu per tahap
 | Tahap | Durasi |

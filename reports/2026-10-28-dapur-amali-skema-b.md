@@ -13,10 +13,11 @@
 - Durasi total: sekitar 11 menit
 
 ## Usage
-- Token input / output: tidak terukur (sesi interaktif di desktop app)
-- Biaya: tidak terukur
-- Jumlah turn: 1 prompt user
-- Jumlah tool call: sekitar 25
+Diukur dari transkrip lokal Claude Code (`~/.claude/projects/.../59d7efc8-*.jsonl`), hanya prompt pertama (02:47 sampai 02:58). Pertanyaan lanjutan setelah laporan tidak dihitung.
+- Token input / output: 4,67 juta input (78 tanpa cache, 97.554 tulis cache, 4.571.874 baca cache) / 18.964 output
+- Biaya: setara API sekitar US$2,07 (Opus 5.5: input $4, output $20, tulis cache 1 jam $8, baca cache $0,20 per juta token). Di paket langganan ini memotong kuota, bukan tagihan.
+- Jumlah turn: 1 prompt user, 37 panggilan model
+- Jumlah tool call: 44
 - Jumlah web search / fetch: 0 (sesuai instruksi, resto belum buka)
 
 ## Waktu per tahap
