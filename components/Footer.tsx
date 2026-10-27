@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Restaurant } from "@/lib/restaurant";
 import Reveal from "./Reveal";
 import { btnSecondary } from "./ui";
@@ -23,7 +24,11 @@ export default function Footer({ r }: { r: Restaurant }) {
           </a>
         </dl>
       </Reveal>
-      <p className="text-xs leading-[17px] text-muted">Dibuat dengan Sopan</p>
+      <p className="flex items-center gap-1.5 text-xs leading-[17px] text-muted">
+        Dibuat dengan
+        <Image src="/sopan/mark.svg" alt="" aria-hidden width={270} height={218} unoptimized className="h-3.5 w-auto" />
+        <b className="font-semibold text-ink">Sopan</b>
+      </p>
     </footer>
   );
 }

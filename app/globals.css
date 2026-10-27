@@ -97,6 +97,26 @@ body:has(dialog[open]) {
   }
 }
 
+/* Light sweep across the Sopan demo banner every few seconds. */
+@media (prefers-reduced-motion: no-preference) {
+  .sopan-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.22) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: sweep 6s ease-in-out 1s infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes sweep {
+  30%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;

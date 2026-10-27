@@ -41,7 +41,7 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
    - Tombol "+ Tambah": kalau menu punya opsi, buka sheet opsi dulu (lihat di bawah). Kalau tidak, langsung masuk keranjang dan **keranjang langsung terbuka**. Badge angka di tombol menunjukkan jumlah di keranjang.
    - Sheet opsi (referensi pola GoFood "Pilihan Isi / PILIH 1 · WAJIB"): foto, nama, harga, grup pilihan satu-jawaban (level pedas, ukuran, gula, porsi), label WAJIB/OPSIONAL, tambahan harga per pilihan, qty, tombol "Tambah · Rp total". Tombol nonaktif sampai grup wajib terisi. Setelah tambah, keranjang terbuka.
    - Info: alamat, jam buka, kontak WA
-   - Footer kecil: "Dibuat dengan Sopan"
+   - Footer kecil: "Dibuat dengan [mark Sopan] Sopan"
 2. **Checkout flow**
    - Keranjang (drawer/sheet): ubah qty, hapus item, varian pilihan di bawah nama, subtotal
    - Banner promo di atas subtotal (pola "Tambah RpX lagi untuk dapat diskon 55%" seperti GoFood/GrabFood/ShopeeFood) dengan progress bar. Setelah syarat tercapai: "Hore! Diskon 55% dipakai, kamu hemat RpX", lalu subtotal dicoret dan total setelah diskon tampil. Diskon ikut ke checkout, konfirmasi, dan pesan WA.
@@ -63,7 +63,10 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
      - Metode bayar (QRIS mock, Transfer mock) dan tombol "Bayar RpX" dengan ikon kartu. Di mobile, total + Bayar menempel di bawah layar.
      - Tidak dibuat (butuh backend atau API berbayar): pin yang bisa digeser, pilihan kurir dan ongkir otomatis, login.
    - Halaman konfirmasi: badge centang "pop", nomor pesanan dummy, daftar item **dengan foto**, diskon, total, blok bayar mock, tombol "Hubungi via WhatsApp"
-3. Banner tipis di atas: "Contoh tampilan website untuk <nama resto> oleh Sopan"
+3. Banner tipis di atas (`components/DemoBanner.tsx`), selalu memakai identitas Sopan, bukan `brandColor` resto:
+   - Gradasi hijau Sopan (`#2E7D2C` ke `#3CA33B`), teks putih, pill putih "CONTOH", lalu "Tampilan website untuk **<nama resto>**, dibuat oleh [logo Sopan putih]". Di mobile ", dibuat" disembunyikan supaya tetap satu baris.
+   - Watermark outline "S" dari logo Sopan, dan kilau halus yang lewat tiap 6 detik (mati kalau reduce motion).
+   - Aset Sopan di `public/sopan/`: `logo-white.svg` (logo lengkap putih), `mark.svg` (S dua warna hijau), `mark-outline.svg` (S garis putih). Jangan dipakai untuk aset resto.
 
 Mobile first. Pemilik resto kemungkinan besar membuka link dari WA di HP.
 
