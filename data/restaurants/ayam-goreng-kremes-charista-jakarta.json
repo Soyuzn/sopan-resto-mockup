@@ -1,0 +1,416 @@
+{
+  "slug": "ayam-goreng-kremes-charista-jakarta",
+  "name": "Ayam Goreng Kremes Charista",
+  "tagline": "Ayam goreng kremes renyah dari Kampung Melayu, Jakarta Timur.",
+  "city": "Jakarta",
+  "address": "Jl. Otista 1 No. 5, Kampung Melayu, Jatinegara, Jakarta Timur",
+  "hours": "Senin sampai Sabtu, 09.30 sampai 20.00",
+  "whatsapp": "6281200000000",
+  "brandColor": "#B5561C",
+  "heroImage": "/library/hero-meja-nusantara.webp",
+  "categories": [
+    {
+      "name": "Paket Nasi",
+      "options": [
+        {
+          "name": "Level sambal",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "name": "Potongan",
+          "required": true,
+          "choices": [
+            {
+              "name": "Paha",
+              "price": 0
+            },
+            {
+              "name": "Dada",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Paket A",
+          "description": "Nasi, ayam goreng kremes, sambal, lalapan.",
+          "price": 29500,
+          "image": "/library/ayam-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Paket B",
+          "description": "Nasi, ayam goreng kremes, tahu tempe, sambal, lalapan.",
+          "price": 32500,
+          "image": "/library/ayam-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Paket C",
+          "description": "Nasi, ayam geprek kremes, sambal bawang, lalapan.",
+          "price": 29500,
+          "image": "/library/ayam-geprek.webp",
+          "available": true
+        },
+        {
+          "name": "Paket D",
+          "description": "Nasi, ayam geprek kremes, tahu tempe, sambal bawang.",
+          "price": 32500,
+          "image": "/library/ayam-geprek.webp",
+          "available": true
+        },
+        {
+          "name": "Paket E",
+          "description": "Nasi, ayam bakar, sambal, lalapan.",
+          "price": 30500,
+          "image": "/library/ayam-bakar.webp",
+          "available": true
+        },
+        {
+          "name": "Paket F",
+          "description": "Nasi, ayam bakar, tahu tempe, sambal, lalapan.",
+          "price": 33500,
+          "image": "/library/ayam-bakar.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Ayam",
+      "options": [
+        {
+          "name": "Level sambal",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "name": "Potongan",
+          "required": true,
+          "choices": [
+            {
+              "name": "Paha",
+              "price": 0
+            },
+            {
+              "name": "Dada",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Ayam Goreng Kremes 1 Potong",
+          "description": "Paha atau dada, sambal, lalapan.",
+          "price": 24000,
+          "image": "/library/ayam-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Ayam Goreng Kremes 1/2 Ekor",
+          "description": "Setengah ekor, sambal, lalapan.",
+          "price": 44500,
+          "image": "/library/ayam-goreng.webp",
+          "available": true,
+          "options": [
+            {
+              "name": "Level sambal",
+              "required": true,
+              "choices": [
+                {
+                  "name": "Tidak pedas",
+                  "price": 0
+                },
+                {
+                  "name": "Sedang",
+                  "price": 0
+                },
+                {
+                  "name": "Pedas",
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ayam Goreng Kremes 1 Ekor",
+          "description": "Satu ekor utuh, sambal, lalapan.",
+          "price": 86500,
+          "image": "/library/ayam-goreng.webp",
+          "available": true,
+          "options": [
+            {
+              "name": "Level sambal",
+              "required": true,
+              "choices": [
+                {
+                  "name": "Tidak pedas",
+                  "price": 0
+                },
+                {
+                  "name": "Sedang",
+                  "price": 0
+                },
+                {
+                  "name": "Pedas",
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ayam Geprek Kremes 1 Potong",
+          "description": "Paha atau dada, sambal bawang, lalapan.",
+          "price": 24000,
+          "image": "/library/ayam-geprek.webp",
+          "available": true
+        },
+        {
+          "name": "Ayam Geprek Kremes 1/2 Ekor",
+          "description": "Setengah ekor, sambal bawang, lalapan.",
+          "price": 44500,
+          "image": "/library/ayam-geprek.webp",
+          "available": true,
+          "options": [
+            {
+              "name": "Level sambal",
+              "required": true,
+              "choices": [
+                {
+                  "name": "Tidak pedas",
+                  "price": 0
+                },
+                {
+                  "name": "Sedang",
+                  "price": 0
+                },
+                {
+                  "name": "Pedas",
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ayam Bakar 1 Potong",
+          "description": "Paha atau dada, sambal, lalapan.",
+          "price": 25000,
+          "image": "/library/ayam-bakar.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Nasi & Mie",
+      "options": [
+        {
+          "name": "Level sambal",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Nasi Gudeg Komplit",
+          "description": "Gudeg, sambal goreng krecek, telur, ayam suwir.",
+          "price": 25000,
+          "image": "/library/nasi-gudeg.webp",
+          "available": true
+        },
+        {
+          "name": "Nasi Telur Kremes",
+          "description": "Nasi, telur bumbu saus spesial.",
+          "price": 18000,
+          "image": "/library/nasi-campur.webp",
+          "available": true
+        },
+        {
+          "name": "Indomie Ayam Geprek",
+          "description": "Indomie, ayam geprek, sambal bawang, lalapan.",
+          "price": 31000,
+          "image": "/library/mie-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Indomie Ayam Kremes",
+          "description": "Indomie, ayam goreng kremes, sambal, lalapan.",
+          "price": 31000,
+          "image": "/library/mie-goreng.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Tambahan",
+      "items": [
+        {
+          "name": "Tahu Tempe Goreng Kremes",
+          "description": "Tahu dan tempe goreng dengan kremesan.",
+          "price": 6500,
+          "image": "/library/tahu.webp",
+          "available": true
+        },
+        {
+          "name": "Kremesan",
+          "description": "Satu bungkus kremesan renyah.",
+          "price": 12000,
+          "image": "/library/tempe-mendoan.webp",
+          "available": true
+        },
+        {
+          "name": "Sayur Asem",
+          "description": "Sayur asem segar.",
+          "price": 15000,
+          "image": "/library/soto-ayam.webp",
+          "available": true
+        },
+        {
+          "name": "Nasi Putih",
+          "description": "Satu porsi nasi putih hangat.",
+          "price": 6500,
+          "image": "/library/nasi-uduk.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Minuman",
+      "options": [
+        {
+          "name": "Ukuran",
+          "required": true,
+          "choices": [
+            {
+              "name": "Reguler",
+              "price": 0
+            },
+            {
+              "name": "Besar",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "name": "Gula",
+          "required": false,
+          "choices": [
+            {
+              "name": "Normal",
+              "price": 0
+            },
+            {
+              "name": "Sedikit",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Es Teh Manis",
+          "description": "Teh manis dingin.",
+          "price": 7000,
+          "image": "/library/es-teh.webp",
+          "available": true
+        },
+        {
+          "name": "Teh Manis Hangat",
+          "description": "Teh manis hangat.",
+          "price": 7000,
+          "image": "/library/es-teh.webp",
+          "available": true
+        },
+        {
+          "name": "Es Jeruk",
+          "description": "Jeruk segar dan gula alami.",
+          "price": 12000,
+          "image": "/library/es-jeruk.webp",
+          "available": true
+        },
+        {
+          "name": "Es Lemon Tea",
+          "description": "Lemon tea segar.",
+          "price": 12000,
+          "image": "/library/es-lemon-tea.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 100000,
+    "percent": 55,
+    "maxDiscount": 30000
+  },
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "https://www.carikulinerindonesia.com/10953680/ayam-goreng-kremes-charista-kampung-melayu (alamat, jam, menu, harga; update April 2023)",
+      "https://www.carikulinerindonesia.com/cabang/ayam-goreng-kremes-charista/ (daftar cabang)",
+      "https://gofood.co.id/jakarta/restaurant/ayam-goreng-kremes-charista-kampung-melayu-704ba2f1-fbf7-4d0d-9489-a9eb679998f7 (pembanding harga, teks saja)",
+      "https://www.instagram.com/ayamgorengkremescharista/ (jam buka, lewat hasil web search)"
+    ],
+    "needsConfirmation": [
+      "cabang (dipilih Kampung Melayu; ada juga Jl. Otista Raya No.60A, Bidara Cina)",
+      "whatsapp",
+      "hours (direktori 2023 menulis Selasa dan Rabu tutup lebih awal, Minggu tidak tercantum)",
+      "price (data April 2023; harga GoFood saat ini lebih tinggi)",
+      "brandColor",
+      "options",
+      "promo",
+      "menu tidak dimasukkan: Petai Sambal Gongso, Kerupuk Putih, Kerupuk Coklat",
+      "image: Nasi Telur Kremes",
+      "image: Indomie Ayam Geprek",
+      "image: Indomie Ayam Kremes",
+      "image: Kremesan",
+      "image: Sayur Asem",
+      "image: Nasi Putih",
+      "image: Teh Manis Hangat",
+      "heroImage"
+    ]
+  }
+}
