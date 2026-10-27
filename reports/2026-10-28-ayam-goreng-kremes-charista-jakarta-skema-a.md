@@ -6,6 +6,12 @@
 - Jam mulai: 01:00 (28 Okt 2026)
 - Jam selesai: 01:08
 - Durasi total: sekitar 8 menit
+- Template dipilih (3, urut dari versi utama) + alasan: `simple`, `classic`, `playful`. Ayam goreng kremes dengan satu menu andalan dan brand oranye kecokelatan paling pas di `simple` (foto menu besar, warna brand kuat); `classic` dipertahankan karena itu versi awal yang sudah dibuat; `playful` sebagai alternatif yang lebih muda dan ramai.
+
+## Pembaruan setelah sesi (28 Okt 2026, di luar pengukuran)
+- Sesi asli dibuat sebelum ada sistem 5 template, jadi hanya punya satu versi (`classic`). Setelah template baru selesai, lead ini ditambah 2 template (`simple` sebagai versi utama dan `playful`) dan `headline` "Ayam kremes. Renyah gurih.". Waktu tambahan ini tidak dihitung di durasi di atas.
+- URL tetap `/r/ayam-goreng-kremes-charista-jakarta` (membuka versi Simpel). Versi lain: `/simple`, `/classic`, `/playful`, bisa dipindah lewat tombol di banner.
+- Logo: dicari lewat Google sesuai aturan baru. Gambar berlabel "logo" di direktori ternyata foto makanan dari GoFood (tidak dipakai), dan foto profil Instagram tidak bisa diambil. Logo masuk `needsConfirmation`; minta file logo dari owner.
 
 ## Usage
 - Token input / output: tidak terukur (sesi interaktif di desktop app; cek usage akun sebelum/sesudah)
