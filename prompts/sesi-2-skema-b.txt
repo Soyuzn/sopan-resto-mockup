@@ -1,0 +1,35 @@
+Baca CLAUDE.md dan REPORT.md. Kerjakan satu lead dengan SKEMA B.
+
+Input:
+- Nama restoran: Dapur Amali
+- Status: belum buka, rencananya buka November 2026. Saat ini hanya menjual 5 menu.
+- Kota, alamat, jam buka, nomor WA: belum ada. Isi dengan placeholder yang wajar (misal kota "Segera hadir", alamat "Alamat menyusul", jam buka "Segera buka, November 2026", WA 6281200000000), jangan mengarang lokasi atau jam, dan catat semuanya di meta.needsConfirmation. Sebut "segera buka November" di tagline atau headline supaya jelas resto ini belum beroperasi.
+- Menu dan harga (dari folder "CASE 2/", file "WhatsApp Image 2026-10-27 at 14.52.43.jpeg"):
+  1. Sop Djanda, Rp65.000
+  2. Opor Sapi Asap, Rp63.000
+  3. Opor Susu Ayam, Rp55.000
+  4. Sop Buntut, Rp240.000
+  5. Smoked Beef Brisket, Rp575.000
+  Owner tidak memberi deskripsi. Tulis deskripsi pendek yang netral dari apa yang terlihat di foto, dan catat "description" di meta.needsConfirmation.
+- Foto dari owner (folder "CASE 2/"). Cocokkan sendiri dengan melihat tiap foto; dugaan awal:
+  - "WhatsApp Image 2026-10-27 at 14.52.43 (1).jpeg": sop bening dengan daging dan sambal ijo, kemungkinan Sop Djanda (konfirmasi di needsConfirmation)
+  - "WhatsApp Image 2026-10-27 at 14.52.46.jpeg": Opor Sapi Asap (label di foto tertulis "Opor Susu Sapi Asap"; pakai nama dari daftar menu, catat perbedaannya)
+  - "WhatsApp Image 2026-10-27 at 14.52.44.jpeg": Opor Susu Ayam
+  - "WhatsApp Image 2026-10-27 at 14.52.45.jpeg": Sop Buntut (label di foto "Sop Paling Buntut")
+  - "WhatsApp Image 2026-10-27 at 14.52.46 (1).jpeg": kemasan Smoked Beef Brisket (merek di kemasan "SMOKED HOUSE.ID")
+  Beberapa foto diambil dari buku menu dan masih memuat nomor, label, nomor halaman, atau potongan piring menu lain. Crop supaya hanya hidangannya yang terlihat (boleh pakai Python PIL), lalu kompres ke WebP: 400px untuk foto menu, 1200px untuk hero. Simpan di public/restaurants/<slug>/. Pilih heroImage dari foto owner yang paling kuat.
+- Logo: tidak ada. Jangan cari di web (resto belum buka); header memakai nama resto sebagai teks.
+- Varian/opsi menu: tidak ada dari owner.
+- Promo: tidak ada dari owner.
+
+Gunakan hanya data dari input ini. Jangan melakukan web search (resto belum buka, belum ada jejak publik). Kalau tetap merasa perlu, catat alasannya di laporan.
+
+Template: pilih 3 dari 5 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
+
+Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
+- Owner tidak memberi varian, jadi tambahkan opsi generik Rp0 yang masuk akal (misal level pedas untuk sop, porsi untuk opor) dan catat "options" di meta.needsConfirmation.
+- Isi promo contoh dengan minSubtotal mengikuti harga menu yang paling sering dibeli (sekitar Rp55.000 sampai Rp65.000), bukan rata-rata yang terdorong brisket, dan catat "promo" di meta.needsConfirmation.
+
+Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 7 dengan npm run qa -- <slug> (semua cek harus PASS, untuk ketiga versi), lalu isi laporan sesuai REPORT.md di reports/<tanggal>-<slug>-skema-b.md.
+Jangan ubah komponen template. Kalau ada yang perlu diubah di template, catat sebagai temuan di laporan.
+Catat jam mulai sekarang, dan catat jam selesai saat laporan ditulis.
