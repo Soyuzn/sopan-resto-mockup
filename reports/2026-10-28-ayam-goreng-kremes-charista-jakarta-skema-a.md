@@ -1,0 +1,64 @@
+# Laporan: Ayam Goreng Kremes Charista, Skema a
+
+## Ringkasan
+- URL live: https://sopan-resto-mockup.vercel.app/r/ayam-goreng-kremes-charista-jakarta
+- Status: Selesai dengan catatan (QA 29/29 PASS, beberapa data perlu konfirmasi owner)
+- Jam mulai: 01:00 (28 Okt 2026)
+- Jam selesai: 01:08
+- Durasi total: sekitar 8 menit
+
+## Usage
+- Token input / output: tidak terukur (sesi interaktif di desktop app; cek usage akun sebelum/sesudah)
+- Biaya: tidak terukur
+- Jumlah turn: 1 prompt user
+- Jumlah tool call: sekitar 30
+- Jumlah web search / fetch: 3 search, 4 fetch
+
+## Waktu per tahap
+| Tahap | Durasi |
+|---|---|
+| Kumpulkan data | ~2 menit |
+| Siapkan aset | 0 (semua dari perpustakaan) |
+| Tulis JSON | ~1 menit |
+| Build + deploy | ~1 menit (deploy Vercel sekitar 40 detik) |
+| QA live | ~4 menit (termasuk 1 perbaikan data dan 2 kali ulang karena Chrome QA tertutup) |
+
+## Kualitas data
+- Jumlah menu yang tampil: 24 menu dalam 5 kategori (Paket Nasi, Ayam, Nasi & Mie, Tambahan, Minuman)
+- Jumlah foto yang relevan: 14 dari 24 cocok langsung (ayam goreng, geprek, bakar, gudeg, tahu, es teh, es jeruk, es lemon tea). 10 memakai foto paling mirip, dicatat di needsConfirmation.
+- Field di needsConfirmation: cabang, whatsapp, hours, price, brandColor, options, promo, menu yang tidak dimasukkan, heroImage, image untuk 7 menu
+- Data yang kemungkinan salah:
+  - Harga dari direktori yang terakhir diperbarui April 2023. Harga GoFood saat ini lebih tinggi (Paket A Rp34.500 vs Rp29.500), sebagian karena markup platform.
+  - Jam buka: Instagram menyebut Senin sampai Sabtu 09.30 sampai 20.00; direktori 2023 menulis Selasa tutup 18.00 dan Rabu 19.00. Dipakai versi Instagram.
+  - WhatsApp: placeholder 6281200000000, tidak ditemukan nomor publik.
+  - Cabang: dipilih Kampung Melayu (Jl. Otista 1 No. 5) karena datanya paling lengkap. Ada cabang lain di Jl. Otista Raya No.60A, Bidara Cina.
+  - Opsi "Potongan: Paha/Dada" berdasarkan nama menu asli ("Paha/Dada"); "Level sambal" dan opsi minuman generik Rp0.
+- Sumber yang dipakai:
+  - carikulinerindonesia.com (halaman resto Kampung Melayu dan daftar cabang)
+  - GoFood (teks harga sebagai pembanding, tanpa foto)
+  - Instagram @ayamgorengkremescharista (jam buka, lewat hasil web search)
+
+## Masalah
+- Langkah yang gagal / diulang:
+  - QA pertama: scroll horizontal di 390px (scrollWidth 479). Penyebab: deskripsi menu panjang. Diatasi di data dengan memendekkan deskripsi (maks 29 karakter), push ulang, lalu PASS.
+  - Chrome QA tertutup sendiri dua kali (layar Mac tidur). Lolos setelah dijalankan dengan `caffeinate`.
+- Intervensi manual dari user: tidak ada
+- Temuan untuk template (jangan dikerjakan di sesi ini):
+  1. Grid menu di `MenuSection` tidak punya `grid-cols-1` / `minmax(0,1fr)` di mobile, jadi deskripsi `.truncate` yang panjang melebarkan kolom dan memicu scroll horizontal. Perbaikan: tambah `grid-cols-1` (atau `grid-cols-[minmax(0,1fr)]`) pada grid mobile. Setelah itu deskripsi panjang akan terpotong rapi.
+  2. Bar info hero menulis "Buka senin sampai Sabtu", huruf pertama `hours` jadi kecil. Lebih rapi kalau kapitalisasi dibiarkan apa adanya.
+  3. `scripts/qa.mjs` rawan gagal kalau layar Mac tidur. Bisa dibungkus `caffeinate -dimsu` di skrip `qa`.
+
+## Penilaian subjektif (1 sampai 5)
+- Kemiripan dengan resto asli: 4 (menu dan harga dari sumber nyata, foto generik)
+- Kualitas visual: 4
+- Siap dikirim ke lead tanpa edit: 4 (nomor WA placeholder hanya muncul di halaman konfirmasi)
+
+## Draft pesan WA
+Halo Kak, salam kenal dari Sopan 👋
+
+Kami sudah buatkan contoh website pemesanan untuk Ayam Goreng Kremes Charista:
+https://sopan-resto-mockup.vercel.app/r/ayam-goreng-kremes-charista-jakarta
+
+Pelanggan bisa pilih menu, level sambal, paha atau dada, lalu checkout dan pesanan masuk langsung ke WA resto, tanpa potongan aplikasi. Menu dan harga kami ambil dari info publik, jadi mungkin ada yang perlu disesuaikan.
+
+Boleh Kakak cek dan kabari kalau ada yang mau diubah? Kami siap bantu sampai jadi 🙏
