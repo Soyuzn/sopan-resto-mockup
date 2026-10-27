@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
+/* Tokens from Figma "02 · Sofra / Classic warm dining" (3893:833). --ds-brand is overridden per restaurant. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ds-bg: #15211e;
+  --ds-surface: #1d2a25;
+  --ds-line: #3c4840;
+  --ds-ink: #f6f3e8;
+  --ds-muted: #b9c0b7;
+  --ds-brand: #b88f4d;
+  --ds-onbrand: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page: var(--ds-bg);
+  --color-surface: var(--ds-surface);
+  --color-line: var(--ds-line);
+  --color-ink: var(--ds-ink);
+  --color-muted: var(--ds-muted);
+  --color-brand: var(--ds-brand);
+  --color-onbrand: var(--ds-onbrand);
+  --font-display: var(--font-gilda);
+  --font-sans: var(--font-dm);
+  --font-nav: var(--font-jost);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+}
+
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--ds-brand);
+  mask: var(--src) center / contain no-repeat;
 }

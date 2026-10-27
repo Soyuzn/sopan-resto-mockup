@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sopan Resto Mockup
 
-## Getting Started
+Template website restoran untuk lead. Satu JSON = satu URL: `/r/<slug>`. Konteks lengkap ada di `CLAUDE.md`.
 
-First, run the development server:
+## Tambah resto baru
+
+1. Salin `data/restaurants/contoh.json` ke `data/restaurants/<slug>.json`. Slug hanya huruf kecil, angka, dan `-`, dan harus sama dengan field `slug`.
+2. Taruh foto di `public/restaurants/<slug>/` (WebP, lebar maks 1200px untuk hero, 400px untuk menu):
+   ```bash
+   cwebp -q 80 -resize 1200 0 foto.jpg -o public/restaurants/<slug>/hero.webp
+   ```
+3. Isi JSON. Format penting: `whatsapp` `62812xxxx` (tanpa + atau spasi), `brandColor` hex 6 digit, `price` angka rupiah tanpa titik (`32000`), `available: false` untuk menu habis.
+4. `npm test && npm run build`. Kalau JSON salah, build gagal dengan daftar field yang perlu diperbaiki.
+5. Commit dan push ke `main`. Vercel deploy otomatis ke `https://<project>.vercel.app/r/<slug>`.
+
+## Perintah
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev      # http://localhost:3000/r/contoh
+npm test         # validasi semua JSON resto
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struktur
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/r/[slug]/` landing, `checkout/`, `konfirmasi/` (semua SSG dari JSON)
+- `components/` UI, token warna di `app/globals.css` (dari Figma Sofra `3893:833`)
+- `lib/restaurant.ts` tipe + validasi data, `lib/cart.tsx` state keranjang (localStorage per slug)

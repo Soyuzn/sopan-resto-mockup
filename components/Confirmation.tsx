@@ -1,0 +1,102 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { orderKey, type Order } from "@/lib/cart";
+import { rupiah } from "@/lib/format";
+import { btnPrimary, btnSecondary, card } from "./ui";
+
+function waMessage(o: Order, restaurant: string) {
+  return [
+    `Halo ${restaurant}, saya ${o.name} mau pesan (No. ${o.number}):`,
+    ...o.lines.map((l) => `- ${l.qty}x ${l.name} ${rupiah(l.qty * l.price)}`),
+    `Total: ${rupiah(o.total)}`,
+    `Tipe: ${o.type}`,
+    o.type === "Antar" ? `Alamat: ${o.address}` : "",
+    o.note ? `Catatan: ${o.note}` : "",
+    `Bayar: ${o.payment}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+// Figma "Clean / Confirmation / Desktop" (3895:2494) plus WhatsApp handoff and a mock payment block.
+export default function Confirmation({ slug, restaurant, whatsapp }: { slug: string; restaurant: string; whatsapp: string }) {
+  const [order, setOrder] = useState<Order | null | undefined>(undefined);
+
+  useEffect(() => {
+    try {
+      setOrder(JSON.parse(localStorage.getItem(orderKey(slug)) ?? "null"));
+    } catch {
+      setOrder(null);
+    }
+  }, [slug]);
+
+  if (order === undefined) return null;
+  if (!order) {
+    return (
+      <div className={`${card} flex flex-col items-start gap-4`}>
+        <p className="text-muted">Belum ada pesanan.</p>
+        <Link href={`/r/${slug}`} className={btnPrimary}>
+          Lihat menu
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${card} flex flex-col gap-5 md:p-10`}>
+      <div>
+        <p className="text-4xl text-brand" aria-hidden>
+          ✓
+        </p>
+        <h1 className="mt-2 font-display text-[34px] leading-[42px]">Pesananmu diterima!</h1>
+        <p className="mt-1 text-sm font-semibold">
+          {order.number} · {restaurant}
+        </p>
+        <p className="mt-1 text-sm text-muted">Dapur sedang menyiapkan makananmu.</p>
+      </div>
+
+      <ul className="divide-y divide-line/60 border-y border-line/60">
+        {order.lines.map((l) => (
+          <li key={l.id} className="flex justify-between gap-3 py-2.5 text-sm">
+            <span>
+              {l.name} <span className="text-muted">× {l.qty}</span>
+            </span>
+            <span className="shrink-0">{rupiah(l.qty * l.price)}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex items-baseline justify-between">
+        <span className="font-semibold">Total</span>
+        <span className="font-display text-[28px] text-brand">{rupiah(order.total)}</span>
+      </div>
+
+      <div className="flex items-center gap-4 border border-line bg-page p-4">
+        {order.payment === "QRIS" && (
+          <div aria-hidden className="grid size-20 shrink-0 grid-cols-5 gap-0.5 bg-white p-1.5">
+            {Array.from({ length: 25 }, (_, i) => (
+              <span key={i} className={(i * 7) % 3 === 0 || [0, 4, 20].includes(i) ? "bg-page" : ""} />
+            ))}
+          </div>
+        )}
+        <div className="text-sm">
+          <p className="font-semibold">Bayar via {order.payment}</p>
+          <p className="text-muted">
+            {order.payment === "QRIS" ? "Contoh QRIS, tidak bisa dipindai." : "Nomor rekening dikirim resto lewat WhatsApp."}
+          </p>
+        </div>
+      </div>
+
+      <p className="text-xs text-muted">Ini simulasi pemesanan. Tidak ada pembayaran atau pengiriman sungguhan.</p>
+      <div className="flex flex-col gap-3 md:flex-row">
+        <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(waMessage(order, restaurant))}`} target="_blank" rel="noopener" className={`${btnPrimary} md:w-auto`}>
+          Hubungi via WhatsApp
+        </a>
+        <Link href={`/r/${slug}`} className={btnSecondary}>
+          Kembali ke menu
+        </Link>
+      </div>
+    </div>
+  );
+}

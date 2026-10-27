@@ -1,0 +1,50 @@
+{
+  "slug": "contoh",
+  "name": "Dapur Saji",
+  "tagline": "Rasa rumah di setiap suapan.",
+  "city": "Jakarta",
+  "address": "Jl. Contoh Boulevard No. 1, Kelapa Gading, Jakarta Utara",
+  "hours": "Setiap hari, 10.00 sampai 21.00",
+  "whatsapp": "6281200000000",
+  "brandColor": "#b88f4d",
+  "heroImage": "/restaurants/contoh/hero.webp",
+  "categories": [
+    {
+      "name": "Nasi",
+      "items": [
+        { "name": "Nasi Goreng Kampung", "description": "Ayam, telur mata sapi, dan kerupuk.", "price": 32000, "image": "/restaurants/contoh/nasi-goreng.webp", "available": true },
+        { "name": "Nasi Ayam Bakar Madu", "description": "Ayam bakar, nasi, sambal, lalapan.", "price": 38000, "image": "/restaurants/contoh/ayam-bakar.webp", "available": true },
+        { "name": "Nasi Rendang Sapi", "description": "Rendang empuk dan sambal hijau.", "price": 42000, "image": "/restaurants/contoh/rendang.webp", "available": true }
+      ]
+    },
+    {
+      "name": "Mie",
+      "items": [
+        { "name": "Mie Goreng Jawa", "description": "Mie, ayam, sayuran, bumbu Jawa.", "price": 30000, "image": "/restaurants/contoh/mie-goreng.webp", "available": true },
+        { "name": "Mie Ayam Pangsit", "description": "Ayam gurih, sawi, pangsit rebus.", "price": 28000, "image": "/restaurants/contoh/mie-ayam.webp", "available": true },
+        { "name": "Kwetiau Siram", "description": "Kwetiau, ayam, sayur, kuah gurih.", "price": 34000, "image": "/restaurants/contoh/kwetiau.webp", "available": true }
+      ]
+    },
+    {
+      "name": "Lauk & Camilan",
+      "items": [
+        { "name": "Sate Ayam", "description": "5 tusuk, lontong, dan saus kacang.", "price": 30000, "image": "/restaurants/contoh/sate.webp", "available": true },
+        { "name": "Pangsit Goreng", "description": "6 pangsit ayam renyah, saus cocol.", "price": 22000, "image": "/restaurants/contoh/pangsit.webp", "available": true },
+        { "name": "Tahu Crispy", "description": "Tahu renyah, cabai, dan daun bawang.", "price": 18000, "image": "/restaurants/contoh/tahu.webp", "available": false }
+      ]
+    },
+    {
+      "name": "Minuman",
+      "items": [
+        { "name": "Es Teh Melati", "description": "Teh melati segar, manisnya pas.", "price": 8000, "image": "/restaurants/contoh/es-teh.webp", "available": true },
+        { "name": "Es Jeruk Peras", "description": "Jeruk peras segar dengan es batu.", "price": 15000, "image": "/restaurants/contoh/es-jeruk.webp", "available": true },
+        { "name": "Es Kopi Susu", "description": "Kopi, susu, dan gula aren.", "price": 20000, "image": "/restaurants/contoh/kopi-susu.webp", "available": true }
+      ]
+    }
+  ],
+  "meta": {
+    "scheme": "a",
+    "sources": ["Figma SONAR A9Qge7GiORgC0rpzLM4QuW node 3893:833 (data contoh)"],
+    "needsConfirmation": ["address", "whatsapp"]
+  }
+}
