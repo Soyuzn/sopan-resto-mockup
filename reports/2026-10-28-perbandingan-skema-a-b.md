@@ -5,7 +5,7 @@ Token dan biaya diukur dari transkrip lokal Claude Code, hanya prompt pertama ti
 
 | Aspek | Skema a (Charista) | Skema b (Dapur Amali) |
 |---|---|---|
-| Durasi | ~32 menit (01:00 sampai 01:32, termasuk 2 QA ulang) | ~11 menit (02:47 sampai 02:58) |
+| Durasi | ~8,5 menit (01:00 sampai 01:08, termasuk 2 QA ulang) | ~11 menit (02:47 sampai 02:58, termasuk 1 QA ulang) |
 | Token total | 3,30 juta input (97% baca cache) / 15.719 output | 4,67 juta input (98% baca cache) / 18.964 output |
 | Biaya (setara API) | ~US$1,65 | ~US$2,07 |
 | Tool call | 40 (28 panggilan model) | 44 (37 panggilan model) |
@@ -17,7 +17,7 @@ Token dan biaya diukur dari transkrip lokal Claude Code, hanya prompt pertama ti
 | Intervensi manual | Tidak ada (logo resmi diberikan tim setelah sesi) | Tidak ada |
 
 ## Catatan
-- Skema b lebih cepat (11 vs 32 menit) karena tanpa riset, dan QA lolos di percobaan pertama. Skema a kehilangan waktu di QA ulang (deskripsi kepanjangan, Chrome tertutup karena layar tidur).
+- Durasinya mirip (8,5 vs 11 menit). Skema b tanpa riset web, tetapi menghabiskan waktu untuk melihat dan meng-crop 6 foto owner, lalu menjalankan QA untuk 3 template (masing-masing sekitar 2,5 menit) sebanyak dua kali. Skema a hanya punya 1 template, jadi QA-nya sekitar 1 menit per jalan, meskipun sempat diulang dua kali (deskripsi kepanjangan, Chrome tertutup karena layar tidur).
 - Skema b sedikit lebih mahal karena membaca 6 foto owner (gambar menambah konteks), membuat 3 versi, dan menjalankan QA 3 template dua kali. Sebagian besar biaya di kedua sesi berasal dari pembacaan cache konteks (CLAUDE.md, prompt sistem) di tiap panggilan model, jadi jumlah panggilan model paling menentukan biaya.
 - Perbandingan belum sepenuhnya setara: skema a dikerjakan sebelum sistem 3 template ada, jadi biayanya untuk 1 versi.
 - Angka biaya adalah setara harga API. Di paket langganan Claude, pemakaian ini memotong kuota, bukan tagihan per token.
