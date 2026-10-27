@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { orderKey, type Order } from "@/lib/cart";
 import { rupiah } from "@/lib/format";
+import { IconCheck } from "./icons";
 import { btnPrimary, btnSecondary, card } from "./ui";
 
 function waMessage(o: Order, restaurant: string) {
@@ -13,7 +15,7 @@ function waMessage(o: Order, restaurant: string) {
     o.discount ? `Diskon promo: -${rupiah(o.discount)}` : "",
     `Total: ${rupiah(o.total)}`,
     `Tipe: ${o.type}`,
-    o.type === "Antar" ? `Alamat: ${o.address}` : "",
+    o.type === "Antar" ? `Alamat: ${o.address}${o.addressDetail ? ` (${o.addressDetail})` : ""}` : "",
     o.note ? `Catatan: ${o.note}` : "",
     `Bayar: ${o.payment}`,
   ]
@@ -46,12 +48,12 @@ export default function Confirmation({ slug, restaurant, whatsapp }: { slug: str
   }
 
   return (
-    <div className={`${card} flex flex-col gap-5 md:p-10`}>
+    <div className={`${card} rise flex flex-col gap-5 md:p-10`}>
       <div>
-        <p className="text-4xl text-brand" aria-hidden>
-          ✓
-        </p>
-        <h1 className="mt-2 font-display text-[34px] leading-[42px]">Pesananmu diterima!</h1>
+        <span className="pop flex size-14 items-center justify-center rounded-full bg-brand text-onbrand" aria-hidden>
+          <IconCheck className="size-7" />
+        </span>
+        <h1 className="mt-4 font-display text-[34px] leading-[42px]">Pesananmu diterima!</h1>
         <p className="mt-1 text-sm font-semibold">
           {order.number} · {restaurant}
         </p>
@@ -60,8 +62,9 @@ export default function Confirmation({ slug, restaurant, whatsapp }: { slug: str
 
       <ul className="divide-y divide-line/60 border-y border-line/60">
         {order.lines.map((l) => (
-          <li key={l.id} className="flex justify-between gap-3 py-2.5 text-sm">
-            <span>
+          <li key={l.id} className="flex items-center gap-3 py-3 text-sm">
+            <Image src={l.image} alt="" width={48} height={48} className="size-12 shrink-0 rounded-[4px] object-cover" />
+            <span className="flex-1">
               {l.name} <span className="text-muted">× {l.qty}</span>
               {l.variant && <span className="block text-xs text-muted">{l.variant}</span>}
             </span>

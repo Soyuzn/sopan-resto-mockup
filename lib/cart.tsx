@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { confetti } from "./confetti";
 import { discountFor, type Promo } from "./format";
 import type { MenuItem, OptionGroup } from "./restaurant";
 
@@ -17,6 +18,7 @@ export type Order = {
   phone: string;
   type: string;
   address: string;
+  addressDetail?: string;
   note: string;
   payment: string;
 };
@@ -71,6 +73,17 @@ export function CartProvider({ slug, promo, children }: { slug: string; promo?: 
 
   const subtotal = lines.reduce((n, l) => n + l.qty * l.price, 0);
   const discount = discountFor(subtotal, promo);
+
+  // Celebrate only when the user crosses the promo threshold, not when a saved cart loads already past it.
+  const prevDiscount = useRef<number | null>(null);
+  useEffect(() => {
+    if (!loaded) return;
+    if (prevDiscount.current === 0 && discount > 0) {
+      // Wait out the 0.3s sheet slide-in so the burst starts from the banner's final position.
+      setTimeout(() => confetti([...document.querySelectorAll("[data-promo]")].find((el) => el.getBoundingClientRect().height > 0)), 320);
+    }
+    prevDiscount.current = discount;
+  }, [loaded, discount]);
 
   const value: Cart = {
     slug,

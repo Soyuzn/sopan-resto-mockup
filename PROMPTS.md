@@ -6,7 +6,7 @@ Jalankan tiap sesi di sesi Claude Code yang **baru** (`/clear` atau terminal bar
 
 ## Sesi 0: Bangun template (sekali saja, tidak masuk perbandingan)
 
-Status: **selesai**, live di https://sopan-resto-mockup.vercel.app/r/contoh. Sudah termasuk sheet opsi menu, keranjang otomatis terbuka saat tambah, banner promo, dan motion ringan (lihat CLAUDE.md).
+Status: **selesai**, live di https://sopan-resto-mockup.vercel.app/r/contoh. Sudah termasuk sheet opsi menu, keranjang otomatis terbuka saat tambah, banner promo + confetti, checkout bersection dengan foto produk, serta motion show-up dan scroll reveal (lihat CLAUDE.md).
 
 ```
 Baca CLAUDE.md. Bangun template Next.js sesuai dokumen itu.
@@ -38,7 +38,7 @@ Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Isi promo contoh (min Rp100.000, diskon 55%, maks Rp30.000) supaya banner promo tampil.
 - Catat "options" dan "promo" di meta.needsConfirmation.
 
-Ikuti alur kerja per lead di CLAUDE.md sampai live, lalu isi laporan sesuai REPORT.md.
+Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk checklist QA langkah 6 (opsi menu, keranjang terbuka saat tambah, confetti saat promo tercapai, foto produk di checkout, animasi muncul dan scroll), lalu isi laporan sesuai REPORT.md.
 Catat jam mulai sekarang.
 ```
 
@@ -64,7 +64,7 @@ Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Kalau owner memberi varian (level pedas, ukuran, topping) dan promo, pakai persis seperti itu.
 - Kalau tidak ada, tambahkan opsi generik Rp0 dan promo contoh, lalu catat "options" dan "promo" di meta.needsConfirmation.
 
-Ikuti alur kerja per lead di CLAUDE.md sampai live, lalu isi laporan sesuai REPORT.md.
+Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk checklist QA langkah 6 (opsi menu, keranjang terbuka saat tambah, confetti saat promo tercapai, foto produk di checkout, animasi muncul dan scroll), lalu isi laporan sesuai REPORT.md.
 Catat jam mulai sekarang.
 ```
 

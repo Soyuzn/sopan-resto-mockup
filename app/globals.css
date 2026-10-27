@@ -45,19 +45,19 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* Motion: CSS only, light, and off for prefers-reduced-motion.
-   page-enter uses `backwards` fill so no transform is left behind (it would break position: fixed children). */
+/* Motion: CSS only (plus <Reveal> for scroll), light, and off for prefers-reduced-motion.
+   Entrance animations use `backwards` fill so no transform is left behind (it would break position: fixed children). */
 @media (prefers-reduced-motion: no-preference) {
+  /* Page swap: opacity only, so fixed bars inside the page are never offset. */
   .page-enter {
-    animation: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation: fade 0.35s ease-out backwards;
   }
-  /* Scroll reveal via scroll-driven animations; browsers without support just show content. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
+  /* Show-up on load: elements rise in sequence, delay via --d. */
+  .rise {
+    animation: fade-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) backwards;
+  }
+  .hero-img {
+    animation: settle 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
   .sheet[open] {
     animation: sheet-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -73,23 +73,45 @@ body:has(dialog[open]) {
   .bump {
     animation: bump 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
+  .pop {
+    animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
   .press {
-    transition: transform 0.12s ease-out, opacity 0.15s;
+    transition: transform 0.12s ease-out, opacity 0.15s, background-color 0.2s, border-color 0.2s;
   }
   .press:active:not(:disabled) {
     transform: scale(0.96);
   }
 }
 
+/* Scroll reveal (<Reveal>): hidden only when JS runs, so content never stays invisible without it. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal {
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms),
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
+  }
+  .reveal[data-shown="false"] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(20px);
   }
 }
 @keyframes fade {
   from {
     opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
   }
 }
 @keyframes sheet-up {
@@ -108,5 +130,14 @@ body:has(dialog[open]) {
   }
   60% {
     transform: scale(1.2);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.03);
   }
 }

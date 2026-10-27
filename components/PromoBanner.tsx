@@ -10,7 +10,7 @@ export default function PromoBanner() {
   const left = promo.minSubtotal - subtotal;
   const cap = promo.maxDiscount ? ` s.d. ${rupiah(promo.maxDiscount)}` : "";
   return (
-    <div className="border border-brand/50 bg-brand/10 p-3 text-sm" aria-live="polite">
+    <div key={left > 0 ? "nudge" : "won"} data-promo className={`border border-brand/50 bg-brand/10 p-3 text-sm ${left > 0 ? "" : "pop"}`} aria-live="polite">
       <p>
         {left > 0 ? (
           <>

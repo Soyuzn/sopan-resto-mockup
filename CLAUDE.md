@@ -45,20 +45,30 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
 2. **Checkout flow**
    - Keranjang (drawer/sheet): ubah qty, hapus item, varian pilihan di bawah nama, subtotal
    - Banner promo di atas subtotal (pola "Tambah RpX lagi untuk dapat diskon 55%" seperti GoFood/GrabFood/ShopeeFood) dengan progress bar. Setelah syarat tercapai: "Hore! Diskon 55% dipakai, kamu hemat RpX", lalu subtotal dicoret dan total setelah diskon tampil. Diskon ikut ke checkout, konfirmasi, dan pesan WA.
-   - Form: nama, nomor WA, tipe pesanan (Makan di tempat / Ambil sendiri / Antar), catatan
-   - Ringkasan + metode bayar (QRIS mock, Transfer mock)
-   - Halaman konfirmasi: nomor pesanan dummy + tombol "Hubungi via WhatsApp"
+   - **Confetti** saat user baru saja melewati syarat promo (diskon berubah dari 0 ke lebih dari 0), keluar dari posisi banner, dan banner "pop". Tidak muncul saat halaman dimuat ulang dengan keranjang yang sudah memenuhi syarat. Implementasi: `lib/confetti.ts` (DOM + Web Animations, tanpa library, dirender sebagai popover supaya tampil di atas sheet), dipicu dari `CartProvider`.
+   - **Halaman checkout** (`components/Checkout.tsx`). Referensinya checkout SONAR (Bakmi Bintang Gading) yang dikirim tim: kolom kiri berisi form bersection, kolom kanan ringkasan yang menempel saat scroll. Jangan kembali ke form generik.
+     - Breadcrumb "Menu › Checkout" dan judul besar
+     - Section dengan label kecil kapital: CARA TERIMA PESANAN, DATA PEMESAN, PESANAN KAMU, RINGKASAN PEMBAYARAN, METODE BAYAR
+     - Cara terima: 3 kartu dengan ikon + subjudul (Makan di tempat / Ambil sendiri "Tanpa ongkir" / Antar "Ongkir dikonfirmasi resto"). Antar memunculkan "Alamat lengkap" dan "Detail untuk kurir (opsional)".
+     - Data pemesan: Nama dan No. WhatsApp bersebelahan di desktop, lalu "Catatan untuk dapur (opsional)"
+     - **Pesanan kamu: tiap item dengan foto produk**, nama, varian, harga baris, Hapus, stepper qty, dan link "+ Tambah menu"
+     - Ringkasan: subtotal (jumlah item), diskon promo, ongkir (khusus Antar), total besar. Di bawahnya kartu "Kamu hemat RpX dengan pesan langsung di sini, tanpa potongan aplikasi" kalau diskon aktif, atau banner promo kalau belum.
+     - Metode bayar (QRIS mock, Transfer mock) dan tombol "Bayar RpX" dengan ikon kartu. Di mobile, total + Bayar menempel di bawah layar.
+     - Tidak dibuat (butuh backend atau API berbayar): peta/pin lokasi, pilihan kurir dan ongkir otomatis, login.
+   - Halaman konfirmasi: badge centang "pop", nomor pesanan dummy, daftar item **dengan foto**, diskon, total, blok bayar mock, tombol "Hubungi via WhatsApp"
 3. Banner tipis di atas: "Contoh tampilan website untuk <nama resto> oleh Sopan"
 
 Mobile first. Pemilik resto kemungkinan besar membuka link dari WA di HP.
 
-### Motion (ringan, CSS saja)
+### Motion (ringan, tanpa library)
 
-Semua ada di `app/globals.css`, tanpa library animasi. Otomatis mati kalau `prefers-reduced-motion`.
-- Buka halaman / pindah halaman: `app/r/[slug]/template.tsx` membungkus tiap halaman dengan `.page-enter` (fade + naik 16px, 0.45s). Fill mode harus `backwards`, karena transform yang tertinggal merusak elemen `position: fixed` di dalamnya.
-- Scroll: `.reveal` (judul kategori, kartu menu, footer) pakai scroll-driven animation (`animation-timeline: view()`). Browser yang belum mendukung langsung menampilkan konten tanpa animasi.
-- Tambah produk: sheet/drawer slide masuk, badge keranjang dan badge tombol "bump", tombol mengecil sedikit saat ditekan (`.press`).
-- Jangan menambah animasi panjang atau parallax. Motion harus terasa cepat di HP murah.
+CSS ada di `app/globals.css`, ditambah `components/Reveal.tsx` untuk scroll. Semua otomatis mati kalau `prefers-reduced-motion`.
+- **Show-up saat halaman muncul**: elemen `.rise` naik dan fade satu per satu, dengan jeda lewat `--d`. Urutannya: judul hero 100ms, tagline 220ms, CTA 340ms, bar info 440ms, chip kategori 520ms. Foto hero `.hero-img` "settle" (zoom 1.08 ke 1). Breadcrumb checkout dan kartu konfirmasi juga `.rise`.
+- **Pindah halaman**: `app/r/[slug]/template.tsx` membungkus tiap halaman dengan `.page-enter`, yang hanya mengubah opacity. Jangan pakai transform di wrapper halaman, karena merusak elemen `position: fixed` di dalamnya (bar keranjang, bar Bayar).
+- **Item baru saat scroll**: bungkus dengan `<Reveal delay={ms}>`. Komponen ini memakai IntersectionObserver, jadi jalan di semua browser termasuk Safari lama. Item fade + naik 24px saat pertama terlihat. Kartu menu diberi jeda `(index % 4) * 70ms` supaya yang muncul bersamaan tampil berurutan. Section checkout juga memakai Reveal. State tersembunyi hanya berlaku kalau JS aktif (`@media (scripting: enabled)`), jadi konten tidak pernah hilang tanpa JS.
+- **Tambah produk**: sheet/drawer slide masuk, badge keranjang dan badge tombol "bump", tombol mengecil sedikit saat ditekan (`.press`).
+- **Promo tercapai**: confetti + banner "pop" (lihat Checkout flow).
+- Entrance animation memakai fill `backwards`, supaya tidak ada transform yang tertinggal. Jangan menambah animasi panjang atau parallax. Motion harus terasa cepat di HP murah.
 
 ## Skema data
 
@@ -138,7 +148,9 @@ Panduan isi opsi dan promo:
    - Landing tampil, foto termuat, tidak ada scroll horizontal
    - Tambah menu tanpa opsi: keranjang langsung terbuka
    - Tambah menu dengan opsi: tombol nonaktif sebelum grup wajib dipilih, harga ikut opsi, varian tampil di keranjang
-   - Banner promo: sebelum dan sesudah syarat (diskon dan total berubah)
+   - Banner promo: sebelum dan sesudah syarat (diskon dan total berubah), confetti muncul tepat saat syarat tercapai
+   - Halaman muncul dengan show-up bertahap, dan kartu menu muncul halus saat di-scroll (tidak ada yang tetap tersembunyi)
+   - Checkout: foto produk tampil di "Pesanan kamu", bar Bayar menempel di bawah layar mobile
    - Ubah qty dan hapus di keranjang, lalu checkout sampai konfirmasi; cek pesan WA berisi varian dan diskon
 7. Isi laporan sesuai `REPORT.md`
 8. Kirim: URL live + draft pesan WA singkat untuk tim customer

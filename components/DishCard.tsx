@@ -17,7 +17,7 @@ export default function DishCard({ id, item, options }: { id: string; item: Menu
     setOpen(true);
   };
   return (
-    <article className="reveal flex items-center gap-4 py-3 md:h-[132px] md:gap-5 md:py-0">
+    <article className="flex items-center gap-4 py-3 md:h-[132px] md:gap-5 md:py-0">
       <Image src={item.image} alt={item.name} width={104} height={104} className="size-[88px] shrink-0 rounded-[4px] object-cover md:size-[104px]" />
       <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
         <h3 className="font-display text-xl leading-6 md:text-2xl md:leading-7">{item.name}</h3>
