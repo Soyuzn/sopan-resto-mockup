@@ -5,19 +5,21 @@ Token dan biaya diukur dari transkrip lokal Claude Code, hanya prompt pertama ti
 
 | Aspek | Skema a (Charista) | Skema b (Dapur Amali) |
 |---|---|---|
-| Durasi | ~8,5 menit (01:00 sampai 01:08, termasuk 2 QA ulang) | ~11 menit (02:47 sampai 02:58, termasuk 1 QA ulang) |
-| Token total | 3,30 juta input (97% baca cache) / 15.719 output | 4,67 juta input (98% baca cache) / 18.964 output |
-| Biaya (setara API) | ~US$1,65 | ~US$2,07 |
-| Tool call | 40 (28 panggilan model) | 44 (37 panggilan model) |
-| Web search / fetch | 7 | 0 |
+| Durasi | ~8,5 menit sesi awal + ~12 menit revisi = **~20,5 menit** | ~11 menit (02:47 sampai 02:58, termasuk 1 QA ulang) |
+| Token total | Sesi awal 3,30 juta input / 15.719 output; revisi 18,5 juta input / 14.880 output | 4,67 juta input (98% baca cache) / 18.964 output |
+| Biaya (setara API) | ~US$1,65 sesi awal + US$4,25 revisi = **~US$5,90** (revisi di sesi bersih diperkirakan ~US$1,2, jadi ~US$2,9) | ~US$2,07 |
+| Tool call | 40 + 31 revisi = 71 (28 + 25 panggilan model) | 44 (37 panggilan model) |
+| Web search / fetch | 7 + 5 revisi = 12 | 0 |
 | Template | 1 versi saat sesi (3 versi ditambahkan belakangan) | 3 versi langsung (luxury, classic, editorial) |
 | Akurasi data | Sedang: harga dari direktori 2023, jam buka dan cabang dipilih dari sumber yang berbeda-beda, WA placeholder | Tinggi untuk menu dan harga (dari owner); alamat, jam, WA placeholder karena resto belum buka |
 | Kualitas foto | Generik dari perpustakaan (17 dari 24 cocok langsung) | Foto asli owner (5 dari 5), perlu crop; 1 foto kemasan |
 | Siap kirim tanpa edit | 4 dari 5 | 4 dari 5 |
-| Intervensi manual | Tidak ada (logo resmi diberikan tim setelah sesi) | Tidak ada |
+| Intervensi manual | 2 putaran revisi: tambah 2 template, lalu logo resmi dari tim | Tidak ada |
 
 ## Catatan
-- Durasinya mirip (8,5 vs 11 menit). Skema b tanpa riset web, tetapi menghabiskan waktu untuk melihat dan meng-crop 6 foto owner, lalu menjalankan QA untuk 3 template (masing-masing sekitar 2,5 menit) sebanyak dua kali. Skema a hanya punya 1 template, jadi QA-nya sekitar 1 menit per jalan, meskipun sempat diulang dua kali (deskripsi kepanjangan, Chrome tertutup karena layar tidur).
+- Revisi Charista (di luar sesi awal) dikerjakan di sesi pembuatan template, dalam 2 putaran: 02:17 sampai 02:25 (tambah 2 template, cari logo, QA 3 versi) dan 02:34 sampai 02:39 (pasang logo resmi dari tim, ganti `brandColor`, QA ulang). Waktu menunggu user di antaranya tidak dihitung.
+- Biaya revisi membengkak karena sesi template itu sudah sangat panjang: tiap panggilan model membaca rata-rata ~740 ribu token konteks, dibanding ~120 ribu di sesi lead yang bersih. Kalau revisi dikerjakan di sesi baru, biayanya diperkirakan sekitar US$1,2.
+- Dengan revisi dihitung, skema b justru lebih cepat dan lebih murah untuk hasil yang setara (3 versi, QA lolos), karena dikerjakan sekali jalan.
+- Tanpa revisi, durasinya mirip (8,5 vs 11 menit). Skema b tanpa riset web, tetapi menghabiskan waktu untuk melihat dan meng-crop 6 foto owner, lalu menjalankan QA untuk 3 template (masing-masing sekitar 2,5 menit) sebanyak dua kali. Skema a hanya punya 1 template, jadi QA-nya sekitar 1 menit per jalan, meskipun sempat diulang dua kali (deskripsi kepanjangan, Chrome tertutup karena layar tidur).
 - Skema b sedikit lebih mahal karena membaca 6 foto owner (gambar menambah konteks), membuat 3 versi, dan menjalankan QA 3 template dua kali. Sebagian besar biaya di kedua sesi berasal dari pembacaan cache konteks (CLAUDE.md, prompt sistem) di tiap panggilan model, jadi jumlah panggilan model paling menentukan biaya.
-- Perbandingan belum sepenuhnya setara: skema a dikerjakan sebelum sistem 3 template ada, jadi biayanya untuk 1 versi.
 - Angka biaya adalah setara harga API. Di paket langganan Claude, pemakaian ini memotong kuota, bukan tagihan per token.
