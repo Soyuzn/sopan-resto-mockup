@@ -26,7 +26,7 @@
 | Siapkan aset | ~3 menit (crop 6 foto, 1 kali crop ulang) |
 | Tulis JSON | ~2 menit |
 | Build + deploy | ~2 menit |
-| QA live | QA_sekitar 11 menit |
+| QA live | ~6 menit (2 kali jalan @ ~2,5 menit; jalan kedua setelah ganti headline) |
 
 ## Kualitas data
 - Jumlah menu yang tampil: 5 menu dalam 3 kategori (Sop, Opor, Daging Asap)
