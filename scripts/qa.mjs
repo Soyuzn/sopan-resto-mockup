@@ -24,10 +24,20 @@ const plain = items.find((i) => i.available && i.opts.length === 0);
 const withOpts = items.find((i) => i.available && i.opts.length > 0);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const browser = await chromium.launch({ channel: "chrome" });
+// shortcut: a fresh Chrome per phase, because headless Chrome on this Mac quits by itself ~30s after launch
+// (seen right after a Chrome auto-update that was not yet relaunched). Each phase stays well under that.
+let browser;
 let browserQuit = false;
 let closing = false;
-browser.on("disconnected", () => (browserQuit = !closing));
+async function fresh() {
+  if (browser) {
+    closing = true;
+    await browser.close().catch(() => {});
+    closing = false;
+  }
+  browser = await chromium.launch({ channel: "chrome" });
+  browser.on("disconnected", () => (browserQuit ||= !closing));
+}
 
 async function landing(w, h) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
@@ -60,9 +70,16 @@ async function landing(w, h) {
 }
 
 try {
+  await fresh();
   await (await landing(1440, 900)).close();
-  const page = await landing(390, 844);
-  await page.evaluate(() => scrollTo(0, 0));
+  await fresh();
+  await (await landing(390, 844)).close();
+  await fresh();
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(`${base}/r/${slug}`);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await sleep(1200);
   const dialog = () => page.$eval("dialog[open]", (d) => d.getAttribute("aria-label")).catch(() => null);
   const tambah = (name) => page.getByRole("button", { name: new RegExp(`^Tambah ${esc(name)}`) }).first();
 
@@ -158,7 +175,7 @@ try {
   check("skenario selesai tanpa crash", false, e.message.split("\n")[0]);
 } finally {
   closing = true;
-  await browser.close().catch(() => {});
+  await browser?.close().catch(() => {});
 }
 
 // Headless Chrome on macOS quits by itself when the display sleeps or locks; that's not a page bug, so retry once.
