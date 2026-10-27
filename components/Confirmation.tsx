@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { orderKey, type Order } from "@/lib/cart";
 import { rupiah } from "@/lib/format";
+import { mapsLink } from "./DeliveryMap";
 import { IconCheck } from "./icons";
 import { btnPrimary, btnSecondary, card } from "./ui";
 
@@ -16,6 +17,7 @@ function waMessage(o: Order, restaurant: string) {
     `Total: ${rupiah(o.total)}`,
     `Tipe: ${o.type}`,
     o.type === "Antar" ? `Alamat: ${o.address}${o.addressDetail ? ` (${o.addressDetail})` : ""}` : "",
+    o.type === "Antar" && o.pin ? `Titik lokasi: ${mapsLink(o.pin)}` : "",
     o.note ? `Catatan: ${o.note}` : "",
     `Bayar: ${o.payment}`,
   ]

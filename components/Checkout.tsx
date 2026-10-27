@@ -6,16 +6,18 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { orderKey, useCart, type Order } from "@/lib/cart";
 import { rupiah } from "@/lib/format";
+import DeliveryMap from "./DeliveryMap";
 import { IconBag, IconBike, IconCard, IconCheck, IconDine } from "./icons";
 import PromoBanner from "./PromoBanner";
 import QtyStepper from "./QtyStepper";
 import Reveal from "./Reveal";
 import { btnPrimary, card, field } from "./ui";
 
+// Antar first and default, like the delivery apps leads compare us with.
 const TYPES = [
-  { id: "Makan di tempat", hint: "Pesan sekarang, makan di resto", Icon: IconDine },
-  { id: "Ambil sendiri", hint: "Tanpa ongkir", Icon: IconBag },
   { id: "Antar", hint: "Ongkir dikonfirmasi resto", Icon: IconBike },
+  { id: "Ambil sendiri", hint: "Tanpa ongkir", Icon: IconBag },
+  { id: "Makan di tempat", hint: "Pesan sekarang, makan di resto", Icon: IconDine },
 ];
 const PAYMENTS = [
   { id: "QRIS", hint: "Scan dari aplikasi bank atau e-wallet" },
@@ -33,10 +35,10 @@ const label = "mb-1.5 block text-sm font-semibold";
 
 // Layout from the SONAR checkout reference (Figma 3895:2077 + Bakmi Bintang Gading screenshot), in Sofra tokens:
 // form sections on the left, sticky payment summary on the right, order list with photos.
-export default function Checkout({ restaurantName }: { restaurantName: string }) {
+export default function Checkout({ restaurantName, restaurantAddress }: { restaurantName: string; restaurantAddress: string }) {
   const { lines, subtotal, discount, total, slug, clear, ready, setQty } = useCart();
   const router = useRouter();
-  const [form, setForm] = useState({ name: "", phone: "", type: TYPES[0].id, address: "", addressDetail: "", note: "", payment: PAYMENTS[0].id });
+  const [form, setForm] = useState({ name: "", phone: "", type: TYPES[0].id, pin: "", address: "", addressDetail: "", note: "", payment: PAYMENTS[0].id });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -104,6 +106,12 @@ export default function Checkout({ restaurantName }: { restaurantName: string })
 
           {form.type === "Antar" && (
             <div className="mt-5 flex flex-col gap-4">
+              <DeliveryMap
+                fallback={restaurantAddress}
+                pin={form.pin}
+                // A searched place also fills Alamat lengkap when it's still empty.
+                onPin={(pin, place) => setForm((f) => ({ ...f, pin, address: f.address || place || "" }))}
+              />
               <div>
                 <label htmlFor="address" className={label}>
                   Alamat lengkap

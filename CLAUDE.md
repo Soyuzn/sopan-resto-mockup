@@ -49,12 +49,19 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
    - **Halaman checkout** (`components/Checkout.tsx`). Referensinya checkout SONAR (Bakmi Bintang Gading) yang dikirim tim: kolom kiri berisi form bersection, kolom kanan ringkasan yang menempel saat scroll. Jangan kembali ke form generik.
      - Breadcrumb "Menu › Checkout" dan judul besar
      - Section dengan label kecil kapital: CARA TERIMA PESANAN, DATA PEMESAN, PESANAN KAMU, RINGKASAN PEMBAYARAN, METODE BAYAR
-     - Cara terima: 3 kartu dengan ikon + subjudul (Makan di tempat / Ambil sendiri "Tanpa ongkir" / Antar "Ongkir dikonfirmasi resto"). Antar memunculkan "Alamat lengkap" dan "Detail untuk kurir (opsional)".
+     - Cara terima: 3 kartu dengan ikon + subjudul, urutan Antar "Ongkir dikonfirmasi resto" / Ambil sendiri "Tanpa ongkir" / Makan di tempat. **Antar terpilih secara default.**
+     - Antar memunculkan **peta titik lokasi** (`components/DeliveryMap.tsx`), lalu "Alamat lengkap" dan "Detail untuk kurir (opsional)".
+       - Peta: embed Google Maps tanpa API key (`maps.google.com/maps?q=...&output=embed`), awalnya berpusat di `address` resto.
+       - User memindahkan pin lewat kolom "Cari lokasi" (tombol Cari atau Enter; Enter tidak men-submit form) atau tombol "Gunakan lokasi saat ini" (GPS browser, pesan jelas kalau izin ditolak atau lokasi tidak ketemu).
+       - Hasil cari ikut mengisi "Alamat lengkap" kalau masih kosong.
+       - Pin tidak bisa digeser (sengaja, supaya tanpa library dan API key). Kalau nanti perlu pin geser atau alamat otomatis dari koordinat, ganti ke Leaflet/OSM atau Maps JavaScript API.
+       - Titik lokasi dikirim ke resto sebagai link Google Maps di pesan WA ("Titik lokasi: ...").
+       - Peta memakai `address` resto, jadi pastikan `address` di JSON cukup spesifik (nama jalan + kota). Kalau alamat tidak pasti, minimal isi nama kota supaya peta tidak menunjuk tempat yang salah.
      - Data pemesan: Nama dan No. WhatsApp bersebelahan di desktop, lalu "Catatan untuk dapur (opsional)"
      - **Pesanan kamu: tiap item dengan foto produk**, nama, varian, harga baris, Hapus, stepper qty, dan link "+ Tambah menu"
      - Ringkasan: subtotal (jumlah item), diskon promo, ongkir (khusus Antar), total besar. Di bawahnya kartu "Kamu hemat RpX dengan pesan langsung di sini, tanpa potongan aplikasi" kalau diskon aktif, atau banner promo kalau belum.
      - Metode bayar (QRIS mock, Transfer mock) dan tombol "Bayar RpX" dengan ikon kartu. Di mobile, total + Bayar menempel di bawah layar.
-     - Tidak dibuat (butuh backend atau API berbayar): peta/pin lokasi, pilihan kurir dan ongkir otomatis, login.
+     - Tidak dibuat (butuh backend atau API berbayar): pin yang bisa digeser, pilihan kurir dan ongkir otomatis, login.
    - Halaman konfirmasi: badge centang "pop", nomor pesanan dummy, daftar item **dengan foto**, diskon, total, blok bayar mock, tombol "Hubungi via WhatsApp"
 3. Banner tipis di atas: "Contoh tampilan website untuk <nama resto> oleh Sopan"
 
@@ -150,7 +157,7 @@ Panduan isi opsi dan promo:
    - Tambah menu dengan opsi: tombol nonaktif sebelum grup wajib dipilih, harga ikut opsi, varian tampil di keranjang
    - Banner promo: sebelum dan sesudah syarat (diskon dan total berubah), confetti muncul tepat saat syarat tercapai
    - Halaman muncul dengan show-up bertahap, dan kartu menu muncul halus saat di-scroll (tidak ada yang tetap tersembunyi)
-   - Checkout: foto produk tampil di "Pesanan kamu", bar Bayar menempel di bawah layar mobile
+   - Checkout: Antar terpilih default, peta tampil di area resto, cari alamat memindahkan pin, foto produk tampil di "Pesanan kamu", bar Bayar menempel di bawah layar mobile
    - Ubah qty dan hapus di keranjang, lalu checkout sampai konfirmasi; cek pesan WA berisi varian dan diskon
 7. Isi laporan sesuai `REPORT.md`
 8. Kirim: URL live + draft pesan WA singkat untuk tim customer

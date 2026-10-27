@@ -19,6 +19,7 @@ export type Order = {
   type: string;
   address: string;
   addressDetail?: string;
+  pin?: string;
   note: string;
   payment: string;
 };
