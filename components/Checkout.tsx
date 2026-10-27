@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { orderKey, useCart, type Order } from "@/lib/cart";
 import { rupiah } from "@/lib/format";
+import PromoBanner from "./PromoBanner";
 import { btnPrimary, btnSecondary, card, field } from "./ui";
 
 const TYPES = ["Makan di tempat", "Ambil sendiri", "Antar"];
@@ -20,7 +21,7 @@ function orderNumber(name: string) {
 
 // Structure from Figma "Clean / Checkout / Desktop / ready" (3895:2077), restyled with Sofra tokens.
 export default function Checkout({ restaurantName }: { restaurantName: string }) {
-  const { lines, subtotal, slug, clear, ready } = useCart();
+  const { lines, subtotal, discount, total, slug, clear, ready } = useCart();
   const router = useRouter();
   const [form, setForm] = useState({ name: "", phone: "", type: TYPES[0], address: "", note: "", payment: PAYMENTS[0].id });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -47,7 +48,7 @@ export default function Checkout({ restaurantName }: { restaurantName: string })
     if (form.type === "Antar" && !form.address.trim()) err.address = "Alamat wajib diisi untuk pesanan antar.";
     setErrors(err);
     if (Object.keys(err).length) return;
-    const order: Order = { ...form, number: orderNumber(restaurantName), lines, total: subtotal };
+    const order: Order = { ...form, number: orderNumber(restaurantName), lines, subtotal, discount, total };
     try {
       localStorage.setItem(orderKey(slug), JSON.stringify(order));
     } catch {}
@@ -123,6 +124,7 @@ export default function Checkout({ restaurantName }: { restaurantName: string })
               <li key={l.id} className="flex justify-between gap-3 py-2.5 text-sm">
                 <span>
                   {l.name} <span className="text-muted">× {l.qty}</span>
+                  {l.variant && <span className="block text-xs text-muted">{l.variant}</span>}
                 </span>
                 <span className="shrink-0">{rupiah(l.price * l.qty)}</span>
               </li>
@@ -155,6 +157,12 @@ export default function Checkout({ restaurantName }: { restaurantName: string })
             <span className="text-muted">Subtotal</span>
             <span>{rupiah(subtotal)}</span>
           </div>
+          {discount > 0 && (
+            <div className="mt-2 flex justify-between text-sm">
+              <span className="text-muted">Diskon promo</span>
+              <span className="text-brand">-{rupiah(discount)}</span>
+            </div>
+          )}
           {form.type === "Antar" && (
             <div className="mt-2 flex justify-between text-sm">
               <span className="text-muted">Ongkir</span>
@@ -163,11 +171,14 @@ export default function Checkout({ restaurantName }: { restaurantName: string })
           )}
           <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
             <span className="font-semibold">Total</span>
-            <span className="font-display text-[28px] text-brand">{rupiah(subtotal)}</span>
+            <span className="font-display text-[28px] text-brand">{rupiah(total)}</span>
+          </div>
+          <div className="mt-4">
+            <PromoBanner />
           </div>
         </section>
-        <button type="submit" className={`${btnPrimary} h-12 w-full`}>
-          Bayar {rupiah(subtotal)}
+        <button type="submit" className={`${btnPrimary} press h-12 w-full`}>
+          Bayar {rupiah(total)}
         </button>
         <p className="text-xs text-muted">Ini simulasi pemesanan. Tidak ada pembayaran sungguhan.</p>
         <Link href={`/r/${slug}`} className={`${btnSecondary} md:hidden`}>

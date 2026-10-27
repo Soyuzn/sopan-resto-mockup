@@ -6,7 +6,7 @@ export default function Footer({ r }: { r: Restaurant }) {
   return (
     <footer id="info" className="mx-auto max-w-[1440px] scroll-mt-20 px-4 pt-10 pb-28 md:px-16 md:pb-10">
       <div className="h-px bg-line" />
-      <div className="flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between md:gap-8">
+      <div className="reveal flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between md:gap-8">
         <p className="font-display text-[44px] leading-[52px] md:w-[600px] md:text-[62px] md:leading-[87px]">{r.name}</p>
         <dl className="flex flex-col gap-3 text-sm leading-5 md:w-[500px]">
           <div>

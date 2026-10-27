@@ -1,12 +1,17 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { discountFor, type Promo } from "./format";
+import type { MenuItem, OptionGroup } from "./restaurant";
 
-export type CartLine = { id: string; name: string; price: number; image: string; qty: number };
+// id is `<itemId>` or `<itemId>|<chosen options>`, so the same dish with different options gets its own line.
+export type CartLine = { id: string; name: string; variant?: string; price: number; image: string; qty: number };
 
 export type Order = {
   number: string;
   lines: CartLine[];
+  subtotal: number;
+  discount: number;
   total: number;
   name: string;
   phone: string;
@@ -16,27 +21,35 @@ export type Order = {
   payment: string;
 };
 
+export type Picking = { id: string; item: MenuItem; options: OptionGroup[] };
+
 type Cart = {
   slug: string;
   ready: boolean;
   lines: CartLine[];
   count: number;
   subtotal: number;
-  qty: (id: string) => number;
-  add: (line: Omit<CartLine, "qty">) => void;
+  discount: number;
+  total: number;
+  promo?: Promo;
+  countOf: (itemId: string) => number;
+  add: (line: Omit<CartLine, "qty">, qty?: number) => void;
   setQty: (id: string, qty: number) => void;
   clear: () => void;
   open: boolean;
   setOpen: (open: boolean) => void;
+  picking: Picking | null;
+  setPicking: (p: Picking | null) => void;
 };
 
 const CartContext = createContext<Cart | null>(null);
 
-export function CartProvider({ slug, children }: { slug: string; children: React.ReactNode }) {
+export function CartProvider({ slug, promo, children }: { slug: string; promo?: Promo; children: React.ReactNode }) {
   const key = `sopan-cart:${slug}`;
   const [lines, setLines] = useState<CartLine[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState(false);
+  const [picking, setPicking] = useState<Picking | null>(null);
 
   // shortcut: localStorage per device, survives reloads only; fine for a mock with no backend.
   useEffect(() => {
@@ -56,21 +69,29 @@ export function CartProvider({ slug, children }: { slug: string; children: React
   const setQty = (id: string, qty: number) =>
     setLines((ls) => (qty <= 0 ? ls.filter((l) => l.id !== id) : ls.map((l) => (l.id === id ? { ...l, qty } : l))));
 
+  const subtotal = lines.reduce((n, l) => n + l.qty * l.price, 0);
+  const discount = discountFor(subtotal, promo);
+
   const value: Cart = {
     slug,
     ready: loaded,
     lines,
     count: lines.reduce((n, l) => n + l.qty, 0),
-    subtotal: lines.reduce((n, l) => n + l.qty * l.price, 0),
-    qty: (id) => lines.find((l) => l.id === id)?.qty ?? 0,
-    add: (line) =>
+    subtotal,
+    discount,
+    total: subtotal - discount,
+    promo,
+    countOf: (itemId) => lines.filter((l) => l.id === itemId || l.id.startsWith(`${itemId}|`)).reduce((n, l) => n + l.qty, 0),
+    add: (line, qty = 1) =>
       setLines((ls) =>
-        ls.some((l) => l.id === line.id) ? ls.map((l) => (l.id === line.id ? { ...l, qty: l.qty + 1 } : l)) : [...ls, { ...line, qty: 1 }],
+        ls.some((l) => l.id === line.id) ? ls.map((l) => (l.id === line.id ? { ...l, qty: l.qty + qty } : l)) : [...ls, { ...line, qty }],
       ),
     setQty,
     clear: () => setLines([]),
     open,
     setOpen,
+    picking,
+    setPicking,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

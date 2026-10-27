@@ -10,6 +10,7 @@ Template website restoran untuk lead. Satu JSON = satu URL: `/r/<slug>`. Konteks
    cwebp -q 80 -resize 1200 0 foto.jpg -o public/restaurants/<slug>/hero.webp
    ```
 3. Isi JSON. Format penting: `whatsapp` `62812xxxx` (tanpa + atau spasi), `brandColor` hex 6 digit, `price` angka rupiah tanpa titik (`32000`), `available: false` untuk menu habis.
+   Opsional: `options` per kategori atau per item (level pedas, ukuran, dan sejenisnya) dan `promo` untuk banner diskon. Formatnya ada di CLAUDE.md, contohnya di `contoh.json`.
 4. `npm test && npm run build`. Kalau JSON salah, build gagal dengan daftar field yang perlu diperbaiki.
 5. Commit dan push ke `main`. Vercel deploy otomatis ke `https://<project>.vercel.app/r/<slug>`.
 

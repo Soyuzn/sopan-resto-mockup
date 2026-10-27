@@ -13,7 +13,7 @@ export default function Hero({ r }: { r: Restaurant }) {
       <div className="relative mx-auto -mt-10 flex max-w-[1440px] flex-col items-start gap-2 px-4 pb-6 md:mt-0 md:min-h-[224px] md:justify-center md:px-16 md:py-10">
         <h1 className="font-display text-[38px] leading-[46px] md:max-w-[840px] md:text-[46px] md:leading-[58px]">{r.name}</h1>
         <p className="text-[15px] leading-[22px] text-muted md:max-w-[840px]">{r.tagline}</p>
-        <a href="#menu" className={`${btnPrimary} mt-2 w-full md:w-[196px]`}>
+        <a href="#menu" className={`${btnPrimary} press mt-2 w-full md:w-[196px]`}>
           LIHAT MENU ↓
         </a>
       </div>

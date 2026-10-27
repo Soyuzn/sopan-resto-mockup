@@ -1,5 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Promo } from "./format.ts";
+
+export type { Promo };
+
+// Single-choice group, e.g. "Level pedas" or "Ukuran". price is the extra charge (0 = free).
+export type OptionGroup = { name: string; required: boolean; choices: { name: string; price: number }[] };
 
 export type MenuItem = {
   name: string;
@@ -7,9 +13,12 @@ export type MenuItem = {
   price: number;
   image: string;
   available: boolean;
+  options?: OptionGroup[];
 };
 
-export type Category = { name: string; items: MenuItem[] };
+// Category options apply to every item in it unless the item sets its own `options` ([] = none).
+export type Category = { name: string; items: MenuItem[]; options?: OptionGroup[] };
+
 
 export type Restaurant = {
   slug: string;
@@ -22,6 +31,7 @@ export type Restaurant = {
   brandColor: string;
   heroImage: string;
   categories: Category[];
+  promo?: Promo;
   meta: {
     scheme: "a" | "b";
     sources: string[];
@@ -78,6 +88,31 @@ export function validate(d: any, slug: string): string[] {
         if (typeof it?.available !== "boolean") e.push(`${q}.available harus true atau false`);
       });
     });
+  const groups = (g: unknown, p: string) => {
+    if (g === undefined) return;
+    if (!Array.isArray(g)) return e.push(`${p} harus array`);
+    g.forEach((o, i) => {
+      const q = `${p}[${i}]`;
+      str(o?.name, `${q}.name`);
+      if (typeof o?.required !== "boolean") e.push(`${q}.required harus true atau false`);
+      if (!Array.isArray(o?.choices) || o.choices.length < 2) return e.push(`${q}.choices harus array berisi minimal 2 pilihan`);
+      o.choices.forEach((c: { name?: unknown; price?: unknown }, j: number) => {
+        str(c?.name, `${q}.choices[${j}].name`);
+        if (!Number.isInteger(c?.price) || (c.price as number) < 0) e.push(`${q}.choices[${j}].price harus bilangan bulat, 0 kalau gratis`);
+      });
+    });
+  };
+  if (Array.isArray(d.categories))
+    d.categories.forEach((c: { options?: unknown; items?: { options?: unknown }[] } | null, i: number) => {
+      groups(c?.options, `categories[${i}].options`);
+      if (Array.isArray(c?.items)) c.items.forEach((it, j) => groups(it?.options, `categories[${i}].items[${j}].options`));
+    });
+  const pr = d.promo;
+  if (pr !== undefined) {
+    if (!Number.isInteger(pr?.minSubtotal) || pr.minSubtotal <= 0) e.push("promo.minSubtotal harus bilangan bulat rupiah");
+    if (!Number.isInteger(pr?.percent) || pr.percent < 1 || pr.percent > 100) e.push("promo.percent harus 1 sampai 100");
+    if (pr?.maxDiscount !== undefined && (!Number.isInteger(pr.maxDiscount) || pr.maxDiscount <= 0)) e.push("promo.maxDiscount harus bilangan bulat rupiah");
+  }
   const m = d.meta;
   if (!m || (m.scheme !== "a" && m.scheme !== "b")) e.push('meta.scheme harus "a" atau "b"');
   if (!Array.isArray(m?.sources)) e.push("meta.sources harus array");

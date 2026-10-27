@@ -9,7 +9,8 @@ import { btnPrimary, btnSecondary, card } from "./ui";
 function waMessage(o: Order, restaurant: string) {
   return [
     `Halo ${restaurant}, saya ${o.name} mau pesan (No. ${o.number}):`,
-    ...o.lines.map((l) => `- ${l.qty}x ${l.name} ${rupiah(l.qty * l.price)}`),
+    ...o.lines.map((l) => `- ${l.qty}x ${l.name}${l.variant ? ` (${l.variant})` : ""} ${rupiah(l.qty * l.price)}`),
+    o.discount ? `Diskon promo: -${rupiah(o.discount)}` : "",
     `Total: ${rupiah(o.total)}`,
     `Tipe: ${o.type}`,
     o.type === "Antar" ? `Alamat: ${o.address}` : "",
@@ -62,11 +63,18 @@ export default function Confirmation({ slug, restaurant, whatsapp }: { slug: str
           <li key={l.id} className="flex justify-between gap-3 py-2.5 text-sm">
             <span>
               {l.name} <span className="text-muted">× {l.qty}</span>
+              {l.variant && <span className="block text-xs text-muted">{l.variant}</span>}
             </span>
             <span className="shrink-0">{rupiah(l.qty * l.price)}</span>
           </li>
         ))}
       </ul>
+      {order.discount > 0 && (
+        <div className="flex justify-between text-sm">
+          <span className="text-muted">Diskon promo</span>
+          <span className="text-brand">-{rupiah(order.discount)}</span>
+        </div>
+      )}
       <div className="flex items-baseline justify-between">
         <span className="font-semibold">Total</span>
         <span className="font-display text-[28px] text-brand">{rupiah(order.total)}</span>

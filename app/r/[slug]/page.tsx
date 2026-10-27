@@ -5,6 +5,7 @@ import CategoryNav from "@/components/CategoryNav";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import OptionSheet from "@/components/OptionSheet";
 import InfoBar from "@/components/InfoBar";
 import MenuSection from "@/components/MenuSection";
 import { getRestaurant } from "@/lib/restaurant";
@@ -30,6 +31,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ slu
       <Footer r={r} />
       <CartBar />
       <CartSheet name={r.name} />
+      <OptionSheet />
     </>
   );
 }

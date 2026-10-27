@@ -17,8 +17,8 @@ export default function Header({ name, slug }: { name: string; slug: string }) {
           <Link href={`/r/${slug}#menu`}>MENU</Link>
           <Link href={`/r/${slug}#info`}>INFO</Link>
         </nav>
-        <button type="button" onClick={() => setOpen(true)} className={`${btnPrimary} shrink-0 md:w-[168px]`}>
-          Keranjang ({count})
+        <button type="button" onClick={() => setOpen(true)} className={`${btnPrimary} press shrink-0 md:w-[168px]`}>
+          Keranjang (<span key={count} className="bump inline-block">{count}</span>)
         </button>
       </div>
     </header>

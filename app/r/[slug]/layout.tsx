@@ -25,7 +25,7 @@ export default async function RestaurantLayout({ children, params }: Props) {
   return (
     <div style={theme} className="min-h-dvh bg-page">
       <DemoBanner name={r.name} />
-      <CartProvider slug={r.slug}>{children}</CartProvider>
+      <CartProvider slug={r.slug} promo={r.promo}>{children}</CartProvider>
     </div>
   );
 }

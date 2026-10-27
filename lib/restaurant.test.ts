@@ -1,6 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { discountFor } from "./format.ts";
 import { getRestaurant, listSlugs, validate } from "./restaurant.ts";
 
 test("every data file is valid", () => {
@@ -15,4 +16,20 @@ test("validator reports readable errors", () => {
   const e = validate(d, "contoh");
   assert.equal(e.length, 3, e.join("\n"));
   assert.match(e.join(), /whatsapp[^]*brandColor[^]*price/);
+});
+
+test("validator checks options and promo", () => {
+  const d = structuredClone(getRestaurant("contoh")!) as unknown as Record<string, unknown>;
+  (d.categories as { options?: unknown }[])[0].options = [{ name: "Level pedas", required: "ya", choices: [{ name: "Pedas", price: 0 }] }];
+  d.promo = { minSubtotal: 100000, percent: 150 };
+  const e = validate(d, "contoh");
+  assert.equal(e.length, 3, e.join("\n"));
+});
+
+test("discount applies from minSubtotal and respects the cap", () => {
+  const promo = { minSubtotal: 100000, percent: 55, maxDiscount: 30000 };
+  assert.equal(discountFor(99000, promo), 0);
+  assert.equal(discountFor(50000, { minSubtotal: 50000, percent: 55 }), 27500);
+  assert.equal(discountFor(100000, promo), 30000);
+  assert.equal(discountFor(100000, undefined), 0);
 });

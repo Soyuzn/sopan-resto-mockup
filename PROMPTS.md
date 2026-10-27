@@ -6,6 +6,8 @@ Jalankan tiap sesi di sesi Claude Code yang **baru** (`/clear` atau terminal bar
 
 ## Sesi 0: Bangun template (sekali saja, tidak masuk perbandingan)
 
+Status: **selesai**, live di https://sopan-resto-mockup.vercel.app/r/contoh. Sudah termasuk sheet opsi menu, keranjang otomatis terbuka saat tambah, banner promo, dan motion ringan (lihat CLAUDE.md).
+
 ```
 Baca CLAUDE.md. Bangun template Next.js sesuai dokumen itu.
 
@@ -31,6 +33,11 @@ Input:
 
 Cari info publik (nama, alamat, jam buka, jenis masakan, menu populer, kisaran harga) lewat web search. Jangan ambil foto dari platform delivery atau Google Maps; pakai foto bebas lisensi sesuai jenis makanan. Tandai semua data yang tidak pasti di meta.needsConfirmation.
 
+Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
+- Tambahkan opsi sederhana per kategori: level pedas untuk makanan berbumbu, ukuran untuk minuman. Tambahan harga Rp0 kecuali ada sumber.
+- Isi promo contoh (min Rp100.000, diskon 55%, maks Rp30.000) supaya banner promo tampil.
+- Catat "options" dan "promo" di meta.needsConfirmation.
+
 Ikuti alur kerja per lead di CLAUDE.md sampai live, lalu isi laporan sesuai REPORT.md.
 Catat jam mulai sekarang.
 ```
@@ -48,8 +55,14 @@ Input:
 - Menu: <tempel daftar menu + harga>
 - Foto: <lampirkan atau sebut path file, minimal 3>
 - Info lain (opsional): alamat, jam buka, nomor WA
+- Varian/opsi menu (opsional): <misal level pedas, ukuran minuman, beserta tambahan harga>
+- Promo (opsional): <misal diskon 20% min belanja Rp100.000>
 
 Gunakan hanya data dari input ini. Jangan melakukan web search kecuali untuk hal yang benar-benar kosong, dan catat kalau melakukannya.
+
+Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
+- Kalau owner memberi varian (level pedas, ukuran, topping) dan promo, pakai persis seperti itu.
+- Kalau tidak ada, tambahkan opsi generik Rp0 dan promo contoh, lalu catat "options" dan "promo" di meta.needsConfirmation.
 
 Ikuti alur kerja per lead di CLAUDE.md sampai live, lalu isi laporan sesuai REPORT.md.
 Catat jam mulai sekarang.
