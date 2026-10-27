@@ -1,0 +1,95 @@
+{
+  "slug": "dapur-amali",
+  "name": "Dapur Amali",
+  "tagline": "Sop dan opor rumahan dengan sentuhan asap. Segera buka November 2026.",
+  "city": "Segera hadir",
+  "address": "Alamat menyusul",
+  "hours": "Segera buka, November 2026",
+  "whatsapp": "6281200000000",
+  "brandColor": "#9c7638",
+  "heroImage": "/restaurants/dapur-amali/hero.webp",
+  "templates": ["luxury", "classic", "editorial"],
+  "headline": "Segera buka November 2026",
+  "categories": [
+    {
+      "name": "Sop",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            { "name": "Tidak pedas", "price": 0 },
+            { "name": "Sedang", "price": 0 },
+            { "name": "Pedas", "price": 0 }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Sop Djanda",
+          "description": "Sop bening daging sapi, cabai hijau, sambal ijo, dan jeruk nipis.",
+          "price": 65000,
+          "image": "/restaurants/dapur-amali/sop-djanda.webp",
+          "available": true
+        },
+        {
+          "name": "Sop Buntut",
+          "description": "Buntut sapi, kentang, wortel, jeruk limau, dan sambal.",
+          "price": 240000,
+          "image": "/restaurants/dapur-amali/sop-buntut.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Opor",
+      "items": [
+        {
+          "name": "Opor Susu Ayam",
+          "description": "Ayam dalam kuah opor susu, telur rebus, dan bawang goreng.",
+          "price": 55000,
+          "image": "/restaurants/dapur-amali/opor-susu-ayam.webp",
+          "available": true
+        },
+        {
+          "name": "Opor Sapi Asap",
+          "description": "Irisan daging sapi asap dalam kuah opor susu, telur rebus.",
+          "price": 63000,
+          "image": "/restaurants/dapur-amali/opor-sapi-asap.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Daging Asap",
+      "items": [
+        {
+          "name": "Smoked Beef Brisket",
+          "description": "Brisket sapi asap dalam kemasan, tinggal dihangatkan.",
+          "price": 575000,
+          "image": "/restaurants/dapur-amali/smoked-beef-brisket.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": { "minSubtotal": 200000, "percent": 20, "maxDiscount": 40000 },
+  "meta": {
+    "scheme": "b",
+    "sources": ["owner"],
+    "needsConfirmation": [
+      "city",
+      "address",
+      "hours",
+      "whatsapp",
+      "description",
+      "options",
+      "promo",
+      "brandColor",
+      "image: Sop Djanda (dugaan dari foto sop bening dengan sambal ijo)",
+      "name: Opor Sapi Asap (label di foto: Opor Susu Sapi Asap)",
+      "name: Sop Buntut (label di foto: Sop Paling Buntut)",
+      "image: Smoked Beef Brisket (foto kemasan bermerek SMOKED HOUSE.ID, bukan nama Dapur Amali)"
+    ]
+  }
+}
