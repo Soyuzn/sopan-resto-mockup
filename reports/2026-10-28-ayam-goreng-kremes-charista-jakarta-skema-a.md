@@ -25,7 +25,7 @@
 
 ## Kualitas data
 - Jumlah menu yang tampil: 24 menu dalam 5 kategori (Paket Nasi, Ayam, Nasi & Mie, Tambahan, Minuman)
-- Jumlah foto yang relevan: 14 dari 24 cocok langsung (ayam goreng, geprek, bakar, gudeg, tahu, es teh, es jeruk, es lemon tea). 10 memakai foto paling mirip, dicatat di needsConfirmation.
+- Jumlah foto yang relevan: 17 dari 24 cocok langsung (ayam goreng, geprek, bakar, gudeg, tahu, es teh, es jeruk, es lemon tea). 7 memakai foto paling mirip, dicatat di needsConfirmation.
 - Field di needsConfirmation: cabang, whatsapp, hours, price, brandColor, options, promo, menu yang tidak dimasukkan, heroImage, image untuk 7 menu
 - Data yang kemungkinan salah:
   - Harga dari direktori yang terakhir diperbarui April 2023. Harga GoFood saat ini lebih tinggi (Paket A Rp34.500 vs Rp29.500), sebagian karena markup platform.
