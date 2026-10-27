@@ -48,42 +48,42 @@
       "items": [
         {
           "name": "Paket A",
-          "description": "Nasi, ayam goreng kremes, sambal, lalapan.",
+          "description": "Nasi, ayam kremes, lalapan.",
           "price": 29500,
           "image": "/library/ayam-goreng.webp",
           "available": true
         },
         {
           "name": "Paket B",
-          "description": "Nasi, ayam goreng kremes, tahu tempe, sambal, lalapan.",
+          "description": "Plus tahu tempe dan lalapan.",
           "price": 32500,
           "image": "/library/ayam-goreng.webp",
           "available": true
         },
         {
           "name": "Paket C",
-          "description": "Nasi, ayam geprek kremes, sambal bawang, lalapan.",
+          "description": "Nasi, geprek, sambal bawang.",
           "price": 29500,
           "image": "/library/ayam-geprek.webp",
           "available": true
         },
         {
           "name": "Paket D",
-          "description": "Nasi, ayam geprek kremes, tahu tempe, sambal bawang.",
+          "description": "Geprek plus tahu tempe.",
           "price": 32500,
           "image": "/library/ayam-geprek.webp",
           "available": true
         },
         {
           "name": "Paket E",
-          "description": "Nasi, ayam bakar, sambal, lalapan.",
+          "description": "Nasi, ayam bakar, lalapan.",
           "price": 30500,
           "image": "/library/ayam-bakar.webp",
           "available": true
         },
         {
           "name": "Paket F",
-          "description": "Nasi, ayam bakar, tahu tempe, sambal, lalapan.",
+          "description": "Ayam bakar plus tahu tempe.",
           "price": 33500,
           "image": "/library/ayam-bakar.webp",
           "available": true
@@ -129,14 +129,14 @@
       "items": [
         {
           "name": "Ayam Goreng Kremes 1 Potong",
-          "description": "Paha atau dada, sambal, lalapan.",
+          "description": "Paha/dada, sambal, lalapan.",
           "price": 24000,
           "image": "/library/ayam-goreng.webp",
           "available": true
         },
         {
           "name": "Ayam Goreng Kremes 1/2 Ekor",
-          "description": "Setengah ekor, sambal, lalapan.",
+          "description": "Setengah ekor, sambal.",
           "price": 44500,
           "image": "/library/ayam-goreng.webp",
           "available": true,
@@ -163,7 +163,7 @@
         },
         {
           "name": "Ayam Goreng Kremes 1 Ekor",
-          "description": "Satu ekor utuh, sambal, lalapan.",
+          "description": "Satu ekor utuh, sambal.",
           "price": 86500,
           "image": "/library/ayam-goreng.webp",
           "available": true,
@@ -190,14 +190,14 @@
         },
         {
           "name": "Ayam Geprek Kremes 1 Potong",
-          "description": "Paha atau dada, sambal bawang, lalapan.",
+          "description": "Paha/dada, sambal bawang.",
           "price": 24000,
           "image": "/library/ayam-geprek.webp",
           "available": true
         },
         {
           "name": "Ayam Geprek Kremes 1/2 Ekor",
-          "description": "Setengah ekor, sambal bawang, lalapan.",
+          "description": "Setengah ekor, sambal bawang.",
           "price": 44500,
           "image": "/library/ayam-geprek.webp",
           "available": true,
@@ -224,7 +224,7 @@
         },
         {
           "name": "Ayam Bakar 1 Potong",
-          "description": "Paha atau dada, sambal, lalapan.",
+          "description": "Paha/dada, sambal, lalapan.",
           "price": 25000,
           "image": "/library/ayam-bakar.webp",
           "available": true
@@ -256,28 +256,28 @@
       "items": [
         {
           "name": "Nasi Gudeg Komplit",
-          "description": "Gudeg, sambal goreng krecek, telur, ayam suwir.",
+          "description": "Gudeg, krecek, telur, suwir.",
           "price": 25000,
           "image": "/library/nasi-gudeg.webp",
           "available": true
         },
         {
           "name": "Nasi Telur Kremes",
-          "description": "Nasi, telur bumbu saus spesial.",
+          "description": "Telur bumbu saus spesial.",
           "price": 18000,
           "image": "/library/nasi-campur.webp",
           "available": true
         },
         {
           "name": "Indomie Ayam Geprek",
-          "description": "Indomie, ayam geprek, sambal bawang, lalapan.",
+          "description": "Plus ayam geprek, lalapan.",
           "price": 31000,
           "image": "/library/mie-goreng.webp",
           "available": true
         },
         {
           "name": "Indomie Ayam Kremes",
-          "description": "Indomie, ayam goreng kremes, sambal, lalapan.",
+          "description": "Plus ayam kremes, lalapan.",
           "price": 31000,
           "image": "/library/mie-goreng.webp",
           "available": true
@@ -289,14 +289,14 @@
       "items": [
         {
           "name": "Tahu Tempe Goreng Kremes",
-          "description": "Tahu dan tempe goreng dengan kremesan.",
+          "description": "Tahu tempe dan kremesan.",
           "price": 6500,
           "image": "/library/tahu.webp",
           "available": true
         },
         {
           "name": "Kremesan",
-          "description": "Satu bungkus kremesan renyah.",
+          "description": "Satu bungkus, renyah.",
           "price": 12000,
           "image": "/library/tempe-mendoan.webp",
           "available": true
@@ -310,7 +310,7 @@
         },
         {
           "name": "Nasi Putih",
-          "description": "Satu porsi nasi putih hangat.",
+          "description": "Satu porsi nasi hangat.",
           "price": 6500,
           "image": "/library/nasi-uduk.webp",
           "available": true
@@ -366,7 +366,7 @@
         },
         {
           "name": "Es Jeruk",
-          "description": "Jeruk segar dan gula alami.",
+          "description": "Jeruk segar, gula alami.",
           "price": 12000,
           "image": "/library/es-jeruk.webp",
           "available": true
