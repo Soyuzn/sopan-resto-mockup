@@ -45,8 +45,8 @@ export default function Header({
 
   // Restaurant logos are usually made for light backgrounds, so they sit on a white chip in every template.
   const brand = logo ? (
-    <span className="flex h-11 items-center rounded-md bg-white px-2.5 py-1">
-      <Image src={logo} alt={name} width={160} height={48} className="h-9 w-auto max-w-[140px] object-contain md:max-w-[180px]" />
+    <span className="flex h-12 items-center rounded-md bg-white px-2 py-1 md:h-14">
+      <Image src={logo} alt={name} width={160} height={52} className="h-10 w-auto max-w-[140px] object-contain md:h-12 md:max-w-[180px]" />
     </span>
   ) : template === "playful" ? (
       <span className="truncate font-display text-[28px] leading-none uppercase md:text-[32px]">

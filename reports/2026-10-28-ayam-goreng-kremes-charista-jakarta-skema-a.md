@@ -12,6 +12,7 @@
 - Sesi asli dibuat sebelum ada sistem 5 template, jadi hanya punya satu versi (`classic`). Setelah template baru selesai, lead ini ditambah 2 template (`simple` sebagai versi utama dan `playful`) dan `headline` "Ayam kremes. Renyah gurih.". Waktu tambahan ini tidak dihitung di durasi di atas.
 - URL tetap `/r/ayam-goreng-kremes-charista-jakarta` (membuka versi Simpel). Versi lain: `/simple`, `/classic`, `/playful`, bisa dipindah lewat tombol di banner.
 - Logo: dicari lewat Google sesuai aturan baru. Gambar berlabel "logo" di direktori ternyata foto makanan dari GoFood (tidak dipakai), dan foto profil Instagram tidak bisa diambil. Logo masuk `needsConfirmation`; minta file logo dari owner.
+- Logo resmi kemudian diberikan tim Sopan: dipotong margin putihnya dan dipasang di header (chip putih, terbaca di ketiga versi). `brandColor` diganti dari tebakan `#B5561C` ke merah logo `#dd1b1b`, lolos cek kontras di ketiga template.
 
 ## Usage
 - Token input / output: tidak terukur (sesi interaktif di desktop app; cek usage akun sebelum/sesudah)

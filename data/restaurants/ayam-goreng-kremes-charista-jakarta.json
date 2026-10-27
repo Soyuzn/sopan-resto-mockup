@@ -6,8 +6,9 @@
   "address": "Jl. Otista 1 No. 5, Kampung Melayu, Jatinegara, Jakarta Timur",
   "hours": "Senin sampai Sabtu, 09.30 sampai 20.00",
   "whatsapp": "6281200000000",
-  "brandColor": "#B5561C",
+  "brandColor": "#dd1b1b",
   "heroImage": "/library/hero-meja-nusantara.webp",
+  "logo": "/restaurants/ayam-goreng-kremes-charista-jakarta/logo.webp",
   "templates": [
     "simple",
     "classic",
@@ -398,14 +399,14 @@
       "https://www.carikulinerindonesia.com/10953680/ayam-goreng-kremes-charista-kampung-melayu (alamat, jam, menu, harga; update April 2023)",
       "https://www.carikulinerindonesia.com/cabang/ayam-goreng-kremes-charista/ (daftar cabang)",
       "https://gofood.co.id/jakarta/restaurant/ayam-goreng-kremes-charista-kampung-melayu-704ba2f1-fbf7-4d0d-9489-a9eb679998f7 (pembanding harga, teks saja)",
-      "https://www.instagram.com/ayamgorengkremescharista/ (jam buka, lewat hasil web search)"
+      "https://www.instagram.com/ayamgorengkremescharista/ (jam buka, lewat hasil web search)",
+      "Logo: file resmi dari tim Sopan (28 Okt 2026); brandColor diambil dari merah logo"
     ],
     "needsConfirmation": [
       "cabang (dipilih Kampung Melayu; ada juga Jl. Otista Raya No.60A, Bidara Cina)",
       "whatsapp",
       "hours (direktori 2023 menulis Selasa dan Rabu tutup lebih awal, Minggu tidak tercantum)",
       "price (data April 2023; harga GoFood saat ini lebih tinggi)",
-      "brandColor",
       "options",
       "promo",
       "menu tidak dimasukkan: Petai Sambal Gongso, Kerupuk Putih, Kerupuk Coklat",
@@ -416,8 +417,7 @@
       "image: Sayur Asem",
       "image: Nasi Putih",
       "image: Teh Manis Hangat",
-      "heroImage",
-      "logo (logo resmi belum ketemu lewat Google; minta file dari owner)"
+      "heroImage"
     ]
   }
 }
