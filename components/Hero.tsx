@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { rupiah } from "@/lib/format";
+import { rupiah, type Template } from "@/lib/format";
 import type { Restaurant } from "@/lib/restaurant";
 import { btnPrimary } from "./ui";
 
@@ -14,8 +14,8 @@ const lines = (text: string) =>
 
 const available = (r: Restaurant) => r.categories.flatMap((c) => c.items).filter((i) => i.available);
 
-export default function Hero({ r }: { r: Restaurant }) {
-  switch (r.template) {
+export default function Hero({ r, template }: { r: Restaurant; template: Template }) {
+  switch (template) {
     case "luxury":
       return <LuxuryHero r={r} />;
     case "simple":

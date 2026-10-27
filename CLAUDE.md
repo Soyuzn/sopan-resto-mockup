@@ -6,11 +6,23 @@ Konteks permanen untuk Claude Code. Baca file ini dulu di setiap sesi.
 
 Tim customer Sopan membalas leads pemilik restoran di WhatsApp dengan **link mockup website restoran mereka sendiri**: landing page sederhana + flow checkout. Targetnya cepat (menit, bukan jam) supaya lead belum dingin.
 
-Satu codebase template, banyak restoran. Tiap restoran = satu file data JSON = satu URL.
+Satu codebase template, banyak restoran. **Tiap restoran = satu file data JSON = satu slug dengan 3 versi mockup** (3 dari 5 template yang paling cocok). Owner bisa berpindah versi lewat tombol di banner atas.
 
 ```
-https://sopan-resto-mockup.vercel.app/r/<slug>
+https://sopan-resto-mockup.vercel.app/r/<slug>             -> membuka versi utama (template pertama)
+https://sopan-resto-mockup.vercel.app/r/<slug>/<template>  -> versi tertentu, misal /r/<slug>/simple
 ```
+
+Link yang dikirim ke lead cukup `/r/<slug>`. Isi keranjang ikut terbawa saat pindah versi. Link lama `/r/<slug>/checkout` dan `/r/<slug>/konfirmasi` tetap jalan (diarahkan ke versi utama).
+
+## Alur singkat (dari input sampai link)
+
+1. Tim memberi data resto, salah satu dari dua bentuk:
+   - **Nama saja (skema a):** riset lewat web search: alamat, jam buka, jenis masakan, menu dan harga, warna brand, dan **logo** (boleh dari Google, lihat Aturan aset). Semua yang tidak pasti masuk `meta.needsConfirmation`.
+   - **Nama + menu + harga + produk (skema b):** langsung pakai data itu, tanpa riset kecuali untuk yang benar-benar kosong (misal logo atau alamat).
+2. Setelah data terkumpul, **pilih 3 dari 5 template** yang paling cocok (lihat bagian Template), urutkan dari yang paling cocok.
+3. Bangun mockup: tulis `data/restaurants/<slug>.json` dengan `templates` berisi 3 template itu, foto dari perpustakaan (`data/library.json`) atau foto owner, logo kalau ada. Template dan aset mengikuti Figma SONAR dan komponen yang sudah ada; jangan ubah komponen di sesi lead.
+4. Hasil akhir: slug live di Vercel (`/r/<slug>`) dengan 3 versi, QA lolos, laporan, dan draft pesan WA.
 
 Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel. Contoh lengkap semua fitur: `/r/contoh` (`data/restaurants/contoh.json`).
 
@@ -36,9 +48,9 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
 - Aset dari Figma boleh dipakai ulang (ikon, ilustrasi, foto contoh).
 - Visual harus konsisten dengan flow SONAR yang sudah ada.
 
-## Template (pilih satu per resto)
+## Template (pilih 3 per resto)
 
-Satu codebase, 5 gaya. Pilih lewat field `template` di JSON resto (tanpa field = `classic`). Cart, sheet opsi, checkout, dan konfirmasi sama di semua template, hanya warna, font, dan radiusnya yang mengikuti template. Yang berbeda strukturnya: header, hero, kartu menu, grid, dan tab kategori.
+Satu codebase, 5 gaya. Tiap resto mendapat **3 versi**: isi field `templates` di JSON resto dengan 3 template, urut dari yang paling cocok (yang pertama jadi versi utama di `/r/<slug>`). Field lama `template` (satu template) masih didukung, tapi jangan dipakai untuk lead baru. Cart, sheet opsi, checkout, dan konfirmasi sama di semua template, hanya warna, font, dan radiusnya yang mengikuti template. Yang berbeda strukturnya: header, hero, kartu menu, grid, dan tab kategori.
 
 | `template` | Kesan | Cocok untuk | Font judul | `brandColor` default |
 |---|---|---|---|---|
@@ -52,9 +64,13 @@ Cara memilih (urut dari yang paling menentukan):
 1. **Kategori dan kisaran harga.** Harga rata-rata di atas Rp75.000 dan konsep dine-in premium: `luxury`. Kafe atau kopi sebagai menu utama: `editorial`. Satu menu andalan yang jelas (ayam goreng, geprek, burger): `simple`. Mie, bakso, wok, jajanan kaki lima: `playful`. Selain itu (rumah makan, warung keluarga, masakan daerah): `classic`.
 2. **Warna brand resto** (logo, papan nama, kemasan). Kalau warna brand merah atau oranye terang, `simple` atau `playful` biasanya paling pas. Hijau, krem, atau cokelat: `editorial` atau `classic`. Hitam, emas, atau monokrom: `luxury`.
 3. **Kesan dari foto atau ulasan publik.** Ramai dan muda: `playful`. Tenang dan estetik: `editorial`. Elegan: `luxury`.
-4. Kalau ragu, pakai `classic`.
+4. Kalau ragu, pakai `classic` sebagai salah satu dari tiga.
 
-Catat template dan alasannya di laporan (bagian Ringkasan di `REPORT.md`).
+Pilih 3 yang **berbeda karakter**, supaya owner benar-benar punya pilihan: misal untuk ayam goreng kremes `["simple", "playful", "classic"]`, untuk kafe `["editorial", "simple", "luxury"]`, untuk fine dining `["luxury", "editorial", "classic"]`. Urutan menentukan versi yang dibuka pertama.
+
+`brandColor` harus lolos cek kontras di **ketiga** template sekaligus. Warna menengah (tidak terlalu terang, tidak terlalu gelap) biasanya lolos di latar putih, sage, dan hitam. Kalau gagal, geser warna brand sedikit lebih gelap atau lebih terang (contoh: emas `#b88f4d` gagal di `simple`, `#a87d3d` lolos di classic, simple, dan playful).
+
+Catat 3 template, urutannya, dan alasannya di laporan (bagian Ringkasan di `REPORT.md`).
 
 Aturan per template:
 - `brandColor` dipakai untuk harga dan tombol di atas latar template, jadi validator menolak warna yang kontrasnya di bawah 3:1 terhadap latar (misal krem di `simple` yang putih). Kalau warna brand asli resto gagal, pakai versi yang lebih gelap atau lebih terang dari warna yang sama, atau pakai default template.
@@ -64,8 +80,9 @@ Aturan per template:
 - `playful` menampilkan semua nama menu di ticker dan menu pertama di tiket "MENU PILIHAN". Jam buka di papan neon diambil dari `hours` kalau formatnya "10.00 sampai 21.00".
 - `editorial` menampilkan nama resto sangat besar di tengah foto hero, jadi `heroImage` harus foto suasana atau meja yang tidak terlalu ramai di tengah.
 
-Contoh live tiap template (data fiktif, untuk dilihat tim dan untuk QA):
-`/r/contoh` (classic), `/r/contoh-luxury`, `/r/contoh-simple`, `/r/contoh-editorial`, `/r/contoh-playful`.
+Contoh live (data fiktif, untuk dilihat tim dan untuk QA):
+- `/r/contoh`: satu resto dengan 3 versi (`classic`, `simple`, `playful`) dan tombol pindah versi di banner.
+- `/r/contoh-luxury`, `/r/contoh-simple`, `/r/contoh-editorial`, `/r/contoh-playful`: satu template masing-masing.
 
 Kode: token warna dan font per template di `app/globals.css` (`:root:has([data-template=...])`), variant Tailwind `luxury:`, `simple:`, `editorial:`, `playful:`, `classic:` untuk perbedaan kecil, dan komponen `Hero`, `Header`, `DishCard`, `MenuSection`, `CategoryNav` untuk perbedaan struktur. Daftar template dan warna default di `lib/format.ts` (`TEMPLATES`).
 
@@ -109,6 +126,8 @@ Kode: token warna dan font per template di `app/globals.css` (`:root:has([data-t
    - Halaman konfirmasi: badge centang "pop", nomor pesanan dummy, daftar item **dengan foto**, diskon, total, blok bayar mock, tombol "Hubungi via WhatsApp"
 3. Banner tipis di atas (`components/DemoBanner.tsx`), selalu memakai identitas Sopan, bukan `brandColor` resto:
    - Gradasi hijau Sopan (`#2E7D2C` ke `#3CA33B`), teks putih, pill putih "CONTOH", lalu "Tampilan website untuk **<nama resto>**, dibuat oleh [logo Sopan putih]". Di mobile ", dibuat" disembunyikan supaya tetap satu baris.
+   - **Logo Sopan bisa diklik**, membuka https://www.sopan.id di tab baru.
+   - **Tombol pindah versi** ("Lihat gaya: Simpel / Ceria / Klasik") kalau resto punya lebih dari satu template (`components/TemplateSwitcher.tsx`). Tombol membawa ke halaman yang sama di versi lain (menu, checkout, atau konfirmasi). Di mobile tombolnya turun ke baris kedua. Label: classic Klasik, luxury Mewah, simple Simpel, editorial Editorial, playful Ceria.
    - Watermark outline "S" dari logo Sopan, dan kilau halus yang lewat tiap 6 detik (mati kalau reduce motion).
    - Aset Sopan di `public/sopan/`: `logo-white.svg` (logo lengkap putih), `mark.svg` (S dua warna hijau), `mark-outline.svg` (S garis putih). Jangan dipakai untuk aset resto.
 
@@ -137,7 +156,8 @@ CSS ada di `app/globals.css`, ditambah `components/Reveal.tsx` untuk scroll. Sem
   "whatsapp": "62812xxxxxxx",
   "brandColor": "#hex",
   "heroImage": "/library/hero-meja-nusantara.webp",
-  "template": "classic | luxury | simple | editorial | playful",
+  "templates": ["simple", "playful", "classic"],
+  "logo": "Opsional. /restaurants/<slug>/logo.webp",
   "headline": "Opsional. Ayam kremes. Bikin nagih.",
   "categories": [
     {
@@ -179,7 +199,8 @@ Format yang divalidasi saat build (`npm test` atau `npm run build` gagal dengan 
 - `whatsapp`: `62812...` tanpa `+`/spasi. `brandColor`: hex 6 digit. `price`: angka rupiah tanpa titik.
 - `options` (opsional) boleh di level **kategori** (berlaku untuk semua menu di kategori itu) atau di level **item** (menimpa opsi kategori; `"options": []` berarti menu itu tanpa opsi). Tiap grup: `name`, `required`, dan minimal 2 `choices` berisi `{ name, price }`. `price` adalah tambahan harga (0 = gratis). Satu grup = pilih satu.
 - `promo` (opsional): `minSubtotal`, `percent` (1 sampai 100), `maxDiscount` opsional. Tanpa `promo`, banner tidak muncul. Atur `minSubtotal` sekitar 3 sampai 4 kali harga menu rata-rata, supaya satu item saja belum memenuhi syarat dan banner "Tambah RpX lagi" sempat terlihat (QA akan gagal kalau item pertama langsung memenuhi syarat).
-- `template` (opsional, default `classic`) dan `headline` (opsional): lihat bagian Template.
+- `templates` (1 sampai 3 template berbeda, untuk lead baru selalu 3) dan `headline` (opsional): lihat bagian Template.
+- `logo` (opsional): path lokal logo resto. Tampil di header dalam chip putih kecil supaya terbaca di semua template. Tanpa `logo`, header menampilkan nama resto sebagai teks.
 
 Panduan isi opsi dan promo:
 - Buat sederhana: maksimal 2 grup per kategori. Pola umum: makanan berbumbu → "Level pedas" (wajib, Rp0) dan "Porsi" (opsional, Jumbo berbayar). Minuman → "Ukuran" (wajib) dan "Gula" atau "Es" (opsional). Camilan biasanya tanpa opsi, supaya tombol tambah langsung membuka keranjang.
@@ -190,6 +211,12 @@ Panduan isi opsi dan promo:
 
 - **Jangan download atau pakai foto dari GoFood, GrabFood, ShopeeFood, Google Maps, atau Instagram resto.** Foto di sana milik platform atau fotografer, dan scraping melanggar ToS.
 - Info teks publik yang umum (nama, alamat, jam buka, kategori masakan) boleh dicari lewat web search untuk dirangkum, dengan sumber dicatat di `meta.sources`.
+- **Logo resto boleh diambil dari Google** (web search atau Google Images), karena mockup ini dibuat untuk resto itu sendiri. Aturannya:
+  - Utamakan logo resmi: website resto, akun resmi, atau papan nama. Hindari logo buatan fans, logo yang terpotong, atau logo yang ada watermark-nya.
+  - Pilih versi paling tajam (SVG atau PNG transparan kalau ada). Simpan ke `public/restaurants/<slug>/logo.<png|svg|webp>`, kompres PNG ke WebP dengan lebar maks 400px.
+  - Isi field `logo` di JSON, catat URL sumbernya di `meta.sources`, dan tambahkan `"logo"` ke `meta.needsConfirmation`.
+  - Kalau logo tidak ketemu atau kualitasnya jelek, jangan isi `logo`. Header akan menampilkan nama resto sebagai teks.
+  - Izin ini **hanya untuk logo**. Foto makanan tetap tidak boleh diambil dari Google, Google Maps, GoFood, GrabFood, ShopeeFood, atau Instagram.
 - **Perpustakaan foto generik** (`public/library/`, daftar di `data/library.json`): 50 foto menu Indonesia umum + 3 foto hero, gaya seragam (piring keramik krem, kain linen, cahaya hangat). Sumbernya gambar AI dari Figma (file "Sopan Resto Mockup · Photo Library", key `mRtxjGnbmmWMcdOb1olZt0`) dan contoh SONAR, jadi aman dipakai tanpa atribusi.
   - Cara pakai: cari menu di `data/library.json` lewat `name` atau `keywords`, lalu tulis path-nya langsung di JSON resto (misal `"image": "/library/soto-ayam.webp"`, `"heroImage": "/library/hero-meja-nusantara.webp"`). Tidak perlu menyalin file.
   - Menu yang tidak ada padanannya: pakai foto paling mirip dari kategori yang sama (misal "Soto Betawi" pakai `soto-ayam`), lalu catat `"image: <nama menu>"` di `meta.needsConfirmation`.
@@ -201,12 +228,13 @@ Panduan isi opsi dan promo:
 
 ## Alur kerja per lead
 
-1. Terima input (skema a atau b, lihat `PROMPTS.md`)
-2. Kumpulkan/rapikan data, **pilih template** (lihat bagian Template), lalu tulis `data/restaurants/<slug>.json`
-3. Siapkan aset gambar
-4. `npm test` dan `npm run build` harus lolos
-5. Commit + push ke `main` → Vercel auto deploy (sekitar 40 detik; cek dengan `vercel ls sopan-resto-mockup`). Izin `git add`, `git commit`, `git push`, `npm test`, `npm run build`, `npm run qa` sudah diberikan di `.claude/settings.json`; force push diblokir.
-6. QA live: jalankan `npm run qa -- <slug>` setelah deploy Ready (skrip sudah dibungkus `caffeinate` supaya layar Mac tidak tidur di tengah QA). Skripnya (`scripts/qa.mjs`, Playwright dengan Chrome lokal) membaca JSON resto, menjalankan semua cek di bawah di 390px (landing juga di 1440px), menyimpan screenshot ke `qa-output/<slug>/`, dan keluar dengan error kalau ada yang gagal. Lihat screenshot `390-1-landing.png` dan `390-4-checkout.png` untuk cek visual. Yang dicek:
+1. Terima input (skema a: nama saja; skema b: nama + menu + harga + produk; lihat `PROMPTS.md`)
+2. Kumpulkan/rapikan data (skema a: riset web termasuk logo; skema b: pakai data owner)
+3. **Pilih 3 template** (lihat bagian Template), lalu tulis `data/restaurants/<slug>.json` dengan `templates`
+4. Siapkan aset gambar: foto dari perpustakaan atau owner, logo ke `public/restaurants/<slug>/`
+5. `npm test` dan `npm run build` harus lolos
+6. Commit + push ke `main` → Vercel auto deploy (sekitar 40 detik; cek dengan `vercel ls sopan-resto-mockup`). Izin `git add`, `git commit`, `git push`, `npm test`, `npm run build`, `npm run qa` sudah diberikan di `.claude/settings.json`; force push diblokir.
+7. QA live: jalankan `npm run qa -- <slug>` setelah deploy Ready (skrip sudah dibungkus `caffeinate` supaya layar Mac tidak tidur di tengah QA). Skripnya (`scripts/qa.mjs`, Playwright dengan Chrome lokal) membaca JSON resto dan menjalankan semua cek di bawah **untuk setiap template** resto itu di 390px (landing juga di 1440px), lalu sekali untuk link `/r/<slug>`, tombol pindah versi, dan link logo Sopan. Screenshot tersimpan di `qa-output/<slug>/<template>-...png` dan skrip keluar dengan error kalau ada yang gagal. Untuk 3 template butuh sekitar 2 sampai 3 menit, jadi jalankan di background. Lihat screenshot `<template>-390-1-landing.png` dan `<template>-390-4-checkout.png` untuk cek visual. Yang dicek:
    - Landing tampil, foto termuat, tidak ada scroll horizontal
    - Tambah menu tanpa opsi: keranjang langsung terbuka
    - Tambah menu dengan opsi: tombol nonaktif sebelum grup wajib dipilih, harga ikut opsi, varian tampil di keranjang
@@ -215,8 +243,8 @@ Panduan isi opsi dan promo:
    - Checkout: Antar terpilih default, peta tampil di area resto, cari alamat memindahkan pin, foto produk tampil di "Pesanan kamu", bar Bayar menempel di bawah layar mobile
    - Ubah qty dan hapus di keranjang, lalu checkout sampai konfirmasi; cek pesan WA berisi varian dan diskon
    - Kalau ada cek yang gagal karena template (bukan data lead), catat sebagai temuan di laporan, jangan ubah template
-7. Isi laporan sesuai `REPORT.md`
-8. Kirim: URL live + draft pesan WA singkat untuk tim customer
+8. Isi laporan sesuai `REPORT.md`
+9. Kirim: URL live `/r/<slug>` + draft pesan WA singkat untuk tim customer (sebut bahwa ada 3 pilihan gaya yang bisa dipindah lewat tombol di atas)
 
 Jangan ubah komponen template saat mengerjakan lead. Kalau template perlu diubah, catat di laporan sebagai temuan, jangan dikerjakan di sesi lead.
 

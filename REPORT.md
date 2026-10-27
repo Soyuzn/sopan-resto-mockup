@@ -20,7 +20,7 @@ Kalau dijalankan interaktif, cek `/cost` (atau usage di akun) tepat sebelum dan 
 
 ## Ringkasan
 - URL live:
-- Template dipilih + alasan:
+- Template dipilih (3, urut dari versi utama) + alasan:
 - Status: Selesai / Selesai dengan catatan / Gagal
 - Jam mulai:
 - Jam selesai:

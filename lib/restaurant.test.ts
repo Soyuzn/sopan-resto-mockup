@@ -32,13 +32,22 @@ test("every library photo in the manifest exists", () => {
 
 test("validator checks template and brand contrast", () => {
   const d = structuredClone(getRestaurant("contoh")!) as unknown as Record<string, unknown>;
+  delete d.templates;
   d.template = "retro";
-  assert.match(validate(d, "contoh").join(), /template harus salah satu/);
+  assert.match(validate(d, "contoh").join(), /template "retro" tidak dikenal/);
   d.template = "simple";
   d.brandColor = "#f6f3e8"; // cream on white
   assert.match(validate(d, "contoh").join(), /kurang kontras di template simple/);
   d.brandColor = "#de392d";
   assert.equal(validate(d, "contoh").length, 0);
+  delete d.template;
+  d.templates = ["simple", "simple"];
+  assert.match(validate(d, "contoh").join(), /1 sampai 3 template berbeda/);
+  // A mid-tone red reads on white, sage and black, so all three pass together.
+  d.templates = ["simple", "editorial", "playful"];
+  assert.equal(validate(d, "contoh").length, 0, validate(d, "contoh").join());
+  d.brandColor = "#34462e"; // dark green: fine on sage, unreadable on black
+  assert.match(validate(d, "contoh").join(), /kurang kontras di template playful/);
 });
 
 test("validator checks options and promo", () => {

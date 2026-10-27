@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
 import type { Template } from "@/lib/format";
@@ -8,18 +9,18 @@ import { btnPrimary, btnSecondary } from "./ui";
 // One header, styled per template. `overlay` puts editorial's nav over the hero photo (landing only).
 export default function Header({
   name,
-  slug,
+  logo,
   template = "classic",
   overlay = false,
   place,
 }: {
   name: string;
-  slug: string;
+  logo?: string;
   template?: Template;
   overlay?: boolean;
   place?: string;
 }) {
-  const { count, setOpen } = useCart();
+  const { count, setOpen, base } = useCart();
   const cart = (
     <>
       {template === "luxury" || template === "editorial" ? "KERANJANG" : "Keranjang"} (<span key={count} className="bump inline-block">{count}</span>)
@@ -34,7 +35,7 @@ export default function Header({
             {cart}
           </button>
           <p className="truncate text-center text-[13px] font-medium tracking-wide text-herotext uppercase">{place ?? name}</p>
-          <Link href={`/r/${slug}#menu`} className="text-base font-medium text-herotext">
+          <Link href={`${base}#menu`} className="text-base font-medium text-herotext">
             MENU ☰
           </Link>
         </div>
@@ -42,8 +43,12 @@ export default function Header({
     );
   }
 
-  const brand =
-    template === "playful" ? (
+  // Restaurant logos are usually made for light backgrounds, so they sit on a white chip in every template.
+  const brand = logo ? (
+    <span className="flex h-11 items-center rounded-md bg-white px-2.5 py-1">
+      <Image src={logo} alt={name} width={160} height={48} className="h-9 w-auto max-w-[140px] object-contain md:max-w-[180px]" />
+    </span>
+  ) : template === "playful" ? (
       <span className="truncate font-display text-[28px] leading-none uppercase md:text-[32px]">
         {name.split(" ")[0]} <span className="text-brand">{name.split(" ").slice(1).join(" ")}</span>
       </span>
@@ -60,13 +65,13 @@ export default function Header({
     <header className="sticky top-0 z-30 border-b border-line/60 bg-page/95 backdrop-blur luxury:border-0 luxury:bg-transparent luxury:backdrop-blur-none">
       <div className="mx-auto max-w-[1440px] luxury:px-4 luxury:pt-3 md:luxury:px-4 md:luxury:pt-4">
         <div className="flex h-16 items-center justify-between gap-4 px-4 md:h-[72px] md:px-16 luxury:h-14 luxury:rounded-[12px] luxury:border luxury:border-line luxury:bg-page luxury:px-3 md:luxury:h-14 md:luxury:px-4">
-          <Link href={`/r/${slug}`} className="flex min-w-0 items-center gap-2.5">
-            {(template === "classic" || template === "editorial") && <span className="icon size-6 md:size-7" style={{ "--src": "url(/icon-bowl.svg)" } as React.CSSProperties} />}
+          <Link href={base} className="flex min-w-0 items-center gap-2.5">
+            {!logo && (template === "classic" || template === "editorial") && <span className="icon size-6 md:size-7" style={{ "--src": "url(/icon-bowl.svg)" } as React.CSSProperties} />}
             {brand}
           </Link>
           <nav className="hidden gap-10 font-nav text-sm md:flex luxury:gap-6 luxury:text-xs playful:gap-8 playful:font-medium">
-            <Link href={`/r/${slug}#menu`}>{template === "playful" ? "Menu" : "MENU"}</Link>
-            <Link href={`/r/${slug}#info`} className="luxury:text-muted">
+            <Link href={`${base}#menu`}>{template === "playful" ? "Menu" : "MENU"}</Link>
+            <Link href={`${base}#info`} className="luxury:text-muted">
               {template === "playful" ? "Info" : "INFO"}
             </Link>
           </nav>

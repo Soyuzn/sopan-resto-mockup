@@ -1,4 +1,4 @@
-// Live QA for one restaurant page, driven by its JSON. Uses the Chrome installed on this machine.
+// Live QA for one restaurant (every template version it has), driven by its JSON. Uses the Chrome installed on this machine.
 // Usage: npm run qa -- <slug> [baseUrl]   (default baseUrl: production)
 // `npm run qa` wraps this in `caffeinate` so the Mac display can't sleep mid-run (headless Chrome quits when it does).
 // Screenshots go to qa-output/<slug>/. Exits 1 if any check fails.
@@ -16,8 +16,10 @@ const data = JSON.parse(fs.readFileSync(`data/restaurants/${slug}.json`, "utf8")
 const out = `qa-output/${slug}`;
 fs.mkdirSync(out, { recursive: true });
 
+const templates = data.templates ?? [data.template ?? "classic"];
 const results = [];
-const check = (name, ok, detail = "") => results.push({ name, ok: !!ok, detail });
+let cur = templates[0]; // template being checked; prefixes check names and screenshot files
+const check = (name, ok, detail = "") => results.push({ name: templates.length > 1 ? `[${cur}] ${name}` : name, ok: !!ok, detail });
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const items = data.categories.flatMap((c) => c.items.map((it) => ({ ...it, opts: it.options ?? c.options ?? [] })));
 const plain = items.find((i) => i.available && i.opts.length === 0);
@@ -44,12 +46,12 @@ async function landing(w, h) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && !/maps|google/i.test(m.text()) && errors.push(m.text()));
-  const res = await page.goto(`${base}/r/${slug}`);
+  const res = await page.goto(`${base}/r/${slug}/${cur}`);
   check(`[${w}] halaman landing 200`, res?.status() === 200, `status ${res?.status()}`);
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await sleep(1500);
-  await page.screenshot({ path: `${out}/${w}-1-landing.png` });
+  await page.screenshot({ path: `${out}/${cur}-${w}-1-landing.png` });
   const banner = await page.locator(".sopan-banner").innerText();
   check(`[${w}] banner Sopan menyebut nama resto`, banner.includes(data.name), banner.replace(/\s+/g, " "));
   // Scroll the whole page so lazy images load and every Reveal fires.
@@ -70,107 +72,126 @@ async function landing(w, h) {
 }
 
 try {
-  await fresh();
-  await (await landing(1440, 900)).close();
-  await fresh();
-  await (await landing(390, 844)).close();
-  await fresh();
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await page.goto(`${base}/r/${slug}`);
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await sleep(1200);
-  const dialog = () => page.$eval("dialog[open]", (d) => d.getAttribute("aria-label")).catch(() => null);
-  const tambah = (name) => page.getByRole("button", { name: new RegExp(`^Tambah ${esc(name)}`) }).first();
+  for (const t of templates) {
+    cur = t;
+    await fresh();
+    await (await landing(1440, 900)).close();
+    await fresh();
+    await (await landing(390, 844)).close();
+    await fresh();
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(`${base}/r/${slug}/${cur}`);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await sleep(1200);
+    const dialog = () => page.$eval("dialog[open]", (d) => d.getAttribute("aria-label")).catch(() => null);
+    const tambah = (name) => page.getByRole("button", { name: new RegExp(`^Tambah ${esc(name)}`) }).first();
 
-  if (plain) {
-    await tambah(plain.name).click();
-    await sleep(600);
-    check("menu tanpa opsi langsung membuka keranjang", (await dialog()) === "Keranjang", plain.name);
-    await page.keyboard.press("Escape");
-    await sleep(300);
-  } else check("menu tanpa opsi langsung membuka keranjang", true, "dilewati: semua menu punya opsi");
+    if (plain) {
+      await tambah(plain.name).click();
+      await sleep(600);
+      check("menu tanpa opsi langsung membuka keranjang", (await dialog()) === "Keranjang", plain.name);
+      await page.keyboard.press("Escape");
+      await sleep(300);
+    } else check("menu tanpa opsi langsung membuka keranjang", true, "dilewati: semua menu punya opsi");
 
-  if (withOpts) {
-    await tambah(withOpts.name).click();
-    await sleep(600);
-    check("menu dengan opsi membuka sheet opsi", (await dialog()) === "Pilih opsi menu", withOpts.name);
-    const add = page.locator("dialog[open] button", { hasText: /^Tambah ·/ });
-    if (withOpts.opts.some((g) => g.required)) check("tombol tambah nonaktif sebelum opsi wajib dipilih", await add.isDisabled());
-    for (const [gi, g] of withOpts.opts.entries()) if (g.required) await page.locator(`input[name=opt-${gi}]`).first().check();
-    await page.screenshot({ path: `${out}/390-2-opsi.png` });
-    await add.click();
-    await sleep(600);
-    const cart = await page.locator("dialog[open]").innerText().catch(() => "");
-    const variant = withOpts.opts.filter((g) => g.required).map((g) => g.choices[0].name).join(", ");
-    check("setelah pilih opsi, keranjang terbuka dengan varian", (await dialog()) === "Keranjang" && (!variant || cart.includes(variant)), variant);
-  } else check("menu dengan opsi membuka sheet opsi", true, "dilewati: tidak ada menu dengan opsi");
+    if (withOpts) {
+      await tambah(withOpts.name).click();
+      await sleep(600);
+      check("menu dengan opsi membuka sheet opsi", (await dialog()) === "Pilih opsi menu", withOpts.name);
+      const add = page.locator("dialog[open] button", { hasText: /^Tambah ·/ });
+      if (withOpts.opts.some((g) => g.required)) check("tombol tambah nonaktif sebelum opsi wajib dipilih", await add.isDisabled());
+      for (const [gi, g] of withOpts.opts.entries()) if (g.required) await page.locator(`input[name=opt-${gi}]`).first().check();
+      await page.screenshot({ path: `${out}/${cur}-390-2-opsi.png` });
+      await add.click();
+      await sleep(600);
+      const cart = await page.locator("dialog[open]").innerText().catch(() => "");
+      const variant = withOpts.opts.filter((g) => g.required).map((g) => g.choices[0].name).join(", ");
+      check("setelah pilih opsi, keranjang terbuka dengan varian", (await dialog()) === "Keranjang" && (!variant || cart.includes(variant)), variant);
+    } else check("menu dengan opsi membuka sheet opsi", true, "dilewati: tidak ada menu dengan opsi");
 
-  if ((await dialog()) !== "Keranjang") {
-    await page.locator("header button").click();
-    await sleep(500);
-  }
-  if (data.promo) {
-    const before = await page.locator("dialog[open] [data-promo]").innerText();
-    check("banner promo tampil sebelum syarat", /Tambah Rp/.test(before), before.replace(/\s+/g, " "));
-    let confetti = 0;
-    for (let i = 0; i < 30 && !/Hore/.test(await page.locator("dialog[open] [data-promo]").innerText()); i++) {
-      await page.locator("dialog[open] [aria-label^='Tambah ']").first().click();
-      await sleep(700);
-      confetti = Math.max(confetti, await page.$$eval("body > div i", (e) => e.length));
+    if ((await dialog()) !== "Keranjang") {
+      await page.locator("header button").click();
+      await sleep(500);
     }
-    await page.screenshot({ path: `${out}/390-3-promo.png` });
-    const after = await page.locator("dialog[open]").innerText();
-    check("promo tercapai: diskon dan total setelah diskon tampil", /Hore/.test(after) && /Setelah diskon/.test(after));
-    check("confetti muncul saat promo tercapai", confetti > 0, `${confetti} partikel`);
-  }
+    if (data.promo) {
+      const before = await page.locator("dialog[open] [data-promo]").innerText();
+      check("banner promo tampil sebelum syarat", /Tambah Rp/.test(before), before.replace(/\s+/g, " "));
+      let confetti = 0;
+      for (let i = 0; i < 30 && !/Hore/.test(await page.locator("dialog[open] [data-promo]").innerText()); i++) {
+        await page.locator("dialog[open] [aria-label^='Tambah ']").first().click();
+        await sleep(700);
+        confetti = Math.max(confetti, await page.$$eval("body > div i", (e) => e.length));
+      }
+      await page.screenshot({ path: `${out}/${cur}-390-3-promo.png` });
+      const after = await page.locator("dialog[open]").innerText();
+      check("promo tercapai: diskon dan total setelah diskon tampil", /Hore/.test(after) && /Setelah diskon/.test(after));
+      check("confetti muncul saat promo tercapai", confetti > 0, `${confetti} partikel`);
+    }
 
-  const lines = page.locator("dialog[open] li");
-  const n = await lines.count();
-  const qty = () => lines.first().locator("[aria-live=polite]").innerText();
-  const q0 = await qty();
-  await lines.first().locator("[aria-label^='Tambah ']").click();
-  await sleep(200);
-  const q1 = await qty();
-  await lines.first().locator("[aria-label^='Kurangi ']").click();
-  await sleep(200);
-  check("ubah qty di keranjang", +q1 === +q0 + 1 && +(await qty()) === +q0, `${q0} -> ${q1}`);
-  if (n > 1) {
-    await lines.last().getByRole("button", { name: "Hapus" }).click();
+    const lines = page.locator("dialog[open] li");
+    const n = await lines.count();
+    const qty = () => lines.first().locator("[aria-live=polite]").innerText();
+    const q0 = await qty();
+    await lines.first().locator("[aria-label^='Tambah ']").click();
+    await sleep(200);
+    const q1 = await qty();
+    await lines.first().locator("[aria-label^='Kurangi ']").click();
+    await sleep(200);
+    check("ubah qty di keranjang", +q1 === +q0 + 1 && +(await qty()) === +q0, `${q0} -> ${q1}`);
+    if (n > 1) {
+      await lines.last().getByRole("button", { name: "Hapus" }).click();
+      await sleep(300);
+      check("hapus item di keranjang", (await lines.count()) === n - 1);
+    }
+
+    await page.getByRole("link", { name: "Lanjut checkout" }).click();
+    await page.waitForSelector("#map-search", { timeout: 15000 });
+    await sleep(1200);
+    check("checkout: Antar terpilih default", /Antar/.test(await page.locator("[role=radio][aria-checked=true]").innerText()));
+    const map = await page.$eval("iframe", (f) => decodeURIComponent(f.src));
+    check("checkout: peta berpusat di alamat resto", map.includes(data.address), map);
+    const orderImgs = await page.$$eval("form ul img", (i) => i.filter((x) => x.naturalWidth > 0).length);
+    const orderLines = await page.locator("form ul li").count();
+    check("checkout: foto produk di Pesanan kamu", orderImgs === orderLines && orderLines > 0, `${orderImgs}/${orderLines}`);
+    await page.screenshot({ path: `${out}/${cur}-390-4-checkout.png` });
+
+    const pay = page.locator(".fixed button[type=submit]");
+    await pay.click();
     await sleep(300);
-    check("hapus item di keranjang", (await lines.count()) === n - 1);
+    const alerts = await page.$$eval("form [role=alert]", (a) => a.length);
+    check("checkout: validasi form kosong, fokus ke alamat", alerts >= 2 && (await page.evaluate(() => document.activeElement?.id)) === "address", `${alerts} error`);
+    await page.fill("#map-search", data.city);
+    await page.press("#map-search", "Enter");
+    await sleep(400);
+    check("checkout: Enter di cari lokasi tidak submit form", page.url().endsWith("/checkout"));
+    check("checkout: cari lokasi memindahkan pin", (await page.$eval("iframe", (f) => decodeURIComponent(f.src))).includes(data.city));
+    await page.fill("#name", "QA Sopan");
+    await page.fill("#phone", "081200000000");
+    await pay.click();
+    await page.waitForURL(/konfirmasi/, { timeout: 15000 });
+    await sleep(1200);
+    await page.screenshot({ path: `${out}/${cur}-390-5-konfirmasi.png` });
+    const wa = decodeURIComponent((await page.getAttribute("a[href^='https://wa.me']", "href")) ?? "");
+    check("konfirmasi: link WA ke nomor resto", wa.startsWith(`https://wa.me/${data.whatsapp}?`), wa.split("?")[0]);
+    check("konfirmasi: pesan WA berisi pesanan dan titik lokasi", /Total: Rp/.test(wa) && /Titik lokasi:/.test(wa));
   }
 
-  await page.getByRole("link", { name: "Lanjut checkout" }).click();
-  await page.waitForSelector("#map-search", { timeout: 15000 });
-  await sleep(1200);
-  check("checkout: Antar terpilih default", /Antar/.test(await page.locator("[role=radio][aria-checked=true]").innerText()));
-  const map = await page.$eval("iframe", (f) => decodeURIComponent(f.src));
-  check("checkout: peta berpusat di alamat resto", map.includes(data.address), map);
-  const orderImgs = await page.$$eval("form ul img", (i) => i.filter((x) => x.naturalWidth > 0).length);
-  const orderLines = await page.locator("form ul li").count();
-  check("checkout: foto produk di Pesanan kamu", orderImgs === orderLines && orderLines > 0, `${orderImgs}/${orderLines}`);
-  await page.screenshot({ path: `${out}/390-4-checkout.png` });
-
-  const pay = page.locator(".fixed button[type=submit]");
-  await pay.click();
-  await sleep(300);
-  const alerts = await page.$$eval("form [role=alert]", (a) => a.length);
-  check("checkout: validasi form kosong, fokus ke alamat", alerts >= 2 && (await page.evaluate(() => document.activeElement?.id)) === "address", `${alerts} error`);
-  await page.fill("#map-search", data.city);
-  await page.press("#map-search", "Enter");
-  await sleep(400);
-  check("checkout: Enter di cari lokasi tidak submit form", page.url().endsWith("/checkout"));
-  check("checkout: cari lokasi memindahkan pin", (await page.$eval("iframe", (f) => decodeURIComponent(f.src))).includes(data.city));
-  await page.fill("#name", "QA Sopan");
-  await page.fill("#phone", "081200000000");
-  await pay.click();
-  await page.waitForURL(/konfirmasi/, { timeout: 15000 });
-  await sleep(1200);
-  await page.screenshot({ path: `${out}/390-5-konfirmasi.png` });
-  const wa = decodeURIComponent((await page.getAttribute("a[href^='https://wa.me']", "href")) ?? "");
-  check("konfirmasi: link WA ke nomor resto", wa.startsWith(`https://wa.me/${data.whatsapp}?`), wa.split("?")[0]);
-  check("konfirmasi: pesan WA berisi pesanan dan titik lokasi", /Total: Rp/.test(wa) && /Titik lokasi:/.test(wa));
+  // Once per restaurant: the link sent to leads, the template switcher and the Sopan logo link.
+  cur = templates[0];
+  await fresh();
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await p.goto(`${base}/r/${slug}`);
+  check("link /r/<slug> membuka template utama", p.url().endsWith(`/r/${slug}/${templates[0]}`), p.url());
+  const pills = await p.$$eval(".sopan-banner nav a", (a) => a.map((x) => x.textContent));
+  check("tombol pindah template di banner", pills.length === (templates.length > 1 ? templates.length : 0), pills.join(", ") || "tidak ada (1 template)");
+  const sopan = await p.getAttribute(".sopan-banner a[aria-label^='Sopan']", "href");
+  check("logo Sopan mengarah ke sopan.id", sopan === "https://www.sopan.id", sopan ?? "");
+  if (templates.length > 1) {
+    await p.locator(".sopan-banner nav a").nth(1).click();
+    await p.waitForURL(new RegExp(`/r/${slug}/${templates[1]}$`), { timeout: 15000 }).catch(() => {});
+    check("klik tombol template berpindah versi", p.url().endsWith(`/${templates[1]}`), p.url());
+  }
 } catch (e) {
   check("skenario selesai tanpa crash", false, e.message.split("\n")[0]);
 } finally {

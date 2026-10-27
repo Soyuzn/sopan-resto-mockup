@@ -36,7 +36,7 @@ const label = "mb-1.5 block text-sm font-semibold";
 // Layout from the SONAR checkout reference (Figma 3895:2077 + Bakmi Bintang Gading screenshot), in Sofra tokens:
 // form sections on the left, sticky payment summary on the right, order list with photos.
 export default function Checkout({ restaurantName, restaurantAddress }: { restaurantName: string; restaurantAddress: string }) {
-  const { lines, subtotal, discount, total, slug, clear, ready, setQty } = useCart();
+  const { lines, subtotal, discount, total, slug, base, clear, ready, setQty } = useCart();
   const router = useRouter();
   const [form, setForm] = useState({ name: "", phone: "", type: TYPES[0].id, pin: "", address: "", addressDetail: "", note: "", payment: PAYMENTS[0].id });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -48,7 +48,7 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
     return (
       <div className={`${card} flex flex-col items-start gap-4`}>
         <p className="text-muted">Keranjang masih kosong. Pilih menu dulu, ya.</p>
-        <Link href={`/r/${slug}`} className={btnPrimary}>
+        <Link href={base} className={btnPrimary}>
           Lihat menu
         </Link>
       </div>
@@ -70,7 +70,7 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
     } catch {}
     setSubmitted(true);
     clear();
-    router.push(`/r/${slug}/konfirmasi`);
+    router.push(`${base}/konfirmasi`);
   };
 
   const error = (k: string) =>
@@ -159,7 +159,7 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
         <Reveal delay={120} className={card}>
           <div className="mb-2 flex items-center justify-between">
             <h2 className={labelText}>Pesanan kamu</h2>
-            <Link href={`/r/${slug}#menu`} className="text-sm font-semibold text-brand">
+            <Link href={`${base}#menu`} className="text-sm font-semibold text-brand">
               + Tambah menu
             </Link>
           </div>

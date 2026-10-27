@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { orderKey, type Order } from "@/lib/cart";
+import { orderKey, useCart, type Order } from "@/lib/cart";
 import { rupiah } from "@/lib/format";
 import { mapsLink } from "./DeliveryMap";
 import { IconCheck } from "./icons";
@@ -26,7 +26,8 @@ function waMessage(o: Order, restaurant: string) {
 }
 
 // Figma "Clean / Confirmation / Desktop" (3895:2494) plus WhatsApp handoff and a mock payment block.
-export default function Confirmation({ slug, restaurant, whatsapp }: { slug: string; restaurant: string; whatsapp: string }) {
+export default function Confirmation({ restaurant, whatsapp }: { restaurant: string; whatsapp: string }) {
+  const { slug, base } = useCart();
   const [order, setOrder] = useState<Order | null | undefined>(undefined);
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export default function Confirmation({ slug, restaurant, whatsapp }: { slug: str
     return (
       <div className={`${card} flex flex-col items-start gap-4`}>
         <p className="text-muted">Belum ada pesanan.</p>
-        <Link href={`/r/${slug}`} className={btnPrimary}>
+        <Link href={base} className={btnPrimary}>
           Lihat menu
         </Link>
       </div>
@@ -107,7 +108,7 @@ export default function Confirmation({ slug, restaurant, whatsapp }: { slug: str
         <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(waMessage(order, restaurant))}`} target="_blank" rel="noopener" className={`${btnPrimary} md:w-auto`}>
           Hubungi via WhatsApp
         </a>
-        <Link href={`/r/${slug}`} className={btnSecondary}>
+        <Link href={base} className={btnSecondary}>
           Kembali ke menu
         </Link>
       </div>

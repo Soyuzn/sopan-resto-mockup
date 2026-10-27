@@ -30,7 +30,11 @@ export type Restaurant = {
   whatsapp: string;
   brandColor: string;
   heroImage: string;
+  // 1 to 3 templates; the first is the main version at /r/<slug>. `template` is the older single-template form.
+  templates?: Template[];
   template?: Template;
+  // Optional logo from the restaurant's own website, shown in the header instead of the text name.
+  logo?: string;
   // Short punchy hero line for simple/playful/luxury, e.g. "Ayam kremes. Bikin nagih." Falls back to name.
   headline?: string;
   categories: Category[];
@@ -43,6 +47,8 @@ export type Restaurant = {
 };
 
 const DIR = path.join(process.cwd(), "data/restaurants");
+
+export const templatesOf = (r: Pick<Restaurant, "templates" | "template">): Template[] => r.templates ?? (r.template ? [r.template] : ["classic"]);
 
 export function listSlugs(): string[] {
   return fs
@@ -75,13 +81,21 @@ export function validate(d: any, slug: string): string[] {
   if (d.slug !== slug) e.push(`slug "${d.slug}" harus sama dengan nama file "${slug}"`);
   if (typeof d.whatsapp === "string" && !/^62\d{8,13}$/.test(d.whatsapp)) e.push("whatsapp harus format 62xxxxxxxxxx tanpa + atau spasi");
   if (typeof d.brandColor === "string" && !/^#[0-9a-fA-F]{6}$/.test(d.brandColor)) e.push("brandColor harus hex 6 digit, misal #b88f4d");
-  const t = d.template ?? "classic";
-  if (!(t in TEMPLATES)) e.push(`template harus salah satu dari: ${Object.keys(TEMPLATES).join(", ")}`);
-  // Prices and buttons use brandColor on the page background, so it has to stay readable there.
-  else if (/^#[0-9a-fA-F]{6}$/.test(d.brandColor ?? "")) {
-    const c = contrast(d.brandColor, TEMPLATES[t as Template].bg);
-    if (c < 3) e.push(`brandColor ${d.brandColor} kurang kontras di template ${t} (${c.toFixed(1)}:1, minimal 3:1). Contoh yang aman: ${TEMPLATES[t as Template].brand}`);
-  }
+  if (d.templates !== undefined && d.template !== undefined) e.push("pakai templates saja, jangan template dan templates sekaligus");
+  const ts: unknown[] = d.templates ?? [d.template ?? "classic"];
+  if (!Array.isArray(ts) || ts.length < 1 || ts.length > 3 || new Set(ts).size !== ts.length) e.push("templates harus array 1 sampai 3 template berbeda");
+  else
+    for (const t of ts) {
+      if (typeof t !== "string" || !(t in TEMPLATES)) {
+        e.push(`template "${t}" tidak dikenal. Pilihan: ${Object.keys(TEMPLATES).join(", ")}`);
+        continue;
+      }
+      // Prices and buttons use brandColor on the page background, so it has to stay readable in every chosen template.
+      if (/^#[0-9a-fA-F]{6}$/.test(d.brandColor ?? "")) {
+        const c = contrast(d.brandColor, TEMPLATES[t as Template].bg);
+        if (c < 3) e.push(`brandColor ${d.brandColor} kurang kontras di template ${t} (${c.toFixed(2)}:1, minimal 3:1). Contoh yang aman: ${TEMPLATES[t as Template].brand}`);
+      }
+    }
   if (d.headline !== undefined && (typeof d.headline !== "string" || !d.headline.trim() || d.headline.length > 40)) e.push("headline harus teks pendek, maksimal 40 karakter");
   // Local images must exist, so a typo in a /library/... or /restaurants/... path fails the build.
   const file = (v: unknown, k: string) => {
@@ -90,6 +104,7 @@ export function validate(d: any, slug: string): string[] {
     if (!fs.existsSync(path.join(process.cwd(), "public", v))) e.push(`${k} tidak ditemukan: public${v}`);
   };
   file(d.heroImage, "heroImage");
+  if (d.logo !== undefined) file(d.logo, "logo");
   if (!Array.isArray(d.categories) || d.categories.length === 0) e.push("categories harus array berisi minimal 1 kategori");
   else
     d.categories.forEach((c: { name?: unknown; items?: unknown[] } | null, i: number) => {

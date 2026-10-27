@@ -28,6 +28,8 @@ export type Picking = { id: string; item: MenuItem; options: OptionGroup[] };
 
 type Cart = {
   slug: string;
+  // Path of the current template version, e.g. /r/<slug>/simple. Links stay inside the version being viewed.
+  base: string;
   ready: boolean;
   lines: CartLine[];
   count: number;
@@ -47,7 +49,7 @@ type Cart = {
 
 const CartContext = createContext<Cart | null>(null);
 
-export function CartProvider({ slug, promo, children }: { slug: string; promo?: Promo; children: React.ReactNode }) {
+export function CartProvider({ slug, base, promo, children }: { slug: string; base: string; promo?: Promo; children: React.ReactNode }) {
   const key = `sopan-cart:${slug}`;
   const [lines, setLines] = useState<CartLine[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -88,6 +90,7 @@ export function CartProvider({ slug, promo, children }: { slug: string; promo?: 
 
   const value: Cart = {
     slug,
+    base,
     ready: loaded,
     lines,
     count: lines.reduce((n, l) => n + l.qty, 0),

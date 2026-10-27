@@ -6,9 +6,13 @@
   "address": "Jl. Contoh Boulevard No. 1, Kelapa Gading, Jakarta Utara",
   "hours": "Setiap hari, 10.00 sampai 21.00",
   "whatsapp": "6281200000000",
-  "brandColor": "#b88f4d",
+  "brandColor": "#a87d3d",
   "heroImage": "/restaurants/contoh/hero.webp",
-  "template": "classic",
+  "templates": [
+    "classic",
+    "simple",
+    "playful"
+  ],
   "categories": [
     {
       "name": "Nasi",
@@ -231,5 +235,6 @@
       "address",
       "whatsapp"
     ]
-  }
+  },
+  "headline": "Rasa rumah. Setiap suapan."
 }
