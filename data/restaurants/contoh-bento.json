@@ -1,0 +1,173 @@
+{
+  "slug": "contoh-bento",
+  "name": "Dapur Manis dan Es Segar Warna Warni",
+  "tagline": "Es, jajanan, dan camilan manis buat teman ngobrol.",
+  "hours": "Setiap hari, 11.00 sampai 22.00",
+  "brandColor": "#231f3a",
+  "heroImage": "/library/hero-kafe.webp",
+  "template": "bento",
+  "headline": "Manis, segar, bikin senyum.",
+  "categories": [
+    {
+      "name": "Es",
+      "options": [
+        {
+          "name": "Ukuran",
+          "required": true,
+          "choices": [
+            {
+              "name": "Reguler",
+              "price": 0
+            },
+            {
+              "name": "Besar",
+              "price": 5000
+            }
+          ]
+        },
+        {
+          "name": "Gula",
+          "required": false,
+          "choices": [
+            {
+              "name": "Normal",
+              "price": 0
+            },
+            {
+              "name": "Sedikit",
+              "price": 0
+            },
+            {
+              "name": "Tanpa gula",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Es Campur Pelangi",
+          "description": "Buah, cincau, dan sirup merah.",
+          "price": 25000,
+          "image": "/library/es-campur.webp",
+          "available": true
+        },
+        {
+          "name": "Es Cendol Durian",
+          "description": "Cendol, santan, dan gula aren.",
+          "price": 28000,
+          "image": "/library/es-cendol.webp",
+          "available": true
+        },
+        {
+          "name": "Es Kelapa Muda",
+          "description": "Kelapa muda segar dan selasih.",
+          "price": 22000,
+          "image": "/library/es-kelapa-muda.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Jus dan Kopi",
+      "options": [
+        {
+          "name": "Ukuran",
+          "required": true,
+          "choices": [
+            {
+              "name": "Reguler",
+              "price": 0
+            },
+            {
+              "name": "Besar",
+              "price": 5000
+            }
+          ]
+        },
+        {
+          "name": "Gula",
+          "required": false,
+          "choices": [
+            {
+              "name": "Normal",
+              "price": 0
+            },
+            {
+              "name": "Sedikit",
+              "price": 0
+            },
+            {
+              "name": "Tanpa gula",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Jus Alpukat Cokelat",
+          "description": "Alpukat kental dan susu cokelat.",
+          "price": 24000,
+          "image": "/library/jus-alpukat.webp",
+          "available": true
+        },
+        {
+          "name": "Jus Mangga",
+          "description": "Mangga harum manis.",
+          "price": 22000,
+          "image": "/library/jus-mangga.webp",
+          "available": true
+        },
+        {
+          "name": "Es Cokelat",
+          "description": "Cokelat dingin dan krim.",
+          "price": 22000,
+          "image": "/library/es-cokelat.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Camilan",
+      "items": [
+        {
+          "name": "Pisang Goreng Keju",
+          "description": "Pisang kepok, keju, dan susu.",
+          "price": 20000,
+          "image": "/library/pisang-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Kentang Goreng",
+          "description": "Renyah, dengan saus.",
+          "price": 18000,
+          "image": "/library/kentang-goreng.webp",
+          "available": true
+        },
+        {
+          "name": "Martabak Telur Mini",
+          "description": "Isi daging dan daun bawang.",
+          "price": 24000,
+          "image": "/library/martabak-telur.webp",
+          "available": false
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 80000,
+    "percent": 55,
+    "maxDiscount": 25000
+  },
+  "city": "Jakarta",
+  "address": "Jl. Contoh Raya No. 8, Jakarta",
+  "whatsapp": "6281200000000",
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "contoh fiktif untuk QA template"
+    ],
+    "needsConfirmation": []
+  }
+}

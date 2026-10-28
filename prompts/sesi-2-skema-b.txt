@@ -24,7 +24,7 @@ Input:
 
 Gunakan hanya data dari input ini. Jangan melakukan web search (resto belum buka, belum ada jejak publik). Kalau tetap merasa perlu, catat alasannya di laporan.
 
-Template: pilih 3 dari 5 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
+Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
 
 Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Owner tidak memberi varian, jadi tambahkan opsi generik Rp0 yang masuk akal (misal level pedas untuk sop, porsi untuk opor) dan catat "options" di meta.needsConfirmation.

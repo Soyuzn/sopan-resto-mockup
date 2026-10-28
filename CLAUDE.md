@@ -6,7 +6,7 @@ Konteks permanen untuk Claude Code. Baca file ini dulu di setiap sesi.
 
 Tim customer Sopan membalas leads pemilik restoran di WhatsApp dengan **link mockup website restoran mereka sendiri**: landing page sederhana + flow checkout. Targetnya cepat (menit, bukan jam) supaya lead belum dingin.
 
-Satu codebase template, banyak restoran. **Tiap restoran = satu file data JSON = satu slug dengan 3 versi mockup** (3 dari 5 template yang paling cocok). Owner bisa berpindah versi lewat tombol di banner atas.
+Satu codebase template, banyak restoran. **Tiap restoran = satu file data JSON = satu slug dengan 3 versi mockup** (3 dari 7 template yang paling cocok). Owner bisa berpindah versi lewat tombol di banner atas.
 
 ```
 https://sopan-resto-mockup.vercel.app/r/<slug>             -> membuka versi utama (template pertama)
@@ -20,7 +20,7 @@ Link yang dikirim ke lead cukup `/r/<slug>`. Isi keranjang ikut terbawa saat pin
 1. Tim memberi data resto, salah satu dari dua bentuk:
    - **Nama saja (skema a):** riset lewat web search: alamat, jam buka, jenis masakan, menu dan harga, warna brand, dan **logo** (boleh dari Google, lihat Aturan aset). Semua yang tidak pasti masuk `meta.needsConfirmation`.
    - **Nama + menu + harga + produk (skema b):** langsung pakai data itu, tanpa riset kecuali untuk yang benar-benar kosong (misal logo atau alamat).
-2. Setelah data terkumpul, **pilih 3 dari 5 template** yang paling cocok (lihat bagian Template), urutkan dari yang paling cocok.
+2. Setelah data terkumpul, **pilih 3 dari 7 template** yang paling cocok (lihat bagian Template), urutkan dari yang paling cocok.
 3. Bangun mockup: tulis `data/restaurants/<slug>.json` dengan `templates` berisi 3 template itu, foto dari perpustakaan (`data/library.json`) atau foto owner, logo kalau ada. Template dan aset mengikuti Figma SONAR dan komponen yang sudah ada; jangan ubah komponen di sesi lead.
 4. Hasil akhir: slug live di Vercel (`/r/<slug>`) dengan 3 versi, QA lolos, laporan, dan draft pesan WA.
 
@@ -29,7 +29,7 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
 ## Sumber desain
 
 - Figma file key: `A9Qge7GiORgC0rpzLM4QuW` (file SONAR), page "Campaign / Restoran", section "Dapur Saji / Homepage · Reference reconstructions"
-- 5 template, masing-masing punya frame referensi berwarna (dan wireframe abu-abu R1 sampai R5 di `3944:162`, `3944:366`, `3944:570`, `3944:777`, `3944:968`):
+- 7 template, masing-masing punya frame referensi berwarna (5 yang pertama juga punya wireframe abu-abu R1 sampai R5 di `3944:162`, `3944:366`, `3944:570`, `3944:777`, `3944:968`):
 
 | `template` | Frame referensi | Node |
 |---|---|---|
@@ -38,13 +38,8 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
 | `simple` | 03 · Savaro / Simple | `3893:1575` |
 | `editorial` | 04 · Bramble / Neighbourhood editorial | `3893:1204` |
 | `playful` | 05 · StreetWok / Playful | `3893:462` |
-
-  Dua desain tambahan (**baru ada di Figma, belum ada di kode**, jadi belum boleh dipakai di `templates`):
-
-| Usulan `template` | Frame referensi | Node | Kesan | Cocok untuk | Font |
-|---|---|---|---|---|---|
-| `heritage` | 06 · Kopitiam / Heritage Peranakan | `3971:158` (komponen `3971:170`) | Krem + teal tua + merah bata, pita ubin Peranakan, foto lengkung jendela ruko, cap "Sejak" | Kopitiam, bakmi, nasi hainam, Chinese-Indo, resto keluarga lama | Fraunces + DM Sans |
-| `bento` | 07 · Bento / Pastel modular | `3972:257` (komponen `3972:270`) | Krem terang + tile pastel (pink, butter, mint, lilac), hero grid bento, foto bulat, nav pill | Dessert, bakery, minuman, kafe anak muda, menu warna-warni | Unbounded + Plus Jakarta Sans |
+| `heritage` | 06 · Kopitiam / Heritage Peranakan | `3971:158` (komponen `3971:170`) |
+| `bento` | 07 · Bento / Pastel modular | `3972:257` (komponen `3972:270`) |
 
   Figma hanya punya versi desktop (1440px). Layout mobile kelima template dirancang sendiri mengikuti visual system yang sama.
 - Frame acuan menu classic: node `3911:1339` ("Full menu · two columns / full-width price and action")
@@ -57,7 +52,7 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
 
 ## Template (pilih 3 per resto)
 
-Satu codebase, 5 gaya. Tiap resto mendapat **3 versi**: isi field `templates` di JSON resto dengan 3 template, urut dari yang paling cocok (yang pertama jadi versi utama di `/r/<slug>`). Field lama `template` (satu template) masih didukung, tapi jangan dipakai untuk lead baru. Cart, sheet opsi, checkout, dan konfirmasi sama di semua template, hanya warna, font, dan radiusnya yang mengikuti template. Yang berbeda strukturnya: header, hero, kartu menu, grid, dan tab kategori.
+Satu codebase, 7 gaya. Tiap resto mendapat **3 versi**: isi field `templates` di JSON resto dengan 3 template, urut dari yang paling cocok (yang pertama jadi versi utama di `/r/<slug>`). Field lama `template` (satu template) masih didukung, tapi jangan dipakai untuk lead baru. Cart, sheet opsi, checkout, dan konfirmasi sama di semua template, hanya warna, font, dan radiusnya yang mengikuti template. Yang berbeda strukturnya: header, hero, kartu menu, grid, dan tab kategori.
 
 | `template` | Kesan | Cocok untuk | Font judul | `brandColor` default |
 |---|---|---|---|---|
@@ -66,14 +61,16 @@ Satu codebase, 5 gaya. Tiap resto mendapat **3 versi**: isi field `templates` di
 | `simple` | Putih + satu warna brand kuat, foto menu besar, huruf tebal | Fast casual, ayam goreng/geprek, burger, menu andalan sedikit, brand berwarna mencolok, anak muda | Bricolage Grotesque | `#de392d` |
 | `editorial` | Hijau sage lembut, nama resto raksasa di atas foto, foto menu bulat | Kafe, coffee shop, brunch, bistro, makanan sehat, suasana santai | Forum | `#34462e` |
 | `playful` | Hitam + merah + neon pink, huruf kondensed besar, kartu krem, ticker berjalan | Street food, mie/wok, bakso, seblak, kaki lima modern, late night, anak muda | Big Shoulders + Tilt Neon | `#d83a29` |
+| `heritage` | Krem + teal tua + merah bata, pita ubin Peranakan, foto lengkung jendela ruko, kartu bergaris | Kopitiam, bakmi, nasi hainam, Chinese-Indo, masakan Peranakan, resto keluarga lama | Fraunces + DM Sans | `#0f4c4a` |
+| `bento` | Krem terang + tile pastel (pink, butter, mint, lilac), hero grid bento, foto bulat, nav pill | Dessert, es, jajanan manis, minuman, bakery, kafe anak muda, menu warna-warni | Unbounded + Plus Jakarta Sans | `#231f3a` |
 
 Cara memilih (urut dari yang paling menentukan):
-1. **Kategori dan kisaran harga.** Harga rata-rata di atas Rp75.000 dan konsep dine-in premium: `luxury`. Kafe atau kopi sebagai menu utama: `editorial`. Satu menu andalan yang jelas (ayam goreng, geprek, burger): `simple`. Mie, bakso, wok, jajanan kaki lima: `playful`. Selain itu (rumah makan, warung keluarga, masakan daerah): `classic`.
-2. **Warna brand resto** (logo, papan nama, kemasan). Kalau warna brand merah atau oranye terang, `simple` atau `playful` biasanya paling pas. Hijau, krem, atau cokelat: `editorial` atau `classic`. Hitam, emas, atau monokrom: `luxury`.
-3. **Kesan dari foto atau ulasan publik.** Ramai dan muda: `playful`. Tenang dan estetik: `editorial`. Elegan: `luxury`.
+1. **Kategori dan kisaran harga.** Harga rata-rata di atas Rp75.000 dan konsep dine-in premium: `luxury`. Kafe atau kopi sebagai menu utama: `editorial`. Satu menu andalan yang jelas (ayam goreng, geprek, burger): `simple`. Mie, bakso, wok, jajanan kaki lima: `playful`. Kopitiam, bakmi, Chinese-Indo, atau resto keluarga yang menonjolkan "sejak dulu": `heritage`. Dessert, es, minuman, bakery, atau jajanan manis: `bento`. Selain itu (rumah makan, warung keluarga, masakan daerah): `classic`.
+2. **Warna brand resto** (logo, papan nama, kemasan). Kalau warna brand merah atau oranye terang, `simple` atau `playful` biasanya paling pas. Hijau, krem, atau cokelat: `editorial` atau `classic`. Teal, hijau tua, atau merah bata: `heritage`. Pastel atau warna-warni: `bento`. Hitam, emas, atau monokrom: `luxury`.
+3. **Kesan dari foto atau ulasan publik.** Ramai dan muda: `playful`. Tenang dan estetik: `editorial`. Elegan: `luxury`. Tradisional dan hangat: `heritage`. Lucu dan ceria siang hari: `bento`.
 4. Kalau ragu, pakai `classic` sebagai salah satu dari tiga.
 
-Pilih 3 yang **berbeda karakter**, supaya owner benar-benar punya pilihan: misal untuk ayam goreng kremes `["simple", "playful", "classic"]`, untuk kafe `["editorial", "simple", "luxury"]`, untuk fine dining `["luxury", "editorial", "classic"]`. Urutan menentukan versi yang dibuka pertama.
+Pilih 3 yang **berbeda karakter**, supaya owner benar-benar punya pilihan: misal untuk ayam goreng kremes `["simple", "playful", "classic"]`, untuk kafe `["editorial", "simple", "luxury"]`, untuk fine dining `["luxury", "editorial", "classic"]`, untuk bakmi atau kopitiam `["heritage", "playful", "classic"]`, untuk toko es atau dessert `["bento", "simple", "editorial"]`. Urutan menentukan versi yang dibuka pertama.
 
 `brandColor` harus lolos cek kontras di **ketiga** template sekaligus. Warna menengah (tidak terlalu terang, tidak terlalu gelap) biasanya lolos di latar putih, sage, dan hitam. Kalau gagal, geser warna brand sedikit lebih gelap atau lebih terang (contoh: emas `#b88f4d` gagal di `simple`, `#a87d3d` lolos di classic, simple, dan playful).
 
@@ -81,17 +78,19 @@ Catat 3 template, urutannya, dan alasannya di laporan (bagian Ringkasan di `REPO
 
 Aturan per template:
 - `brandColor` dipakai untuk harga dan tombol di atas latar template, jadi validator menolak warna yang kontrasnya di bawah 3:1 terhadap latar (misal krem di `simple` yang putih). Kalau warna brand asli resto gagal, pakai versi yang lebih gelap atau lebih terang dari warna yang sama, atau pakai default template.
-- `headline` (opsional, maksimal 40 karakter): kalimat pendek untuk hero `luxury`, `simple`, dan `playful`. Pakai titik untuk memecah baris di `simple` dan `playful`, misal `"Ayam kremes. Bikin nagih."`. Tanpa `headline`, hero memakai nama resto (`playful` memakai "Hangat. Cepat.").
+- `headline` (opsional, maksimal 40 karakter): kalimat pendek untuk hero `luxury`, `simple`, `playful`, `heritage`, dan `bento`. Pakai titik untuk memecah baris di `simple` dan `playful`, misal `"Ayam kremes. Bikin nagih."`. Tanpa `headline`, hero memakai nama resto (`playful` memakai "Hangat. Cepat.").
 - `simple` memakai foto menu pertama yang tersedia sebagai foto hero dan sebagai "favorit". Taruh menu andalan di urutan pertama.
 - `luxury` memakai foto dua menu pertama yang tersedia untuk tile di samping hero (desktop).
 - `playful` menampilkan semua nama menu di ticker dan menu pertama di tiket "MENU PILIHAN". Jam buka di papan neon diambil dari `hours` kalau formatnya "10.00 sampai 21.00".
+- `heritage` memakai `heroImage` di bingkai lengkung tegak (5:5,6), jadi pilih foto yang hidangannya di tengah. Harga memakai merah bata template, tombol memakai `brandColor`.
+- `bento` memakai `heroImage` di tile foto, menu pertama yang tersedia di tile "Favorit", `hours` di tile jam buka, dan `promo` di tile promo. Tiap kategori dapat warna pastel bergantian (pink, butter, mint, lilac), jadi `brandColor` sebaiknya gelap (tombol dan teks di atas pastel).
 - `editorial` menampilkan nama resto sangat besar di tengah foto hero, jadi `heroImage` harus foto suasana atau meja yang tidak terlalu ramai di tengah.
 
 Contoh live (data fiktif, untuk dilihat tim dan untuk QA):
 - `/r/contoh`: satu resto dengan 3 versi (`classic`, `simple`, `playful`) dan tombol pindah versi di banner.
-- `/r/contoh-luxury`, `/r/contoh-simple`, `/r/contoh-editorial`, `/r/contoh-playful`: satu template masing-masing.
+- `/r/contoh-luxury`, `/r/contoh-simple`, `/r/contoh-editorial`, `/r/contoh-playful`, `/r/contoh-heritage`, `/r/contoh-bento`: satu template masing-masing.
 
-Kode: token warna dan font per template di `app/globals.css` (`:root:has([data-template=...])`), variant Tailwind `luxury:`, `simple:`, `editorial:`, `playful:`, `classic:` untuk perbedaan kecil, dan komponen `Hero`, `Header`, `DishCard`, `MenuSection`, `CategoryNav` untuk perbedaan struktur. Daftar template dan warna default di `lib/format.ts` (`TEMPLATES`).
+Kode: token warna dan font per template di `app/globals.css` (`:root:has([data-template=...])`), variant Tailwind `luxury:`, `simple:`, `editorial:`, `playful:`, `classic:`, `heritage:`, `bento:` untuk perbedaan kecil, dan komponen `Hero`, `Header`, `DishCard`, `MenuSection`, `CategoryNav` untuk perbedaan struktur. Daftar template dan warna default di `lib/format.ts` (`TEMPLATES`).
 
 ## Stack
 
@@ -134,7 +133,7 @@ Kode: token warna dan font per template di `app/globals.css` (`:root:has([data-t
 3. Banner tipis di atas (`components/DemoBanner.tsx`), selalu memakai identitas Sopan, bukan `brandColor` resto:
    - Gradasi hijau Sopan (`#2E7D2C` ke `#3CA33B`), teks putih, pill putih "CONTOH", lalu "Tampilan website untuk **<nama resto>**, dibuat oleh [logo Sopan putih]". Di mobile ", dibuat" disembunyikan supaya tetap satu baris.
    - **Logo Sopan bisa diklik**, membuka https://www.sopan.id di tab baru.
-   - **Tombol pindah versi** ("Lihat gaya: Simpel / Ceria / Klasik") kalau resto punya lebih dari satu template (`components/TemplateSwitcher.tsx`). Tombol membawa ke halaman yang sama di versi lain (menu, checkout, atau konfirmasi). Di mobile tombolnya turun ke baris kedua. Label: classic Klasik, luxury Mewah, simple Simpel, editorial Editorial, playful Ceria.
+   - **Tombol pindah versi** ("Lihat gaya: Simpel / Ceria / Klasik") kalau resto punya lebih dari satu template (`components/TemplateSwitcher.tsx`). Tombol membawa ke halaman yang sama di versi lain (menu, checkout, atau konfirmasi). Di mobile tombolnya turun ke baris kedua. Label: classic Klasik, luxury Mewah, simple Simpel, editorial Editorial, playful Ceria, heritage Tempo Dulu, bento Pastel.
    - Watermark outline "S" dari logo Sopan, dan kilau halus yang lewat tiap 6 detik (mati kalau reduce motion).
    - Aset Sopan di `public/sopan/`: `logo-white.svg` (logo lengkap putih), `mark.svg` (S dua warna hijau), `mark-outline.svg` (S garis putih). Jangan dipakai untuk aset resto.
 

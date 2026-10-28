@@ -1,0 +1,226 @@
+{
+  "slug": "contoh-heritage",
+  "name": "Kopitiam dan Bakmi Keluarga Tan Sejak Dulu",
+  "tagline": "Bakmi, nasi hainam, dan kopi tarik dari resep keluarga.",
+  "hours": "Setiap hari, 07.00 sampai 21.00",
+  "brandColor": "#0f4c4a",
+  "heroImage": "/library/hero-meja-nusantara.webp",
+  "template": "heritage",
+  "headline": "Resep nenek, dimasak hari ini.",
+  "categories": [
+    {
+      "name": "Bakmi",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "name": "Porsi",
+          "required": false,
+          "choices": [
+            {
+              "name": "Biasa",
+              "price": 0
+            },
+            {
+              "name": "Jumbo",
+              "price": 8000
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Bakmi Ayam Kecap",
+          "description": "Ayam kecap, sawi, dan pangsit rebus.",
+          "price": 32000,
+          "image": "/library/mie-ayam.webp",
+          "available": true
+        },
+        {
+          "name": "Kwetiau Siram Sapi",
+          "description": "Kwetiau lebar dengan kuah kental.",
+          "price": 38000,
+          "image": "/library/kwetiau.webp",
+          "available": true
+        },
+        {
+          "name": "Mie Goreng Hokkian",
+          "description": "Mie kuning, udang, dan sayur.",
+          "price": 36000,
+          "image": "/library/mie-goreng.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Nasi",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "name": "Porsi",
+          "required": false,
+          "choices": [
+            {
+              "name": "Biasa",
+              "price": 0
+            },
+            {
+              "name": "Jumbo",
+              "price": 8000
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Nasi Campur Peranakan",
+          "description": "Babat, telur, ayam, dan sambal.",
+          "price": 42000,
+          "image": "/library/nasi-campur.webp",
+          "available": true
+        },
+        {
+          "name": "Nasi Goreng Kampung",
+          "description": "Telur mata sapi dan kerupuk.",
+          "price": 32000,
+          "image": "/library/nasi-goreng.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Camilan",
+      "items": [
+        {
+          "name": "Pangsit Goreng",
+          "description": "Renyah, dengan saus sambal.",
+          "price": 22000,
+          "image": "/library/pangsit.webp",
+          "available": true
+        },
+        {
+          "name": "Siomay Ikan",
+          "description": "Siomay kukus dan bumbu kacang.",
+          "price": 26000,
+          "image": "/library/siomay.webp",
+          "available": true
+        },
+        {
+          "name": "Tahu Isi",
+          "description": "Tahu goreng isi sayur.",
+          "price": 18000,
+          "image": "/library/tahu.webp",
+          "available": false
+        }
+      ]
+    },
+    {
+      "name": "Minuman",
+      "options": [
+        {
+          "name": "Ukuran",
+          "required": true,
+          "choices": [
+            {
+              "name": "Reguler",
+              "price": 0
+            },
+            {
+              "name": "Besar",
+              "price": 5000
+            }
+          ]
+        },
+        {
+          "name": "Gula",
+          "required": false,
+          "choices": [
+            {
+              "name": "Normal",
+              "price": 0
+            },
+            {
+              "name": "Sedikit",
+              "price": 0
+            },
+            {
+              "name": "Tanpa gula",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Kopi Tarik",
+          "description": "Kopi robusta dan susu kental manis.",
+          "price": 18000,
+          "image": "/library/teh-tarik.webp",
+          "available": true
+        },
+        {
+          "name": "Es Kopi Susu",
+          "description": "Kopi dan susu, manis pas.",
+          "price": 22000,
+          "image": "/library/kopi-susu.webp",
+          "available": true
+        },
+        {
+          "name": "Es Teh Manis",
+          "description": "Teh melati dingin.",
+          "price": 9000,
+          "image": "/library/es-teh.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 100000,
+    "percent": 55,
+    "maxDiscount": 30000
+  },
+  "city": "Jakarta",
+  "address": "Jl. Contoh Raya No. 8, Jakarta",
+  "whatsapp": "6281200000000",
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "contoh fiktif untuk QA template"
+    ],
+    "needsConfirmation": []
+  }
+}

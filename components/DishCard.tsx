@@ -72,6 +72,44 @@ export default function DishCard({ id, item, options, template, crumb }: { id: s
     );
   }
 
+  // Figma "06 / Menu card" (3971:161): outlined paper card, photo with an arched top.
+  if (template === "heritage") {
+    return (
+      <article className="flex h-full flex-col rounded-[var(--ds-card-radius)] border-[1.5px] border-ink bg-card p-2 pb-3 md:p-3.5 md:pb-5">
+        <div className="relative aspect-[382/250] overflow-hidden rounded-[var(--ds-photo-radius)] border-[3px] border-[#d9a441] bg-backdrop">
+          <Image src={item.image} alt={item.name} fill sizes="(min-width: 768px) 400px, 50vw" className="object-cover" />
+        </div>
+        <div className="flex flex-1 flex-col gap-1 px-1 pt-3 md:gap-1.5 md:px-1.5 md:pt-4">
+          <h3 className="font-display text-base leading-5 font-semibold md:text-[22px] md:leading-7">{item.name}</h3>
+          <p className={desc}>{item.description}</p>
+          <div className="mt-auto flex flex-col gap-2 pt-2 md:flex-row md:items-center md:justify-between">
+            <p className="text-[15px] font-bold text-accent md:text-lg">{rupiah(item.price)}</p>
+            {button("w-full md:w-[116px]")}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  // Figma "07 / Menu tile" (3972:258): pastel tile (color per category via --tile), round photo, white body.
+  if (template === "bento") {
+    return (
+      <article className="flex h-full flex-col items-center gap-3 rounded-[var(--ds-card-radius)] bg-[var(--tile)] p-2.5 pt-4 md:gap-4 md:rounded-[32px] md:p-6 md:pt-7">
+        <div className="rounded-full bg-white p-1.5 md:p-2.5">
+          <Image src={item.image} alt={item.name} width={200} height={200} className="size-28 rounded-full object-cover md:size-[200px]" />
+        </div>
+        <div className="flex w-full flex-1 flex-col gap-1 rounded-[20px] bg-white p-3 md:gap-1.5 md:rounded-[22px] md:px-5 md:py-4">
+          <h3 className="font-display text-sm leading-5 font-semibold md:text-[17px] md:leading-6">{item.name}</h3>
+          <p className={desc}>{item.description}</p>
+          <div className="mt-auto flex flex-col gap-2 pt-2 md:flex-row md:items-center md:justify-between">
+            <p className="text-[15px] font-extrabold md:text-lg">{rupiah(item.price)}</p>
+            {button("w-full md:w-[116px]")}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   // Row layouts: classic, luxury, editorial.
   return (
     <article className="flex items-center gap-4 py-3 md:min-h-[132px] md:gap-5 md:py-0 luxury:md:min-h-[154px]">

@@ -6,7 +6,7 @@ Jalankan tiap sesi di sesi Claude Code yang **baru** (`/clear` atau terminal bar
 
 ## Sesi 0: Bangun template (sekali saja, tidak masuk perbandingan)
 
-Status: **selesai**, live di https://sopan-resto-mockup.vercel.app/r/contoh. Sudah termasuk sheet opsi menu, keranjang otomatis terbuka saat tambah, banner promo + confetti, checkout bersection dengan foto produk, motion show-up dan scroll reveal, serta 5 template (classic, luxury, simple, editorial, playful). Tiap resto mendapat 3 versi dalam satu slug, dengan tombol pindah versi dan logo Sopan yang mengarah ke sopan.id di banner. Contoh live: /r/contoh (3 versi), /r/contoh-luxury, /r/contoh-simple, /r/contoh-editorial, /r/contoh-playful (lihat CLAUDE.md).
+Status: **selesai**, live di https://sopan-resto-mockup.vercel.app/r/contoh. Sudah termasuk sheet opsi menu, keranjang otomatis terbuka saat tambah, banner promo + confetti, checkout bersection dengan foto produk, motion show-up dan scroll reveal, serta 7 template (classic, luxury, simple, editorial, playful, heritage, bento). Tiap resto mendapat 3 versi dalam satu slug, dengan tombol pindah versi dan logo Sopan yang mengarah ke sopan.id di banner. Contoh live: /r/contoh (3 versi), /r/contoh-luxury, /r/contoh-simple, /r/contoh-editorial, /r/contoh-playful, /r/contoh-heritage, /r/contoh-bento (lihat CLAUDE.md).
 
 ```
 Baca CLAUDE.md. Bangun template Next.js sesuai dokumen itu.
@@ -33,7 +33,7 @@ Input:
 
 Cari info publik (nama, alamat, jam buka, jenis masakan, menu populer, kisaran harga, warna brand) lewat web search. Cari juga logo resto lewat Google mengikuti aturan logo di CLAUDE.md. Jangan ambil foto dari platform delivery, Google, atau Google Maps. Pakai foto dari perpustakaan data/library.json (lihat CLAUDE.md); hanya kalau tidak ada yang mirip, pakai foto bebas lisensi. Tandai semua data yang tidak pasti di meta.needsConfirmation.
 
-Template: pilih 3 dari 5 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
+Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
 
 Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Tambahkan opsi sederhana per kategori: level pedas untuk makanan berbumbu, ukuran untuk minuman. Tambahan harga Rp0 kecuali ada sumber.
@@ -64,7 +64,7 @@ Input:
 
 Gunakan hanya data dari input ini. Jangan melakukan web search kecuali untuk hal yang benar-benar kosong, dan catat kalau melakukannya. Menu tanpa foto dari owner boleh memakai foto perpustakaan `data/library.json`.
 
-Template: pilih 3 dari 5 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
+Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
 
 Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Kalau owner memberi varian (level pedas, ukuran, topping) dan promo, pakai persis seperti itu.

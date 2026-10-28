@@ -1,6 +1,6 @@
 export const rupiah = (n: number) => "Rp" + n.toLocaleString("id-ID");
 
-// The 5 SONAR restaurant styles. bg mirrors the token in globals.css; brand is the Figma default.
+// The 7 SONAR restaurant styles. bg mirrors the token in globals.css; brand is the Figma default.
 // label is what the owner sees in the banner's template switcher.
 export const TEMPLATES = {
   classic: { bg: "#15211e", brand: "#b88f4d", label: "Klasik" },
@@ -8,6 +8,8 @@ export const TEMPLATES = {
   simple: { bg: "#ffffff", brand: "#de392d", label: "Simpel" },
   editorial: { bg: "#e8ebdd", brand: "#34462e", label: "Editorial" },
   playful: { bg: "#0d0c0b", brand: "#d83a29", label: "Ceria" },
+  heritage: { bg: "#f6eedc", brand: "#0f4c4a", label: "Tempo Dulu" },
+  bento: { bg: "#fff7ee", brand: "#231f3a", label: "Pastel" },
 } as const;
 export type Template = keyof typeof TEMPLATES;
 

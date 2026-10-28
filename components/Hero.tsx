@@ -24,6 +24,10 @@ export default function Hero({ r, template }: { r: Restaurant; template: Templat
       return <EditorialHero r={r} />;
     case "playful":
       return <PlayfulHero r={r} />;
+    case "heritage":
+      return <HeritageHero r={r} />;
+    case "bento":
+      return <BentoHero r={r} />;
     default:
       return <ClassicHero r={r} />;
   }
@@ -175,5 +179,87 @@ function PlayfulHero({ r }: { r: Restaurant }) {
         <p className="ticker inline-block">{`${items.map((i) => i.name).join("   /   ")}   /   `.repeat(4)}</p>
       </div>
     </>
+  );
+}
+
+// Figma "06 · Kopitiam / Heritage Peranakan" (3971:158): tile band, serif headline, photo in a shophouse-window arch.
+function HeritageHero({ r }: { r: Restaurant }) {
+  return (
+    <>
+      <div className="tile-band" aria-hidden />
+      <section className="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-8 md:grid-cols-[1fr_minmax(0,500px)] md:gap-16 md:px-16 md:py-16">
+        <div className="flex flex-col items-start gap-4 md:gap-5">
+          <p style={d(60)} className="rise text-xs font-bold tracking-[0.2em] text-accent uppercase">
+            Masakan keluarga · {r.city}
+          </p>
+          <h1 style={d(140)} className="rise font-display text-[clamp(40px,5.4vw,76px)] leading-[1.04] font-black [overflow-wrap:anywhere]">
+            {r.headline ?? r.name}
+          </h1>
+          <p style={d(240)} className="rise max-w-[560px] text-base leading-[1.5] text-muted md:text-lg">
+            {r.tagline}
+          </p>
+          <a href="#menu" style={d(340)} className={`${btnPrimary} press rise mt-1 w-full px-7 md:w-auto`}>
+            Lihat Menu
+          </a>
+        </div>
+        <div className="relative mx-auto w-full max-w-[420px] md:max-w-none">
+          <div className="relative aspect-[5/5.6] overflow-hidden rounded-t-full border-[8px] border-ink bg-backdrop md:border-[10px]">
+            <Image src={r.heroImage} alt={`Hidangan ${r.name}`} fill priority sizes="(min-width: 768px) 500px, 90vw" className="hero-img object-cover" />
+          </div>
+          <div style={d(420)} className="rise absolute bottom-6 -left-2 flex size-24 flex-col items-center justify-center rounded-full bg-accent text-center text-[#fffaee] md:-left-5 md:size-[132px]">
+            <p className="text-[10px] font-bold tracking-[0.2em] md:text-xs">RESEP</p>
+            <p className="font-display text-base leading-none font-black md:text-[22px]">keluarga</p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+// Figma "07 · Bento / Pastel modular" (3972:257): headline tile + photo tile, then four small pastel tiles.
+function BentoHero({ r }: { r: Restaurant }) {
+  const [fav] = available(r);
+  const tile = "rise flex min-h-[120px] flex-col justify-between gap-2 rounded-[28px] p-5 md:min-h-[168px] md:rounded-[32px] md:p-6";
+  const label = "text-xs font-bold tracking-[0.06em] uppercase";
+  const big = "font-display text-lg leading-[1.25] font-bold md:text-[22px]";
+  return (
+    <section className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 pt-3 md:gap-4 md:px-16 md:pt-5">
+      <div className="grid gap-3 md:grid-cols-[760fr_552fr] md:gap-4">
+        <div style={d(80)} className="rise flex flex-col items-start justify-between gap-6 rounded-[32px] bg-[#ffc9d9] p-6 md:min-h-[420px] md:rounded-[40px] md:p-12">
+          <p className="rounded-full bg-white px-3.5 py-2 text-xs font-bold tracking-[0.08em] text-[#c42f57] uppercase">{r.city}</p>
+          <h1 className="font-display text-[clamp(36px,5vw,64px)] leading-[1.08] font-black [overflow-wrap:anywhere]">{r.headline ?? r.name}</h1>
+          <div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:gap-4">
+            <a href="#menu" className={`${btnPrimary} press w-full px-7 md:w-auto`}>
+              Lihat Menu
+            </a>
+            <p className="text-sm font-medium md:text-[15px]">{r.tagline}</p>
+          </div>
+        </div>
+        <div style={d(180)} className="rise relative h-60 overflow-hidden rounded-[32px] bg-backdrop md:h-auto md:rounded-[40px]">
+          <Image src={r.heroImage} alt={`Hidangan ${r.name}`} fill priority sizes="(min-width: 768px) 560px, 100vw" className="hero-img object-cover" />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        <div style={d(260)} className={`${tile} bg-[#ffe7a3]`}>
+          <p className={label}>Jam buka</p>
+          <p className={big}>{r.hours}</p>
+        </div>
+        <div style={d(320)} className={`${tile} bg-[#c9eed8]`}>
+          <p className={label}>{r.promo ? "Promo" : "Pesan langsung"}</p>
+          <p className={big}>{r.promo ? `Diskon ${r.promo.percent}%, min. ${rupiah(r.promo.minSubtotal)}` : "Antar atau ambil sendiri"}</p>
+        </div>
+        {fav && (
+          <div style={d(380)} className={`${tile} relative bg-[#dcd3ff]`}>
+            <p className={label}>Favorit</p>
+            <p className={`${big} pr-14 md:pr-20`}>{fav.name}</p>
+            <Image src={fav.image} alt="" width={88} height={88} className="absolute top-4 right-4 size-12 rounded-full border-4 border-white object-cover md:size-[72px]" />
+          </div>
+        )}
+        <a href={`https://wa.me/${r.whatsapp}`} target="_blank" rel="noopener" style={d(440)} className={`${tile} press bg-ink text-page`}>
+          <span className={label}>Antar dan ambil</span>
+          <span className={big}>Pesan via WhatsApp ↗</span>
+        </a>
+      </div>
+    </section>
   );
 }

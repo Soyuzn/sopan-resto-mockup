@@ -22,6 +22,7 @@
   --ds-photo-radius: 4px;
   --ds-font-display: var(--font-gilda);
   --ds-font-nav: var(--font-jost);
+  --ds-font-sans: var(--font-dm);
 }
 
 /* "01 · Qitchen / Luxury photographic" (3893:91) */
@@ -84,12 +85,50 @@
   --ds-font-nav: var(--font-dm);
 }
 
+/* "06 · Kopitiam / Heritage Peranakan" (3971:158): cream, deep teal, brick red, Peranakan tile band. */
+:root:has([data-template="heritage"]) {
+  --ds-bg: #f6eedc;
+  --ds-surface: #fffaee;
+  --ds-line: #b9c7bf;
+  --ds-ink: #0f4c4a;
+  --ds-muted: #5e6b68;
+  --ds-card-bg: #fffaee;
+  --ds-accent: #c8442e;
+  --ds-error: #b3261e;
+  --ds-backdrop: #efe3c8;
+  --ds-radius: 9999px;
+  --ds-card-radius: 6px;
+  --ds-photo-radius: 9999px 9999px 4px 4px;
+  --ds-font-display: var(--font-fraunces);
+  --ds-font-nav: var(--font-dm);
+}
+
+/* "07 · Bento / Pastel modular" (3972:257): light cream, pastel tiles, round photos, pill nav. */
+:root:has([data-template="bento"]) {
+  --ds-bg: #fff7ee;
+  --ds-surface: #ffffff;
+  --ds-line: #ede3d6;
+  --ds-ink: #231f3a;
+  --ds-muted: #6b6680;
+  --ds-card-muted: #6b6680;
+  --ds-error: #b3261e;
+  --ds-backdrop: #ffc9d9;
+  --ds-radius: 9999px;
+  --ds-card-radius: 28px;
+  --ds-photo-radius: 9999px;
+  --ds-font-display: var(--font-unbounded);
+  --ds-font-nav: var(--font-jakarta);
+  --ds-font-sans: var(--font-jakarta);
+}
+
 /* Template-specific tweaks: e.g. `luxury:uppercase`. */
 @custom-variant classic (&:where([data-template="classic"] *));
 @custom-variant luxury (&:where([data-template="luxury"] *));
 @custom-variant simple (&:where([data-template="simple"] *));
 @custom-variant editorial (&:where([data-template="editorial"] *));
 @custom-variant playful (&:where([data-template="playful"] *));
+@custom-variant heritage (&:where([data-template="heritage"] *));
+@custom-variant bento (&:where([data-template="bento"] *));
 
 @theme inline {
   --color-page: var(--ds-bg);
@@ -107,7 +146,7 @@
   --color-herotext: var(--ds-herotext);
   --color-backdrop: var(--ds-backdrop);
   --font-display: var(--ds-font-display);
-  --font-sans: var(--font-dm);
+  --font-sans: var(--ds-font-sans);
   --font-nav: var(--ds-font-nav);
   --font-neon: var(--font-tilt);
   --font-mono: var(--font-jetbrains);
@@ -127,6 +166,15 @@ body {
   flex-shrink: 0;
   background: var(--ds-brand);
   mask: var(--src) center / contain no-repeat;
+}
+
+/* Heritage: repeating Peranakan lattice tile (diamond, red dot), same motif as the Figma band. */
+@utility tile-band {
+  height: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 3L25 14L14 25L3 14Z' fill='none' stroke='%230f4c4a' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='3.5' fill='%23c8442e'/%3E%3Ccircle cx='0' cy='14' r='2.2' fill='%230f4c4a'/%3E%3Ccircle cx='28' cy='14' r='2.2' fill='%230f4c4a'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 28px 28px;
 }
 
 /* Lock page scroll while a sheet is open. */
