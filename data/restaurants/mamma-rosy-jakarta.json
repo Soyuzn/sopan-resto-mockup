@@ -1,0 +1,196 @@
+{
+  "slug": "mamma-rosy-jakarta",
+  "name": "Mamma Rosy",
+  "tagline": "Trattoria Italia santai di rumah Bali, Kemang.",
+  "city": "Jakarta Selatan",
+  "address": "Jl. Kemang Raya No. 58, Bangka, Mampang Prapatan, Jakarta Selatan",
+  "hours": "Setiap hari, 11.00 sampai 22.00 (Sabtu sampai 23.00)",
+  "whatsapp": "6281200000000",
+  "brandColor": "#b85c38",
+  "heroImage": "/library/hero-trattoria.webp",
+  "templates": [
+    "editorial",
+    "luxury",
+    "classic"
+  ],
+  "headline": "Pasta buatan rumah, pizza tipis renyah.",
+  "categories": [
+    {
+      "name": "Pizza",
+      "options": [
+        {
+          "name": "Ukuran",
+          "required": true,
+          "choices": [
+            {
+              "name": "Reguler",
+              "price": 0
+            },
+            {
+              "name": "Besar",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Pizza Margherita",
+          "description": "Saus tomat, mozzarella, dan daun basil.",
+          "price": 125000,
+          "image": "/library/pizza-margherita.webp",
+          "available": true
+        },
+        {
+          "name": "Pizza Bufala",
+          "description": "Mozzarella bufala, tomat, dan basil segar.",
+          "price": 155000,
+          "image": "/library/pizza-margherita.webp",
+          "available": true
+        },
+        {
+          "name": "Pizza Carnivore",
+          "description": "Daging asap, sosis sapi, dan mozzarella.",
+          "price": 165000,
+          "image": "/library/pizza-daging-asap.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "options": [
+        {
+          "name": "Jenis pasta",
+          "required": true,
+          "choices": [
+            {
+              "name": "Spaghetti",
+              "price": 0
+            },
+            {
+              "name": "Penne",
+              "price": 0
+            },
+            {
+              "name": "Linguine",
+              "price": 0
+            },
+            {
+              "name": "Fusilli",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Aglio Olio",
+          "description": "Bawang putih, cabai, dan minyak zaitun.",
+          "price": 85000,
+          "image": "/library/spaghetti-aglio-olio.webp",
+          "available": true
+        },
+        {
+          "name": "Carbonara",
+          "description": "Saus krim, telur, keju, dan beef bacon.",
+          "price": 105000,
+          "image": "/library/spaghetti-aglio-olio.webp",
+          "available": true
+        },
+        {
+          "name": "Lasagna Meat Sauce",
+          "description": "Lapisan pasta, ragu daging, dan keju panggang.",
+          "price": 105000,
+          "image": "/library/lasagna.webp",
+          "available": true,
+          "options": []
+        },
+        {
+          "name": "Ravioli con Aioli",
+          "description": "Ravioli buatan tangan dengan saus aioli.",
+          "price": 115000,
+          "image": "/library/ravioli.webp",
+          "available": true,
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "Dolci",
+      "items": [
+        {
+          "name": "Tiramisu",
+          "description": "Mascarpone, kopi, dan bubuk kakao.",
+          "price": 70000,
+          "image": "/library/tiramisu.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Minuman",
+      "options": [
+        {
+          "name": "Es",
+          "required": false,
+          "choices": [
+            {
+              "name": "Normal",
+              "price": 0
+            },
+            {
+              "name": "Sedikit es",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Espresso",
+          "description": "Satu shot kopi pekat.",
+          "price": 35000,
+          "image": "/library/kopi-hitam.webp",
+          "available": true,
+          "options": []
+        },
+        {
+          "name": "Iced Lemon Tea",
+          "description": "Teh dingin dengan perasan lemon.",
+          "price": 40000,
+          "image": "/library/es-lemon-tea.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 350000,
+    "percent": 55,
+    "maxDiscount": 100000
+  },
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "https://www.chope.co/jakarta-restaurants/restaurant/mamma-rosy-kemang",
+      "https://manual.co.id/directory/mamma-rosy-kemang/",
+      "https://au.trip.com/restaurant/indonesia/south%20jakarta/detail/Mamma%20Rosy-17204239",
+      "http://www.umisyam.com/eats/2013/5/mamma-rosy-kemang-58",
+      "https://www.orami.co.id/magazine/restoran-italia"
+    ],
+    "needsConfirmation": [
+      "whatsapp",
+      "hours",
+      "price: semua harga (perkiraan dari kisaran Rp100.000 sampai Rp250.000 per orang dan harga pasta 2013)",
+      "description",
+      "options",
+      "promo",
+      "logo: tidak ketemu logo resmi",
+      "image: Pizza Bufala (pakai foto margherita)",
+      "image: Carbonara (pakai foto aglio olio)",
+      "image: Espresso (pakai foto kopi hitam)",
+      "menu: Rodolfo's Steak tidak dimasukkan karena belum ada foto"
+    ]
+  }
+}

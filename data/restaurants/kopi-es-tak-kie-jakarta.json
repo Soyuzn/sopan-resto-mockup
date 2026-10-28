@@ -1,0 +1,133 @@
+{
+  "slug": "kopi-es-tak-kie-jakarta",
+  "name": "Kopi Es Tak Kie",
+  "tagline": "Kopitiam legendaris di Glodok, kopi hitam dan kopi susu.",
+  "city": "Jakarta Barat",
+  "address": "Gang Gloria, Jl. Pintu Besar Selatan III No. 4-6, Glodok, Taman Sari, Jakarta Barat",
+  "hours": "Setiap hari, 06.00 sampai 14.00",
+  "whatsapp": "6281200000000",
+  "brandColor": "#a86a32",
+  "heroImage": "/library/hero-kopitiam.webp",
+  "templates": [
+    "heritage",
+    "classic",
+    "simple"
+  ],
+  "headline": "Kopi es sejak 1927, di Gang Gloria.",
+  "categories": [
+    {
+      "name": "Kopi",
+      "options": [
+        {
+          "name": "Gula",
+          "required": false,
+          "choices": [
+            {
+              "name": "Normal",
+              "price": 0
+            },
+            {
+              "name": "Sedikit",
+              "price": 0
+            },
+            {
+              "name": "Tanpa gula",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Es Kopi Susu",
+          "description": "Kopi racikan sendiri dan susu kental manis.",
+          "price": 25000,
+          "image": "/library/kopi-susu.webp",
+          "available": true
+        },
+        {
+          "name": "Es Kopi Hitam",
+          "description": "Kopi hitam pekat dengan es.",
+          "price": 22000,
+          "image": "/library/kopi-hitam.webp",
+          "available": true
+        },
+        {
+          "name": "Kopi Susu Panas",
+          "description": "Kopi susu panas dalam gelas.",
+          "price": 23000,
+          "image": "/library/kopi-susu.webp",
+          "available": true
+        },
+        {
+          "name": "Kopi Hitam Panas",
+          "description": "Kopi hitam panas, aroma kuat.",
+          "price": 20000,
+          "image": "/library/kopi-hitam.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Makanan",
+      "items": [
+        {
+          "name": "Nasi Campur",
+          "description": "Nasi dengan lauk campur khas Glodok.",
+          "price": 45000,
+          "image": "/library/nasi-campur.webp",
+          "available": true
+        },
+        {
+          "name": "Bakmi Ayam",
+          "description": "Bakmi, ayam cincang, dan sayur.",
+          "price": 35000,
+          "image": "/library/mie-ayam.webp",
+          "available": true
+        },
+        {
+          "name": "Nasi Tim Ayam",
+          "description": "Nasi tim lembut dengan ayam.",
+          "price": 35000,
+          "image": "/library/nasi-campur.webp",
+          "available": true
+        },
+        {
+          "name": "Siomay",
+          "description": "Siomay kukus dan bumbu kacang.",
+          "price": 30000,
+          "image": "/library/siomay.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 100000,
+    "percent": 55,
+    "maxDiscount": 30000
+  },
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "https://kumparan.com/kumparanfood/kesegaran-kopi-es-tak-kie-yang-tak-termakan-zaman",
+      "https://www.popmama.com/life/health/kedai-kopi-tertua-di-indonesia-00-s2pqh-3yyxms",
+      "https://mamikos.com/info/makan-enak-legendaris-daerah-jakarta-barat-gnr/?halaman=3",
+      "https://www.goodnewsfromindonesia.id/2023/01/15/berburu-kuliner-tionghoa-legendaris-di-glodok-pancoran-pecinan-terbesar-se-dki-jakarta",
+      "https://www.popbela.com/lifestyle/food/kuliner-wajib-coba-di-pantjoran-chinatown-pik-00-22f6k-6pv4tb"
+    ],
+    "needsConfirmation": [
+      "whatsapp",
+      "hours",
+      "price: semua harga (sumber menyebut kopi Rp15.000 sampai Rp22.000)",
+      "menu makanan (sumber menyebut nasi tim, siomay, nasi ayam, bakmi)",
+      "description",
+      "options",
+      "promo",
+      "logo: tidak ketemu logo resmi",
+      "image: Kopi Susu Panas dan Kopi Hitam Panas (pakai foto versi es)",
+      "image: Nasi Tim Ayam (pakai foto nasi campur)",
+      "tahun berdiri: 1927 menurut sebagian besar sumber"
+    ]
+  }
+}

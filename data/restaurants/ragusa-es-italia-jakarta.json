@@ -1,0 +1,159 @@
+{
+  "slug": "ragusa-es-italia-jakarta",
+  "name": "Ragusa Es Italia",
+  "tagline": "Spaghetti es krim dan tutti frutti di Jalan Veteran.",
+  "city": "Jakarta Pusat",
+  "address": "Jl. Veteran I No. 10, Gambir, Jakarta Pusat",
+  "hours": "Setiap hari, 10.00 sampai 22.00",
+  "whatsapp": "6281200000000",
+  "brandColor": "#b23a48",
+  "heroImage": "/library/hero-kedai-es-krim.webp",
+  "templates": [
+    "bento",
+    "heritage",
+    "simple"
+  ],
+  "headline": "Es krim legendaris sejak 1932.",
+  "categories": [
+    {
+      "name": "Es Krim Spesial",
+      "items": [
+        {
+          "name": "Spaghetti Es Krim",
+          "description": "Es krim vanila, saus cokelat, dan buah kering.",
+          "price": 45000,
+          "image": "/library/es-krim-spaghetti.webp",
+          "available": true
+        },
+        {
+          "name": "Tutti Frutti",
+          "description": "Es krim warna warni dengan manisan buah.",
+          "price": 45000,
+          "image": "/library/es-krim-tutti-frutti.webp",
+          "available": true
+        },
+        {
+          "name": "Banana Split",
+          "description": "Pisang, tiga rasa es krim, dan saus cokelat.",
+          "price": 45000,
+          "image": "/library/banana-split.webp",
+          "available": true
+        },
+        {
+          "name": "Cassata",
+          "description": "Es krim potong berlapis dengan manisan buah.",
+          "price": 40000,
+          "image": "/library/es-krim-cassata.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Es Krim Scoop",
+      "options": [
+        {
+          "name": "Rasa",
+          "required": true,
+          "choices": [
+            {
+              "name": "Vanila",
+              "price": 0
+            },
+            {
+              "name": "Cokelat",
+              "price": 0
+            },
+            {
+              "name": "Stroberi",
+              "price": 0
+            },
+            {
+              "name": "Moka",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "name": "Topping",
+          "required": false,
+          "choices": [
+            {
+              "name": "Tanpa topping",
+              "price": 0
+            },
+            {
+              "name": "Saus cokelat",
+              "price": 0
+            },
+            {
+              "name": "Kacang",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Es Krim Satu Scoop",
+          "description": "Satu scoop es krim homemade.",
+          "price": 25000,
+          "image": "/library/es-krim-tutti-frutti.webp",
+          "available": true
+        },
+        {
+          "name": "Es Krim Dua Scoop",
+          "description": "Dua scoop, boleh beda rasa.",
+          "price": 40000,
+          "image": "/library/es-krim-tutti-frutti.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Minuman",
+      "items": [
+        {
+          "name": "Es Teh Manis",
+          "description": "Teh melati dingin.",
+          "price": 12000,
+          "image": "/library/es-teh.webp",
+          "available": true
+        },
+        {
+          "name": "Es Jeruk",
+          "description": "Jeruk peras segar.",
+          "price": 15000,
+          "image": "/library/es-jeruk.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "minSubtotal": 100000,
+    "percent": 55,
+    "maxDiscount": 30000
+  },
+  "meta": {
+    "scheme": "a",
+    "sources": [
+      "https://www.liputan6.com/lifestyle/read/6230189/10-rekomendasi-tempat-makan-es-krim-di-jakarta-terlaris-dan-populer-2025",
+      "https://kumparan.com/kumparanfood/6-tempat-makan-enak-dekat-istana-merdeka-1rgR1qF535L",
+      "https://www.kompas.com/food/read/2021/03/22/170556675/10-kedai-es-krim-legendaris-di-indonesia-tempat-nostalgia-lintas-generasi",
+      "https://www.cnbcindonesia.com/lifestyle/20190921173057-33-101218/tetap-hits-ini-sederet-kuliner-legendaris-di-jakarta?page=all",
+      "https://www.thejakartapost.com/news/2013/04/05/weekly-5-jakarta-s-classic-tastes-transcend-generations"
+    ],
+    "needsConfirmation": [
+      "whatsapp",
+      "address: nomor 10 atau 20 (sumber berbeda)",
+      "hours",
+      "price: semua harga (sumber 2019 menyebut Rp15.000 sampai Rp35.000)",
+      "description",
+      "options",
+      "promo",
+      "logo: tidak ketemu logo resmi",
+      "menu: es krim scoop dan rasa adalah perkiraan",
+      "image: Es Krim Satu Scoop dan Dua Scoop (pakai foto tutti frutti)"
+    ]
+  }
+}
