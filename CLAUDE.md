@@ -39,6 +39,13 @@ Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel
 | `editorial` | 04 · Bramble / Neighbourhood editorial | `3893:1204` |
 | `playful` | 05 · StreetWok / Playful | `3893:462` |
 
+  Dua desain tambahan (**baru ada di Figma, belum ada di kode**, jadi belum boleh dipakai di `templates`):
+
+| Usulan `template` | Frame referensi | Node | Kesan | Cocok untuk | Font |
+|---|---|---|---|---|---|
+| `heritage` | 06 · Kopitiam / Heritage Peranakan | `3971:158` (komponen `3971:170`) | Krem + teal tua + merah bata, pita ubin Peranakan, foto lengkung jendela ruko, cap "Sejak" | Kopitiam, bakmi, nasi hainam, Chinese-Indo, resto keluarga lama | Fraunces + DM Sans |
+| `bento` | 07 · Bento / Pastel modular | `3972:257` (komponen `3972:270`) | Krem terang + tile pastel (pink, butter, mint, lilac), hero grid bento, foto bulat, nav pill | Dessert, bakery, minuman, kafe anak muda, menu warna-warni | Unbounded + Plus Jakarta Sans |
+
   Figma hanya punya versi desktop (1440px). Layout mobile kelima template dirancang sendiri mengikuti visual system yang sama.
 - Frame acuan menu classic: node `3911:1339` ("Full menu · two columns / full-width price and action")
   - Section per kategori (Nasi, Mie, Lauk & Camilan, Minuman), judul kategori + jumlah menu
