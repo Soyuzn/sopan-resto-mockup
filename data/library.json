@@ -318,6 +318,84 @@
       "name": "Hero: meja kafe terang, kopi dan camilan",
       "category": "hero",
       "keywords": "kafe, kopi, coffee shop, brunch"
+    },
+    {
+      "image": "/library/pizza-margherita.webp",
+      "name": "Pizza Margherita",
+      "category": "italia",
+      "keywords": "pizza, margherita, pizza keju, pizza tipis"
+    },
+    {
+      "image": "/library/pizza-daging-asap.webp",
+      "name": "Pizza Daging Asap",
+      "category": "italia",
+      "keywords": "pizza smoked beef, pizza daging, carnivore, pepperoni, sosis"
+    },
+    {
+      "image": "/library/spaghetti-aglio-olio.webp",
+      "name": "Spaghetti Aglio Olio",
+      "category": "italia",
+      "keywords": "pasta, spaghetti, aglio olio, linguine, carbonara"
+    },
+    {
+      "image": "/library/lasagna.webp",
+      "name": "Lasagna",
+      "category": "italia",
+      "keywords": "lasagna, lasagne, pasta panggang, baked pasta"
+    },
+    {
+      "image": "/library/ravioli.webp",
+      "name": "Ravioli",
+      "category": "italia",
+      "keywords": "ravioli, tortellini, gnocchi, pasta isi, fettuccine krim"
+    },
+    {
+      "image": "/library/tiramisu.webp",
+      "name": "Tiramisu",
+      "category": "dessert",
+      "keywords": "tiramisu, cake, kue, dessert box"
+    },
+    {
+      "image": "/library/es-krim-spaghetti.webp",
+      "name": "Es Krim Spaghetti",
+      "category": "dessert",
+      "keywords": "spaghetti ice cream, es krim, gelato, ice cream"
+    },
+    {
+      "image": "/library/es-krim-tutti-frutti.webp",
+      "name": "Es Krim Tutti Frutti",
+      "category": "dessert",
+      "keywords": "tutti frutti, sundae, parfait, es krim gelas"
+    },
+    {
+      "image": "/library/banana-split.webp",
+      "name": "Banana Split",
+      "category": "dessert",
+      "keywords": "banana split, es krim pisang, sundae"
+    },
+    {
+      "image": "/library/es-krim-cassata.webp",
+      "name": "Es Krim Cassata",
+      "category": "dessert",
+      "keywords": "cassata, es krim potong, ice cream cake"
+    },
+    {
+      "image": "/library/hero-trattoria.webp",
+      "name": "Hero meja trattoria Italia",
+      "category": "hero",
+      "keywords": "italia, pizza, pasta, trattoria, bistro, western"
+    },
+    {
+      "image": "/library/hero-kedai-es-krim.webp",
+      "name": "Hero kedai es krim",
+      "category": "hero",
+      "keywords": "es krim, dessert, ice cream parlour, gelato"
+    },
+    {
+      "image": "/library/hero-kopitiam.webp",
+      "name": "Hero meja kopitiam",
+      "category": "hero",
+      "keywords": "kopitiam, kopi, kedai kopi lama, chinese indo, peranakan"
     }
   ]
 }
