@@ -70,7 +70,9 @@ Cara memilih (urut dari yang paling menentukan):
 3. **Kesan dari foto atau ulasan publik.** Ramai dan muda: `playful`. Tenang dan estetik: `editorial`. Elegan: `luxury`. Tradisional dan hangat: `heritage`. Lucu dan ceria siang hari: `bento`.
 4. Kalau ragu, pakai `classic` sebagai salah satu dari tiga.
 
-Pilih 3 yang **berbeda karakter**, supaya owner benar-benar punya pilihan: misal untuk ayam goreng kremes `["simple", "playful", "classic"]`, untuk kafe `["editorial", "simple", "luxury"]`, untuk fine dining `["luxury", "editorial", "classic"]`, untuk bakmi atau kopitiam `["heritage", "playful", "classic"]`, untuk toko es atau dessert `["bento", "simple", "editorial"]`. Urutan menentukan versi yang dibuka pertama.
+**Tidak ada pasangan template yang tetap.** Ketiga template dipilih ulang untuk setiap resto, masing-masing berdasarkan kecocokannya dengan bisnis resto itu (kategori, harga, warna brand, kesan, foto yang ada). Template utama adalah yang paling cocok, lalu dua sisanya adalah template berikutnya yang juga cocok untuk resto itu. Jangan menyalin kombinasi dari resto lain atau dari contoh di bawah. Dua resto dengan template utama yang sama bisa mendapat dua template pendamping yang berbeda. Misal dua kopitiam: yang ramai dan muda bisa `["heritage", "playful", "simple"]`, yang tenang dan elegan bisa `["heritage", "luxury", "editorial"]`.
+
+Usahakan ketiganya **berbeda karakter**, supaya owner benar-benar punya pilihan. Contoh di bawah hanya ilustrasi, bukan aturan: ayam goreng kremes `["simple", "playful", "classic"]`, kafe `["editorial", "simple", "luxury"]`, fine dining `["luxury", "editorial", "classic"]`. Urutan menentukan versi yang dibuka pertama. Tulis alasan tiap template untuk resto itu di laporan.
 
 `brandColor` harus lolos cek kontras di **ketiga** template sekaligus. Warna menengah (tidak terlalu terang, tidak terlalu gelap) biasanya lolos di latar putih, sage, dan hitam. Kalau gagal, geser warna brand sedikit lebih gelap atau lebih terang (contoh: emas `#b88f4d` gagal di `simple`, `#a87d3d` lolos di classic, simple, dan playful).
 
@@ -88,7 +90,7 @@ Aturan per template:
 
 Contoh live (data fiktif, untuk dilihat tim dan untuk QA):
 - `/r/contoh`: satu resto dengan 3 versi (`classic`, `simple`, `playful`) dan tombol pindah versi di banner.
-- `/r/contoh-heritage` (`heritage`, `playful`, `classic`, brand merah bata `#c8442e`) dan `/r/contoh-bento` (`bento`, `simple`, `editorial`, brand gelap `#231f3a`): masing-masing 3 versi.
+- `/r/contoh-heritage` (`heritage`, `playful`, `classic`, brand merah bata `#c8442e`) dan `/r/contoh-bento` (`bento`, `simple`, `editorial`, brand gelap `#231f3a`): masing-masing 3 versi. Kombinasinya dipilih untuk data fiktif itu saja, bukan pasangan baku.
 - `/r/contoh-luxury`, `/r/contoh-simple`, `/r/contoh-editorial`, `/r/contoh-playful`: satu template masing-masing.
 
 Kode: token warna dan font per template di `app/globals.css` (`:root:has([data-template=...])`), variant Tailwind `luxury:`, `simple:`, `editorial:`, `playful:`, `classic:`, `heritage:`, `bento:` untuk perbedaan kecil, dan komponen `Hero`, `Header`, `DishCard`, `MenuSection`, `CategoryNav` untuk perbedaan struktur. Daftar template dan warna default di `lib/format.ts` (`TEMPLATES`).
