@@ -3,9 +3,13 @@
   "name": "Kopitiam dan Bakmi Keluarga Tan Sejak Dulu",
   "tagline": "Bakmi, nasi hainam, dan kopi tarik dari resep keluarga.",
   "hours": "Setiap hari, 07.00 sampai 21.00",
-  "brandColor": "#0f4c4a",
+  "brandColor": "#c8442e",
   "heroImage": "/library/hero-meja-nusantara.webp",
-  "template": "heritage",
+  "templates": [
+    "heritage",
+    "playful",
+    "classic"
+  ],
   "headline": "Resep nenek, dimasak hari ini.",
   "categories": [
     {

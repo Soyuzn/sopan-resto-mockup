@@ -5,7 +5,11 @@
   "hours": "Setiap hari, 11.00 sampai 22.00",
   "brandColor": "#231f3a",
   "heroImage": "/library/hero-kafe.webp",
-  "template": "bento",
+  "templates": [
+    "bento",
+    "simple",
+    "editorial"
+  ],
   "headline": "Manis, segar, bikin senyum.",
   "categories": [
     {

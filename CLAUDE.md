@@ -88,7 +88,8 @@ Aturan per template:
 
 Contoh live (data fiktif, untuk dilihat tim dan untuk QA):
 - `/r/contoh`: satu resto dengan 3 versi (`classic`, `simple`, `playful`) dan tombol pindah versi di banner.
-- `/r/contoh-luxury`, `/r/contoh-simple`, `/r/contoh-editorial`, `/r/contoh-playful`, `/r/contoh-heritage`, `/r/contoh-bento`: satu template masing-masing.
+- `/r/contoh-heritage` (`heritage`, `playful`, `classic`, brand merah bata `#c8442e`) dan `/r/contoh-bento` (`bento`, `simple`, `editorial`, brand gelap `#231f3a`): masing-masing 3 versi.
+- `/r/contoh-luxury`, `/r/contoh-simple`, `/r/contoh-editorial`, `/r/contoh-playful`: satu template masing-masing.
 
 Kode: token warna dan font per template di `app/globals.css` (`:root:has([data-template=...])`), variant Tailwind `luxury:`, `simple:`, `editorial:`, `playful:`, `classic:`, `heritage:`, `bento:` untuk perbedaan kecil, dan komponen `Hero`, `Header`, `DishCard`, `MenuSection`, `CategoryNav` untuk perbedaan struktur. Daftar template dan warna default di `lib/format.ts` (`TEMPLATES`).
 
