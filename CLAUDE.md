@@ -22,7 +22,7 @@ Link yang dikirim ke lead cukup `/r/<slug>`. Isi keranjang ikut terbawa saat pin
    - **Nama + menu + harga + produk (skema b):** langsung pakai data itu, tanpa riset kecuali untuk yang benar-benar kosong (misal logo atau alamat).
 2. Setelah data terkumpul, **pilih 3 dari 7 template** yang paling cocok (lihat bagian Template), urutkan dari yang paling cocok.
 3. Bangun mockup: tulis `data/restaurants/<slug>.json` dengan `templates` berisi 3 template itu, foto dari perpustakaan (`data/library.json`) atau foto owner, logo kalau ada. Template dan aset mengikuti Figma SONAR dan komponen yang sudah ada; jangan ubah komponen di sesi lead.
-4. Hasil akhir: slug live di Vercel (`/r/<slug>`) dengan 3 versi, QA lolos, laporan, dan draft pesan WA.
+4. Hasil akhir: slug live di Vercel (`/r/<slug>`) dengan 3 versi, QA lolos, dan draft pesan WA. Tidak perlu menulis laporan (keputusan tim, 28 Oktober 2026).
 
 Repo: `Soyuzn/sopan-resto-mockup` (private), branch `main` auto deploy ke Vercel. Contoh lengkap semua fitur: `/r/contoh` (`data/restaurants/contoh.json`).
 
@@ -72,11 +72,11 @@ Cara memilih (urut dari yang paling menentukan):
 
 **Tidak ada pasangan template yang tetap.** Ketiga template dipilih ulang untuk setiap resto, masing-masing berdasarkan kecocokannya dengan bisnis resto itu (kategori, harga, warna brand, kesan, foto yang ada). Template utama adalah yang paling cocok, lalu dua sisanya adalah template berikutnya yang juga cocok untuk resto itu. Jangan menyalin kombinasi dari resto lain atau dari contoh di bawah. Dua resto dengan template utama yang sama bisa mendapat dua template pendamping yang berbeda. Misal dua kopitiam: yang ramai dan muda bisa `["heritage", "playful", "simple"]`, yang tenang dan elegan bisa `["heritage", "luxury", "editorial"]`.
 
-Usahakan ketiganya **berbeda karakter**, supaya owner benar-benar punya pilihan. Contoh di bawah hanya ilustrasi, bukan aturan: ayam goreng kremes `["simple", "playful", "classic"]`, kafe `["editorial", "simple", "luxury"]`, fine dining `["luxury", "editorial", "classic"]`. Urutan menentukan versi yang dibuka pertama. Tulis alasan tiap template untuk resto itu di laporan.
+Usahakan ketiganya **berbeda karakter**, supaya owner benar-benar punya pilihan. Contoh di bawah hanya ilustrasi, bukan aturan: ayam goreng kremes `["simple", "playful", "classic"]`, kafe `["editorial", "simple", "luxury"]`, fine dining `["luxury", "editorial", "classic"]`. Urutan menentukan versi yang dibuka pertama. Sebutkan alasan tiap template untuk resto itu di ringkasan akhir sesi.
 
 `brandColor` harus lolos cek kontras di **ketiga** template sekaligus. Warna menengah (tidak terlalu terang, tidak terlalu gelap) biasanya lolos di latar putih, sage, dan hitam. Kalau gagal, geser warna brand sedikit lebih gelap atau lebih terang (contoh: emas `#b88f4d` gagal di `simple`, `#a87d3d` lolos di classic, simple, dan playful).
 
-Catat 3 template, urutannya, dan alasannya di laporan (bagian Ringkasan di `REPORT.md`).
+Sebutkan 3 template, urutannya, dan alasannya di ringkasan akhir sesi (tanpa file laporan).
 
 Aturan per template:
 - `brandColor` dipakai untuk harga dan tombol di atas latar template, jadi validator menolak warna yang kontrasnya di bawah 3:1 terhadap latar (misal krem di `simple` yang putih). Kalau warna brand asli resto gagal, pakai versi yang lebih gelap atau lebih terang dari warna yang sama, atau pakai default template.
@@ -84,6 +84,7 @@ Aturan per template:
 - `simple` memakai foto menu pertama yang tersedia sebagai foto hero dan sebagai "favorit". Taruh menu andalan di urutan pertama.
 - `luxury` memakai foto dua menu pertama yang tersedia untuk tile di samping hero (desktop).
 - `playful` menampilkan semua nama menu di ticker dan menu pertama di tiket "MENU PILIHAN". Jam buka di papan neon diambil dari `hours` kalau formatnya "10.00 sampai 21.00".
+- `heritage` menulis nama 3 kategori pertama dan `city` di atas judul hero (misal "Kopi · Makanan · Jakarta Barat"), jadi beri nama kategori yang pendek. Tombol keranjang di header memakai `brandColor`.
 - `heritage` memakai `heroImage` di bingkai lengkung tegak (5:5,6), jadi pilih foto yang hidangannya di tengah. Harga memakai merah bata template, tombol memakai `brandColor`.
 - `bento` memakai `heroImage` di tile foto, menu pertama yang tersedia di tile "Favorit", `hours` di tile jam buka, dan `promo` di tile promo. Tiap kategori dapat warna pastel bergantian (pink, butter, mint, lilac), jadi `brandColor` sebaiknya gelap (tombol dan teks di atas pastel).
 - `editorial` menampilkan nama resto sangat besar di tengah foto hero, jadi `heroImage` harus foto suasana atau meja yang tidak terlalu ramai di tengah.
@@ -251,11 +252,11 @@ Panduan isi opsi dan promo:
    - Halaman muncul dengan show-up bertahap, dan kartu menu muncul halus saat di-scroll (tidak ada yang tetap tersembunyi)
    - Checkout: Antar terpilih default, peta tampil di area resto, cari alamat memindahkan pin, foto produk tampil di "Pesanan kamu", bar Bayar menempel di bawah layar mobile
    - Ubah qty dan hapus di keranjang, lalu checkout sampai konfirmasi; cek pesan WA berisi varian dan diskon
-   - Kalau ada cek yang gagal karena template (bukan data lead), catat sebagai temuan di laporan, jangan ubah template
-8. Isi laporan sesuai `REPORT.md`
+   - Kalau ada cek yang gagal karena template (bukan data lead), sebutkan sebagai temuan di ringkasan akhir sesi, jangan ubah template
+8. Tidak perlu laporan (`REPORT.md` dan `reports/` tidak dipakai lagi untuk lead baru)
 9. Kirim: URL live `/r/<slug>` + draft pesan WA singkat untuk tim customer (sebut bahwa ada 3 pilihan gaya yang bisa dipindah lewat tombol di atas)
 
-Jangan ubah komponen template saat mengerjakan lead. Kalau template perlu diubah, catat di laporan sebagai temuan, jangan dikerjakan di sesi lead.
+Jangan ubah komponen template saat mengerjakan lead. Kalau template perlu diubah, sebutkan sebagai temuan di ringkasan akhir sesi, jangan dikerjakan di sesi lead.
 
 ## Gaya penulisan
 

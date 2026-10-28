@@ -190,7 +190,7 @@ function HeritageHero({ r }: { r: Restaurant }) {
       <section className="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-8 md:grid-cols-[1fr_minmax(0,500px)] md:gap-16 md:px-16 md:py-16">
         <div className="flex flex-col items-start gap-4 md:gap-5">
           <p style={d(60)} className="rise text-xs font-bold tracking-[0.2em] text-accent uppercase">
-            Masakan keluarga · {r.city}
+            {[...r.categories.slice(0, 3).map((c) => c.name), r.city].join(" · ")}
           </p>
           <h1 style={d(140)} className="rise font-display text-[clamp(40px,5.4vw,76px)] leading-[1.04] font-black [overflow-wrap:anywhere]">
             {r.headline ?? r.name}

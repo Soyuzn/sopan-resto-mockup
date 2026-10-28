@@ -22,14 +22,13 @@ Input:
 - Varian/opsi menu: tidak ada dari owner.
 - Promo: tidak ada dari owner.
 
-Gunakan hanya data dari input ini. Jangan melakukan web search (resto belum buka, belum ada jejak publik). Kalau tetap merasa perlu, catat alasannya di laporan.
+Gunakan hanya data dari input ini. Jangan melakukan web search (resto belum buka, belum ada jejak publik). Kalau tetap merasa perlu, sebutkan alasannya di ringkasan akhir.
 
-Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
+Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Sebutkan 3 template, urutan, dan alasannya di ringkasan akhir.
 
 Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Owner tidak memberi varian, jadi tambahkan opsi generik Rp0 yang masuk akal (misal level pedas untuk sop, porsi untuk opor) dan catat "options" di meta.needsConfirmation.
 - Isi promo contoh dengan minSubtotal mengikuti harga menu yang paling sering dibeli (sekitar Rp55.000 sampai Rp65.000), bukan rata-rata yang terdorong brisket, dan catat "promo" di meta.needsConfirmation.
 
-Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 7 dengan npm run qa -- <slug> (semua cek harus PASS, untuk ketiga versi), lalu isi laporan sesuai REPORT.md di reports/<tanggal>-<slug>-skema-b.md.
-Jangan ubah komponen template. Kalau ada yang perlu diubah di template, catat sebagai temuan di laporan.
-Catat jam mulai sekarang, dan catat jam selesai saat laporan ditulis.
+Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 7 dengan npm run qa -- <slug> (semua cek harus PASS, untuk ketiga versi). Tidak perlu menulis laporan.
+Jangan ubah komponen template. Kalau ada yang perlu diubah di template, sebutkan sebagai temuan di ringkasan akhir.

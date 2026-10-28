@@ -33,16 +33,15 @@ Input:
 
 Cari info publik (nama, alamat, jam buka, jenis masakan, menu populer, kisaran harga, warna brand) lewat web search. Cari juga logo resto lewat Google mengikuti aturan logo di CLAUDE.md. Jangan ambil foto dari platform delivery, Google, atau Google Maps. Pakai foto dari perpustakaan data/library.json (lihat CLAUDE.md); hanya kalau tidak ada yang mirip, pakai foto bebas lisensi. Tandai semua data yang tidak pasti di meta.needsConfirmation.
 
-Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
+Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Sebutkan 3 template, urutan, dan alasannya di ringkasan akhir.
 
 Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Tambahkan opsi sederhana per kategori: level pedas untuk makanan berbumbu, ukuran untuk minuman. Tambahan harga Rp0 kecuali ada sumber.
 - Isi promo contoh (min Rp100.000, diskon 55%, maks Rp30.000) supaya banner promo tampil.
 - Catat "options" dan "promo" di meta.needsConfirmation.
 
-Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 6 dengan npm run qa -- <slug> (semua cek harus PASS), lalu isi laporan sesuai REPORT.md di reports/<tanggal>-<slug>-skema-a.md.
-Jangan ubah komponen template. Kalau ada yang perlu diubah di template, catat sebagai temuan di laporan.
-Catat jam mulai sekarang, dan catat jam selesai saat laporan ditulis.
+Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 6 dengan npm run qa -- <slug> (semua cek harus PASS). Tidak perlu menulis laporan.
+Jangan ubah komponen template. Kalau ada yang perlu diubah di template, sebutkan sebagai temuan di ringkasan akhir.
 
 ```
 
@@ -64,13 +63,13 @@ Input:
 
 Gunakan hanya data dari input ini. Jangan melakukan web search kecuali untuk hal yang benar-benar kosong, dan catat kalau melakukannya. Menu tanpa foto dari owner boleh memakai foto perpustakaan `data/library.json`.
 
-Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Tulis 3 template, urutan, dan alasannya di laporan.
+Template: pilih 3 dari 7 template yang paling cocok mengikuti bagian "Template" di CLAUDE.md (kategori, kisaran harga, warna brand, kesan resto), urut dari yang paling cocok. Isi field templates dengan ketiganya, brandColor yang lolos cek kontras di ketiga template, dan headline. Sebutkan 3 template, urutan, dan alasannya di ringkasan akhir.
 
 Opsi menu dan promo (ikuti "Panduan isi opsi dan promo" di CLAUDE.md):
 - Kalau owner memberi varian (level pedas, ukuran, topping) dan promo, pakai persis seperti itu.
 - Kalau tidak ada, tambahkan opsi generik Rp0 dan promo contoh, lalu catat "options" dan "promo" di meta.needsConfirmation.
 
-Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 6 dengan `npm run qa -- <slug>` (semua cek harus PASS), lalu isi laporan sesuai REPORT.md.
+Ikuti alur kerja per lead di CLAUDE.md sampai live, termasuk QA langkah 6 dengan `npm run qa -- <slug>` (semua cek harus PASS). Tidak perlu menulis laporan.
 Catat jam mulai sekarang.
 ```
 

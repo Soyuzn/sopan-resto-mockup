@@ -83,7 +83,7 @@ export default function Header({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className={`${template === "luxury" ? btnSecondary : btnPrimary} press shrink-0 md:w-[168px] simple:border simple:border-brand simple:bg-page simple:text-brand heritage:bg-accent heritage:text-white`}
+            className={`${template === "luxury" ? btnSecondary : btnPrimary} press shrink-0 md:w-[168px] simple:border simple:border-brand simple:bg-page simple:text-brand heritage:ring-1 heritage:ring-page/50`}
           >
             {cart}
           </button>
