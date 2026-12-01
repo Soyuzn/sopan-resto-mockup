@@ -1,0 +1,102 @@
+{
+  "slug": "amali-x-smokehouse-jakarta",
+  "name": "Amali x Smokehouse",
+  "tagline": "Brisket asap ala Texas, sop, dan opor rumahan. Pesan online, ambil atau diantar.",
+  "city": "Jakarta Selatan",
+  "address": "Jl. Damai Raya No. 45, Cipete Utara, Kebayoran Baru, Jakarta Selatan 12150",
+  "hours": "Setiap hari, 10.00 sampai 20.00",
+  "whatsapp": "628174855812",
+  "brandColor": "#d9480f",
+  "heroImage": "/restaurants/amali-x-smokehouse-jakarta/hero.webp",
+  "logo": "/restaurants/amali-x-smokehouse-jakarta/logo.webp",
+  "templates": ["simple", "playful", "luxury"],
+  "headline": "Brisket asap 14 jam. Tinggal hangatkan.",
+  "categories": [
+    {
+      "name": "Daging Asap",
+      "items": [
+        {
+          "name": "Smoked Brisket 500 gr",
+          "description": "Brisket ala Texas, bumbu garam lada, diasap 14 jam sampai empuk.",
+          "price": 290000,
+          "image": "/restaurants/amali-x-smokehouse-jakarta/smoked-brisket.webp",
+          "available": true
+        },
+        {
+          "name": "Smoked Brisket 1 kg",
+          "description": "Ukuran keluarga, diasap 14 jam. Tinggal dihangatkan.",
+          "price": 590000,
+          "image": "/restaurants/amali-x-smokehouse-jakarta/smoked-brisket.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Sop",
+      "options": [
+        {
+          "name": "Level pedas",
+          "required": true,
+          "choices": [
+            { "name": "Tidak pedas", "price": 0 },
+            { "name": "Sedang", "price": 0 },
+            { "name": "Pedas", "price": 0 }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Sop Djanda",
+          "description": "Sop bening daging sapi, cabai hijau, sambal ijo, dan jeruk nipis.",
+          "price": 65000,
+          "image": "/restaurants/amali-x-smokehouse-jakarta/sop-djanda.webp",
+          "available": true
+        },
+        {
+          "name": "Sop Buntut",
+          "description": "Buntut sapi, kentang, wortel, jeruk limau, dan sambal.",
+          "price": 195000,
+          "image": "/restaurants/amali-x-smokehouse-jakarta/sop-buntut.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Opor",
+      "items": [
+        {
+          "name": "Opor Sapi Asap",
+          "description": "Irisan daging sapi asap dalam kuah opor susu, telur rebus.",
+          "price": 63000,
+          "image": "/restaurants/amali-x-smokehouse-jakarta/opor-sapi-asap.webp",
+          "available": true
+        },
+        {
+          "name": "Opor Susu Ayam",
+          "description": "Ayam dalam kuah opor susu, telur rebus, dan bawang goreng.",
+          "price": 55000,
+          "image": "/restaurants/amali-x-smokehouse-jakarta/opor-susu-ayam.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "promo": { "minSubtotal": 600000, "percent": 15, "maxDiscount": 100000 },
+  "meta": {
+    "scheme": "b",
+    "sources": [
+      "owner: Business Information Amali x Smokedhouse.xlsx (menu, harga, WA, alamat pickup)",
+      "owner: Google Drive folder foto (Smoked Brisket.jpg, foto sop dan opor, logo StickerPack-1.png)"
+    ],
+    "needsConfirmation": [
+      "hours",
+      "description (selain Smoked Brisket, ditulis dari foto)",
+      "address (dipakai pickup 1 Cipete Utara; pickup 2: Tower Manhattan Apartment, Jl. HR Rasuna Said No.5, Pondok Aren, Tangerang Selatan)",
+      "logo (logo Smoked House.ID, belum ada logo gabungan Amali x Smokehouse)",
+      "brandColor (oranye logo digelapkan supaya terbaca di latar putih dan hitam)",
+      "options",
+      "promo",
+      "name: Opor Sapi Asap (label di foto: Opor Susu Sapi Asap)"
+    ]
+  }
+}
