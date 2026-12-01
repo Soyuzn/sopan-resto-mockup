@@ -4,12 +4,16 @@
   "tagline": "Brisket asap ala Texas, sop, dan opor rumahan. Pesan online, ambil atau diantar.",
   "city": "Jakarta Selatan",
   "address": "Jl. Damai Raya No. 45, Cipete Utara, Kebayoran Baru, Jakarta Selatan 12150",
-  "hours": "Setiap hari, 10.00 sampai 20.00",
+  "hours": "Setiap hari, 09.00 sampai 19.00",
   "whatsapp": "628174855812",
   "brandColor": "#d9480f",
   "heroImage": "/restaurants/amali-x-smokehouse-jakarta/hero.webp",
   "logo": "/restaurants/amali-x-smokehouse-jakarta/logo.webp",
-  "templates": ["simple", "playful", "luxury"],
+  "templates": [
+    "simple",
+    "playful",
+    "luxury"
+  ],
   "headline": "Brisket asap 14 jam. Tinggal hangatkan.",
   "categories": [
     {
@@ -38,9 +42,18 @@
           "name": "Level pedas",
           "required": true,
           "choices": [
-            { "name": "Tidak pedas", "price": 0 },
-            { "name": "Sedang", "price": 0 },
-            { "name": "Pedas", "price": 0 }
+            {
+              "name": "Tidak pedas",
+              "price": 0
+            },
+            {
+              "name": "Sedang",
+              "price": 0
+            },
+            {
+              "name": "Pedas",
+              "price": 0
+            }
           ]
         }
       ],
@@ -81,7 +94,34 @@
       ]
     }
   ],
-  "promo": { "minSubtotal": 600000, "percent": 15, "maxDiscount": 100000 },
+  "promo": {
+    "minSubtotal": 600000,
+    "percent": 15,
+    "maxDiscount": 100000
+  },
+  "schedule": {
+    "open": "09:00",
+    "close": "19:00"
+  },
+  "branches": [
+    {
+      "name": "Cipete, Jakarta Selatan",
+      "address": "Jl. Damai Raya No. 45, Cipete Utara, Kebayoran Baru, Jakarta Selatan 12150",
+      "lat": -6.2602,
+      "lng": 106.7973
+    },
+    {
+      "name": "Pondok Jaya, Tangerang Selatan",
+      "address": "Tower Manhattan Apartment, Jl. HR Rasuna Said No. 5, Pondok Jaya, Pondok Aren, Tangerang Selatan 15220",
+      "lat": -6.2775,
+      "lng": 106.7232
+    }
+  ],
+  "delivery": {
+    "baseFee": 10000,
+    "baseKm": 3,
+    "perKm": 3000
+  },
   "meta": {
     "scheme": "b",
     "sources": [
@@ -89,9 +129,11 @@
       "owner: Google Drive folder foto (Smoked Brisket.jpg, foto sop dan opor, logo StickerPack-1.png)"
     ],
     "needsConfirmation": [
-      "hours",
+      "hours (09.00 sampai 19.00 dari tim Sopan, belum dari owner)",
+      "branches (titik koordinat perkiraan dari nama jalan; Tower Manhattan Apartment belum ketemu titik pastinya)",
+      "delivery (tarif ongkir contoh: Rp10.000 sampai 3 km, lalu Rp3.000 per km)",
+      "address (cabang utama Cipete; cabang 2 Pondok Jaya, Tangerang Selatan)",
       "description (selain Smoked Brisket, ditulis dari foto)",
-      "address (dipakai pickup 1 Cipete Utara; pickup 2: Tower Manhattan Apartment, Jl. HR Rasuna Said No.5, Pondok Aren, Tangerang Selatan)",
       "logo (logo Smoked House.ID, belum ada logo gabungan Amali x Smokehouse)",
       "brandColor (oranye logo digelapkan supaya terbaca di latar putih dan hitam)",
       "options",

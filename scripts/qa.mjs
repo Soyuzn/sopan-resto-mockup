@@ -80,6 +80,8 @@ try {
     await (await landing(390, 844)).close();
     await fresh();
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    // Restaurants with opening hours: pretend it is 12.00 WIB so the main flow is not interrupted by the "closed" pop up.
+    if (data.schedule) await page.clock.setFixedTime(new Date("2026-12-01T05:00:00Z"));
     await page.goto(`${base}/r/${slug}/${cur}`);
     await page.evaluate(() => localStorage.clear());
     await page.reload();
@@ -148,7 +150,7 @@ try {
     await page.getByRole("link", { name: "Lanjut checkout" }).click();
     await page.waitForSelector("#map-search", { timeout: 15000 });
     await sleep(1200);
-    check("checkout: Antar terpilih default", /Antar/.test(await page.locator("[role=radio][aria-checked=true]").innerText()));
+    check("checkout: Antar terpilih default", /Antar/.test(await page.locator("[aria-label='Tipe pesanan'] [role=radio][aria-checked=true]").innerText()));
     const map = await page.$eval("iframe", (f) => decodeURIComponent(f.src));
     check("checkout: peta berpusat di alamat resto", map.includes(data.address), map);
     const orderImgs = await page.$$eval("form ul img", (i) => i.filter((x) => x.naturalWidth > 0).length);
@@ -166,6 +168,22 @@ try {
     await sleep(400);
     check("checkout: Enter di cari lokasi tidak submit form", page.url().endsWith("/checkout"));
     check("checkout: cari lokasi memindahkan pin", (await page.$eval("iframe", (f) => decodeURIComponent(f.src))).includes(data.city));
+    if (data.branches) {
+      const radios = page.locator("[role=radiogroup][aria-label='Pilih cabang'] [role=radio]");
+      check("checkout: pilihan cabang tampil", (await radios.count()) === data.branches.length, `${await radios.count()} cabang`);
+      // Search next to the last branch: it must become the selected one ("Terdekat") and ongkir must be calculated.
+      const far = data.branches.at(-1);
+      await page.fill("#map-search", far.address.split(",").slice(-3).join(","));
+      await page.press("#map-search", "Enter");
+      await page
+        .waitForFunction((n) => document.querySelector("[aria-label='Pilih cabang'] [aria-checked=true]")?.textContent?.includes(n), far.name, { timeout: 20000 })
+        .catch(() => {});
+      const sel = await page.locator("[role=radiogroup][aria-label='Pilih cabang'] [aria-checked=true]").innerText();
+      check("checkout: cabang terdekat dipilih otomatis", sel.includes(far.name) && /Terdekat/.test(sel), sel.replace(/\s+/g, " "));
+      const summary = await page.locator("dl").innerText();
+      check("checkout: ongkir dihitung dari cabang", /Ongkir\s*Rp/.test(summary), summary.replace(/\s+/g, " "));
+      await page.screenshot({ path: `${out}/${cur}-390-4b-cabang.png` });
+    }
     await page.fill("#name", "QA Sopan");
     await page.fill("#phone", "081200000000");
     await pay.click();
@@ -175,6 +193,39 @@ try {
     const wa = decodeURIComponent((await page.getAttribute("a[href^='https://wa.me']", "href")) ?? "");
     check("konfirmasi: link WA ke nomor resto", wa.startsWith(`https://wa.me/${data.whatsapp}?`), wa.split("?")[0]);
     check("konfirmasi: pesan WA berisi pesanan dan titik lokasi", /Total: Rp/.test(wa) && /Titik lokasi:/.test(wa));
+    if (data.branches) check("konfirmasi: pesan WA berisi cabang dan ongkir", /Cabang: /.test(wa) && /Ongkir: Rp/.test(wa));
+  }
+
+  // Once per restaurant with opening hours: behaviour when the shop is closed (pretend it is 22.00 WIB).
+  if (data.schedule) {
+    cur = templates[0];
+    await fresh();
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.clock.setFixedTime(new Date("2026-12-01T15:00:00Z"));
+    await page.goto(`${base}/r/${slug}/${cur}`);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await sleep(1500);
+    const notice = await page.locator("main").innerText();
+    check("tutup: beranda menjelaskan jam operasional dan pesan diproses besok", /Sedang tutup/.test(notice) && /diproses besok/.test(notice) && /09\.00 sampai 19\.00/.test(notice));
+    await page.screenshot({ path: `${out}/${cur}-390-6-tutup-beranda.png` });
+    const item = plain ?? items.find((i) => i.available && i.opts.length === 0) ?? null;
+    if (item) {
+      await page.getByRole("button", { name: new RegExp(`^Tambah ${esc(item.name)}`) }).first().click();
+      await sleep(700);
+      const pop = page.locator("dialog[data-closed-notice][open]");
+      check("tutup: pop up muncul saat tambah ke keranjang", (await pop.count()) === 1 && /diproses besok/.test(await pop.innerText()));
+      await page.screenshot({ path: `${out}/${cur}-390-7-tutup-popup.png` });
+      await pop.getByRole("button", { name: /mengerti/ }).click();
+      await sleep(300);
+      check("tutup: pop up bisa ditutup", (await page.locator("dialog[data-closed-notice][open]").count()) === 0);
+      await page.keyboard.press("Escape");
+      await sleep(300);
+      await page.goto(`${base}/r/${slug}/${cur}/checkout`);
+      await page.waitForSelector("#map-search", { timeout: 15000 });
+      await sleep(800);
+      check("tutup: pop up muncul di form pesan", (await page.locator("dialog[data-closed-notice][open]").count()) === 1);
+    } else check("tutup: pop up muncul saat tambah ke keranjang", true, "dilewati: semua menu punya opsi");
   }
 
   // Once per restaurant: the link sent to leads, the template switcher and the Sopan logo link.

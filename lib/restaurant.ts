@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { contrast, TEMPLATES, type Promo, type Template } from "./format.ts";
+import type { Delivery } from "./geo.ts";
+import type { Schedule } from "./schedule.ts";
 
 export type { Promo, Template };
 
@@ -19,6 +21,9 @@ export type MenuItem = {
 // Category options apply to every item in it unless the item sets its own `options` ([] = none).
 export type Category = { name: string; items: MenuItem[]; options?: OptionGroup[] };
 
+
+// Branch with coordinates; checkout picks the nearest one to the customer and prices ongkir from it.
+export type Branch = { name: string; address: string; lat: number; lng: number };
 
 export type Restaurant = {
   slug: string;
@@ -39,6 +44,11 @@ export type Restaurant = {
   headline?: string;
   categories: Category[];
   promo?: Promo;
+  // Optional daily opening hours (WIB). Outside them, ordering still works and a notice says it is processed next opening.
+  schedule?: Schedule;
+  // Optional: 2+ branches and ongkir rules. Checkout then picks the nearest branch and calculates ongkir.
+  branches?: Branch[];
+  delivery?: Delivery;
   meta: {
     scheme: "a" | "b";
     sources: string[];
@@ -145,6 +155,21 @@ export function validate(d: any, slug: string): string[] {
     if (!Number.isInteger(pr?.minSubtotal) || pr.minSubtotal <= 0) e.push("promo.minSubtotal harus bilangan bulat rupiah");
     if (!Number.isInteger(pr?.percent) || pr.percent < 1 || pr.percent > 100) e.push("promo.percent harus 1 sampai 100");
     if (pr?.maxDiscount !== undefined && (!Number.isInteger(pr.maxDiscount) || pr.maxDiscount <= 0)) e.push("promo.maxDiscount harus bilangan bulat rupiah");
+  }
+  if (d.schedule !== undefined) {
+    const t = /^([01]\d|2[0-3]):[0-5]\d$/;
+    if (!t.test(d.schedule?.open ?? "") || !t.test(d.schedule?.close ?? "") || d.schedule.open >= d.schedule.close) e.push('schedule harus { "open": "09:00", "close": "19:00" } dengan open lebih awal dari close');
+  }
+  if (d.branches !== undefined) {
+    if (!Array.isArray(d.branches) || d.branches.length < 1) e.push("branches harus array berisi minimal 1 cabang");
+    else
+      d.branches.forEach((b: { name?: unknown; address?: unknown; lat?: unknown; lng?: unknown } | null, i: number) => {
+        str(b?.name, `branches[${i}].name`);
+        str(b?.address, `branches[${i}].address`);
+        if (typeof b?.lat !== "number" || typeof b?.lng !== "number") e.push(`branches[${i}] harus punya lat dan lng berupa angka`);
+      });
+    const dl = d.delivery;
+    if (![dl?.baseFee, dl?.baseKm, dl?.perKm].every((n) => Number.isInteger(n) && n >= 0)) e.push("branches butuh delivery { baseFee, baseKm, perKm } berupa bilangan bulat");
   }
   const m = d.meta;
   if (!m || (m.scheme !== "a" && m.scheme !== "b")) e.push('meta.scheme harus "a" atau "b"');

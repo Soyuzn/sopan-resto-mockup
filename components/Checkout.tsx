@@ -3,9 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { orderKey, useCart, type Order } from "@/lib/cart";
 import { rupiah } from "@/lib/format";
+import { resolvePin, roadKm, shippingFor, type Delivery } from "@/lib/geo";
+import type { Branch } from "@/lib/restaurant";
+import { processLabel } from "@/lib/schedule";
 import DeliveryMap from "./DeliveryMap";
 import { IconBag, IconBike, IconCard, IconCheck, IconDine } from "./icons";
 import PromoBanner from "./PromoBanner";
@@ -35,13 +38,49 @@ const label = "mb-1.5 block text-sm font-semibold";
 
 // Layout from the SONAR checkout reference (Figma 3895:2077 + Bakmi Bintang Gading screenshot), in Sofra tokens:
 // form sections on the left, sticky payment summary on the right, order list with photos.
-export default function Checkout({ restaurantName, restaurantAddress }: { restaurantName: string; restaurantAddress: string }) {
-  const { lines, subtotal, discount, total, slug, base, clear, ready, setQty } = useCart();
+export default function Checkout({
+  restaurantName,
+  restaurantAddress,
+  branches,
+  delivery,
+}: {
+  restaurantName: string;
+  restaurantAddress: string;
+  branches?: Branch[];
+  delivery?: Delivery;
+}) {
+  const { lines, subtotal, discount, total, slug, base, clear, ready, setQty, schedule, status, warnClosed } = useCart();
   const router = useRouter();
   const [form, setForm] = useState({ name: "", phone: "", type: TYPES[0].id, pin: "", address: "", addressDetail: "", note: "", payment: PAYMENTS[0].id });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  // With branches: distance (km) from the customer's pin to each branch, and which branch is chosen.
+  const [geo, setGeo] = useState<{ state: "idle" | "loading" | "ok" | "fail"; km?: number[] }>({ state: "idle" });
+  const [branchIdx, setBranchIdx] = useState(0);
+  useEffect(() => {
+    if (!branches || form.type !== "Antar" || !form.pin) return;
+    let live = true;
+    setGeo({ state: "loading" });
+    resolvePin(form.pin)
+      .then((pt) => {
+        if (!live) return;
+        if (!pt) return setGeo({ state: "fail" });
+        const km = branches.map((b) => roadKm(pt, b));
+        setGeo({ state: "ok", km });
+        setBranchIdx(km.indexOf(Math.min(...km)));
+      })
+      .catch(() => live && setGeo({ state: "fail" }));
+    return () => {
+      live = false;
+    };
+  }, [form.pin, form.type, branches]);
+
+  // Second warning (the first is on add to cart): the order form itself, when the shop is closed.
+  useEffect(() => {
+    if (ready) warnClosed("form");
+  }, [ready, warnClosed]);
 
   if (!ready || submitted) return null;
   if (lines.length === 0) {
@@ -55,6 +94,11 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
     );
   }
 
+  const branch = branches?.[branchIdx];
+  const nearest = geo.km ? geo.km.indexOf(Math.min(...geo.km)) : -1;
+  const shipping = branches && delivery && form.type === "Antar" && geo.state === "ok" && geo.km ? shippingFor(geo.km[branchIdx], delivery) : null;
+  const grand = total + (shipping ?? 0);
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const err: Record<string, string> = {};
@@ -64,7 +108,17 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
     if (!/^(\+?62|0)8\d{7,12}$/.test(form.phone.replace(/[\s-]/g, ""))) err.phone = "Isi nomor WhatsApp yang valid, misal 0812 3456 7890.";
     setErrors(err);
     if (Object.keys(err).length) return document.getElementById(Object.keys(err)[0])?.focus();
-    const order: Order = { ...form, number: orderNumber(restaurantName), lines, subtotal, discount, total };
+    const order: Order = {
+      ...form,
+      number: orderNumber(restaurantName),
+      lines,
+      subtotal,
+      discount,
+      total: grand,
+      branch: branch?.name,
+      shipping: shipping ?? undefined,
+      processNote: schedule && status === "closed" ? processLabel(schedule, new Date()) : undefined,
+    };
     try {
       localStorage.setItem(orderKey(slug), JSON.stringify(order));
     } catch {}
@@ -86,7 +140,9 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
         <Reveal className={card}>
           <h2 className={sectionLabel}>Cara terima pesanan</h2>
           <div role="radiogroup" aria-label="Tipe pesanan" className="grid gap-2 sm:grid-cols-3">
-            {TYPES.map(({ id, hint, Icon }) => (
+            {TYPES.map(({ id, hint: baseHint, Icon }) => {
+              const hint = branches && id === "Antar" ? "Ongkir dari cabang terdekat" : baseHint;
+              return (
               <button
                 key={id}
                 type="button"
@@ -101,7 +157,8 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
                   <span className="block text-xs text-muted">{hint}</span>
                 </span>
               </button>
-            ))}
+              );
+            })}
           </div>
 
           {form.type === "Antar" && (
@@ -116,7 +173,12 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
                 <label htmlFor="address" className={label}>
                   Alamat lengkap
                 </label>
-                <textarea id="address" rows={3} value={form.address} onChange={set("address")} className={field} placeholder="Nama jalan, nomor rumah, kelurahan, kota" />
+                <textarea id="address" rows={3} value={form.address} onChange={set("address")}
+                  // With branches, a typed address also moves the pin so the nearest branch and ongkir get calculated.
+                  onBlur={() => branches && !form.pin && form.address.trim() && setForm((f) => ({ ...f, pin: f.address.trim() }))}
+                  className={field}
+                  placeholder="Nama jalan, nomor rumah, kelurahan, kota"
+                />
                 {error("address")}
               </div>
               <div>
@@ -125,10 +187,53 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
                 </label>
                 <input id="addressDetail" value={form.addressDetail} onChange={set("addressDetail")} className={field} placeholder="Blok, warna pagar, patokan" />
               </div>
-              <p className="text-xs text-muted">Ongkir dan kurir dikonfirmasi resto lewat WhatsApp setelah pesanan masuk.</p>
+              {!branches && <p className="text-xs text-muted">Ongkir dan kurir dikonfirmasi resto lewat WhatsApp setelah pesanan masuk.</p>}
             </div>
           )}
         </Reveal>
+
+        {branches && delivery && (
+          <Reveal delay={30} className={card}>
+            <h2 className={sectionLabel}>{form.type === "Antar" ? "Cabang pengirim" : form.type === "Ambil sendiri" ? "Cabang ambil pesanan" : "Cabang"}</h2>
+            <div role="radiogroup" aria-label="Pilih cabang" className="flex flex-col gap-2">
+              {branches.map((b, i) => (
+                <button
+                  key={b.name}
+                  type="button"
+                  role="radio"
+                  aria-checked={branchIdx === i}
+                  onClick={() => setBranchIdx(i)}
+                  className={`press flex items-start justify-between gap-3 border px-4 py-3 text-left transition-colors ${branchIdx === i ? "border-brand bg-brand/10" : "border-line bg-page hover:border-muted"}`}
+                >
+                  <span>
+                    <span className="block text-sm font-bold">
+                      {b.name}
+                      {form.type === "Antar" && nearest === i && <span className="ml-2 bg-brand px-1.5 py-0.5 text-[11px] text-onbrand">Terdekat</span>}
+                    </span>
+                    <span className="block text-xs text-muted">{b.address}</span>
+                  </span>
+                  {form.type === "Antar" && geo.state === "ok" && geo.km && (
+                    <span className="shrink-0 text-right text-xs">
+                      <span className="block text-muted">± {geo.km[i].toFixed(1).replace(".", ",")} km</span>
+                      <span className="block font-semibold">{rupiah(shippingFor(geo.km[i], delivery))}</span>
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+            {form.type === "Antar" && (
+              <p className="mt-3 text-xs text-muted" aria-live="polite">
+                {geo.state === "loading"
+                  ? "Menghitung cabang terdekat..."
+                  : geo.state === "ok"
+                    ? "Cabang terdekat dipilih otomatis dari titik lokasimu. Ongkir perkiraan, bisa berubah sedikit."
+                    : geo.state === "fail"
+                      ? "Lokasi belum ketemu. Pilih cabang manual, ongkir dikonfirmasi resto."
+                      : "Cari alamatmu atau pakai lokasi saat ini di peta, lalu cabang terdekat dan ongkir terhitung otomatis."}
+              </p>
+            )}
+          </Reveal>
+        )}
 
         <Reveal delay={60} className={card}>
           <h2 className={sectionLabel}>Data pemesan</h2>
@@ -203,12 +308,12 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
             {form.type === "Antar" && (
               <div className="flex justify-between">
                 <dt className="text-muted">Ongkir</dt>
-                <dd className="text-muted">Dikonfirmasi resto</dd>
+                <dd className={shipping === null ? "text-muted" : ""}>{shipping === null ? (branches && geo.state !== "fail" ? "Isi lokasi dulu" : "Dikonfirmasi resto") : rupiah(shipping)}</dd>
               </div>
             )}
             <div className="mt-2 flex items-baseline justify-between border-t border-line pt-4">
               <dt className="font-semibold">Total</dt>
-              <dd className="font-display text-[30px] leading-none">{rupiah(total)}</dd>
+              <dd className="font-display text-[30px] leading-none">{rupiah(grand)}</dd>
             </div>
           </dl>
         </Reveal>
@@ -245,7 +350,7 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
 
         <div className="hidden flex-col gap-2 md:flex">
           <button type="submit" className={`${btnPrimary} press h-14 w-full gap-2 text-base`}>
-            <IconCard /> Bayar {rupiah(total)}
+            <IconCard /> Bayar {rupiah(grand)}
           </button>
           <p className="text-center text-xs text-muted">Ini simulasi pemesanan. Tidak ada pembayaran sungguhan.</p>
         </div>
@@ -255,7 +360,7 @@ export default function Checkout({ restaurantName, restaurantAddress }: { restau
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-page px-4 py-3 md:hidden">
         <div className="min-w-0">
           <p className="text-xs text-muted">Total{discount > 0 && <span className="text-brand"> · hemat {rupiah(discount)}</span>}</p>
-          <p className="font-display text-xl leading-6">{rupiah(total)}</p>
+          <p className="font-display text-xl leading-6">{rupiah(grand)}</p>
         </div>
         <button type="submit" className={`${btnPrimary} press ml-auto h-12 gap-2 px-6`}>
           <IconCard /> Bayar

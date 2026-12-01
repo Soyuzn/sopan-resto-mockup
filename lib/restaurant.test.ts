@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import { discountFor } from "./format.ts";
+import { roadKm, shippingFor } from "./geo.ts";
+import { isOpen, processLabel } from "./schedule.ts";
 import { getRestaurant, listSlugs, validate } from "./restaurant.ts";
 
 test("every data file is valid", () => {
@@ -64,4 +66,22 @@ test("discount applies from minSubtotal and respects the cap", () => {
   assert.equal(discountFor(50000, { minSubtotal: 50000, percent: 55 }), 27500);
   assert.equal(discountFor(100000, promo), 30000);
   assert.equal(discountFor(100000, undefined), 0);
+});
+
+test("opening hours use Jakarta time and say when a late order is processed", () => {
+  const s = { open: "09:00", close: "19:00" };
+  assert.equal(isOpen(s, new Date("2026-12-01T03:00:00Z")), true); // 10.00 WIB
+  assert.equal(isOpen(s, new Date("2026-12-01T12:00:00Z")), false); // 19.00 WIB, closing time itself is closed
+  assert.equal(processLabel(s, new Date("2026-12-01T12:00:00Z")), "besok pukul 09.00");
+  assert.equal(processLabel(s, new Date("2026-11-30T22:00:00Z")), "hari ini pukul 09.00"); // 05.00 WIB
+});
+
+test("ongkir follows the nearest branch", () => {
+  const d = { baseFee: 10000, baseKm: 3, perKm: 3000 };
+  assert.equal(shippingFor(2.5, d), 10000);
+  assert.equal(shippingFor(4.2, d), 16000); // 2 started km over the base
+  const cipete = { lat: -6.2602, lng: 106.7973 };
+  const bintaro = { lat: -6.2775, lng: 106.7232 };
+  const customer = { lat: -6.2615, lng: 106.81 }; // next to Cipete
+  assert.ok(roadKm(customer, cipete) < roadKm(customer, bintaro));
 });

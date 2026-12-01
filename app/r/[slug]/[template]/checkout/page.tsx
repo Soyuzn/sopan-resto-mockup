@@ -15,7 +15,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
       <Header name={r.name} logo={r.logo} template={p.template as Template} />
       <main className="mx-auto max-w-[1440px] px-4 pt-2 pb-10 md:px-16 md:pt-6">
         <PageHeading href={`/r/${r.slug}/${p.template}`} back="Menu" title="Checkout" />
-        <Checkout restaurantName={r.name} restaurantAddress={r.address} />
+        <Checkout restaurantName={r.name} restaurantAddress={r.address} branches={r.branches} delivery={r.delivery} />
       </main>
       <CartSheet name={r.name} />
     </>

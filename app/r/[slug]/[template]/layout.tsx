@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ClosedDialog from "@/components/ClosedDialog";
 import DemoBanner from "@/components/DemoBanner";
 import { CartProvider } from "@/lib/cart";
 import { onBrand, type Template } from "@/lib/format";
@@ -30,8 +31,9 @@ export default async function TemplateLayout({ children, params }: Props) {
     <div style={theme} data-template={template} className="min-h-dvh bg-page text-ink">
       <DemoBanner name={r.name} slug={r.slug} current={template as Template} templates={templates} />
       {/* Cart is keyed by slug, so switching template keeps what's in it. */}
-      <CartProvider slug={r.slug} base={`/r/${r.slug}/${template}`} promo={r.promo}>
+      <CartProvider slug={r.slug} base={`/r/${r.slug}/${template}`} promo={r.promo} schedule={r.schedule} autoShipping={!!r.branches}>
         {children}
+        <ClosedDialog />
       </CartProvider>
     </div>
   );

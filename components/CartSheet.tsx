@@ -11,7 +11,7 @@ import { btnPrimary, btnSecondary } from "./ui";
 
 // Figma "Clean / Cart / Desktop" (3895:1606) as a sheet: bottom sheet on mobile, right drawer on desktop.
 export default function CartSheet({ name }: { name: string }) {
-  const { lines, subtotal, discount, total, setQty, open, setOpen, base } = useCart();
+  const { lines, subtotal, discount, total, setQty, open, setOpen, base, autoShipping } = useCart();
   const close = () => setOpen(false);
 
   return (
@@ -67,7 +67,7 @@ export default function CartSheet({ name }: { name: string }) {
                 <span className="font-display text-2xl">{rupiah(total)}</span>
               </div>
             )}
-            <p className="text-xs text-muted">Ongkir dikonfirmasi oleh resto.</p>
+            <p className="text-xs text-muted">{autoShipping ? "Ongkir dihitung di checkout dari cabang terdekat." : "Ongkir dikonfirmasi oleh resto."}</p>
             <Link href={`${base}/checkout`} onClick={close} className={`${btnPrimary} press w-full`}>
               Lanjut checkout
             </Link>

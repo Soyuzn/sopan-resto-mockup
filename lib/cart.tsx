@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { confetti } from "./confetti";
 import { discountFor, type Promo } from "./format";
 import type { MenuItem, OptionGroup } from "./restaurant";
+import { isOpen, type Schedule } from "./schedule";
 
 // id is `<itemId>` or `<itemId>|<chosen options>`, so the same dish with different options gets its own line.
 export type CartLine = { id: string; name: string; variant?: string; price: number; image: string; qty: number };
@@ -22,6 +23,10 @@ export type Order = {
   pin?: string;
   note: string;
   payment: string;
+  // Only set when the restaurant has branches / opening hours.
+  branch?: string;
+  shipping?: number;
+  processNote?: string;
 };
 
 export type Picking = { id: string; item: MenuItem; options: OptionGroup[] };
@@ -37,6 +42,15 @@ type Cart = {
   discount: number;
   total: number;
   promo?: Promo;
+  schedule?: Schedule;
+  // "unknown" until mounted, so server and client render the same markup.
+  status: "unknown" | "open" | "closed";
+  // True when ongkir is calculated at checkout from the nearest branch.
+  autoShipping: boolean;
+  // Opens the "shop is closed, order is processed later" pop up, once per kind ("cart" or "form") per visit.
+  warnClosed: (kind: "cart" | "form") => void;
+  closedNotice: boolean;
+  setClosedNotice: (v: boolean) => void;
   countOf: (itemId: string) => number;
   add: (line: Omit<CartLine, "qty">, qty?: number) => void;
   setQty: (id: string, qty: number) => void;
@@ -49,7 +63,21 @@ type Cart = {
 
 const CartContext = createContext<Cart | null>(null);
 
-export function CartProvider({ slug, base, promo, children }: { slug: string; base: string; promo?: Promo; children: React.ReactNode }) {
+export function CartProvider({
+  slug,
+  base,
+  promo,
+  schedule,
+  autoShipping = false,
+  children,
+}: {
+  slug: string;
+  base: string;
+  promo?: Promo;
+  schedule?: Schedule;
+  autoShipping?: boolean;
+  children: React.ReactNode;
+}) {
   const key = `sopan-cart:${slug}`;
   const [lines, setLines] = useState<CartLine[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -70,6 +98,25 @@ export function CartProvider({ slug, base, promo, children }: { slug: string; ba
       localStorage.setItem(key, JSON.stringify(lines));
     } catch {}
   }, [key, lines, loaded]);
+
+  const [status, setStatus] = useState<Cart["status"]>("unknown");
+  useEffect(() => {
+    if (!schedule) return;
+    const tick = () => setStatus(isOpen(schedule, new Date()) ? "open" : "closed");
+    tick();
+    const t = setInterval(tick, 30000);
+    return () => clearInterval(t);
+  }, [schedule]);
+  const [closedNotice, setClosedNotice] = useState(false);
+  const warned = useRef(new Set<string>());
+  const warnClosed = useCallback(
+    (kind: "cart" | "form") => {
+      if (status !== "closed" || warned.current.has(kind)) return;
+      warned.current.add(kind);
+      setClosedNotice(true);
+    },
+    [status],
+  );
 
   const setQty = (id: string, qty: number) =>
     setLines((ls) => (qty <= 0 ? ls.filter((l) => l.id !== id) : ls.map((l) => (l.id === id ? { ...l, qty } : l))));
@@ -98,11 +145,19 @@ export function CartProvider({ slug, base, promo, children }: { slug: string; ba
     discount,
     total: subtotal - discount,
     promo,
+    schedule,
+    status,
+    autoShipping,
+    warnClosed,
+    closedNotice,
+    setClosedNotice,
     countOf: (itemId) => lines.filter((l) => l.id === itemId || l.id.startsWith(`${itemId}|`)).reduce((n, l) => n + l.qty, 0),
-    add: (line, qty = 1) =>
+    add: (line, qty = 1) => {
+      warnClosed("cart");
       setLines((ls) =>
         ls.some((l) => l.id === line.id) ? ls.map((l) => (l.id === line.id ? { ...l, qty: l.qty + qty } : l)) : [...ls, { ...line, qty }],
-      ),
+      );
+    },
     setQty,
     clear: () => setLines([]),
     open,

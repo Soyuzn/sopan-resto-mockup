@@ -16,6 +16,9 @@ function waMessage(o: Order, restaurant: string) {
     o.discount ? `Diskon promo: -${rupiah(o.discount)}` : "",
     `Total: ${rupiah(o.total)}`,
     `Tipe: ${o.type}`,
+    o.branch ? `Cabang: ${o.branch}` : "",
+    o.shipping !== undefined ? `Ongkir: ${rupiah(o.shipping)}` : "",
+    o.processNote ? `Dipesan saat toko tutup, mohon diproses ${o.processNote}.` : "",
     o.type === "Antar" ? `Alamat: ${o.address}${o.addressDetail ? ` (${o.addressDetail})` : ""}` : "",
     o.type === "Antar" && o.pin ? `Titik lokasi: ${mapsLink(o.pin)}` : "",
     o.note ? `Catatan: ${o.note}` : "",
@@ -60,7 +63,7 @@ export default function Confirmation({ restaurant, whatsapp }: { restaurant: str
         <p className="mt-1 text-sm font-semibold">
           {order.number} · {restaurant}
         </p>
-        <p className="mt-1 text-sm text-muted">Dapur sedang menyiapkan makananmu.</p>
+        <p className="mt-1 text-sm text-muted">{order.processNote ? `Toko sedang tutup, pesananmu diproses ${order.processNote}.` : "Dapur sedang menyiapkan makananmu."}</p>
       </div>
 
       <ul className="divide-y divide-line/60 border-y border-line/60">
@@ -79,6 +82,18 @@ export default function Confirmation({ restaurant, whatsapp }: { restaurant: str
         <div className="flex justify-between text-sm">
           <span className="text-muted">Diskon promo</span>
           <span className="text-brand">-{rupiah(order.discount)}</span>
+        </div>
+      )}
+      {order.shipping !== undefined && (
+        <div className="flex justify-between text-sm">
+          <span className="text-muted">Ongkir{order.branch ? ` dari ${order.branch}` : ""}</span>
+          <span>{rupiah(order.shipping)}</span>
+        </div>
+      )}
+      {order.shipping === undefined && order.branch && (
+        <div className="flex justify-between text-sm">
+          <span className="text-muted">Cabang</span>
+          <span>{order.branch}</span>
         </div>
       )}
       <div className="flex items-baseline justify-between">
