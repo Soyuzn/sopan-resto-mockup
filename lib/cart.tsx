@@ -7,7 +7,7 @@ import type { MenuItem, OptionGroup } from "./restaurant";
 import { isOpen, type Schedule } from "./schedule";
 
 // id is `<itemId>` or `<itemId>|<chosen options>`, so the same dish with different options gets its own line.
-export type CartLine = { id: string; name: string; variant?: string; price: number; image: string; qty: number };
+export type CartLine = { id: string; name: string; variant?: string; price: number; image: string; qty: number; branches?: string[] };
 
 export type Order = {
   number: string;
@@ -51,6 +51,11 @@ type Cart = {
   warnClosed: (kind: "cart" | "form") => void;
   closedNotice: boolean;
   setClosedNotice: (v: boolean) => void;
+  // Multi-branch shops: chosen branch, all branch names, and the ones every cart line is sold at.
+  branch: string | null;
+  setBranch: (name: string) => void;
+  branchNames: string[];
+  allowedBranches: string[];
   countOf: (itemId: string) => number;
   add: (line: Omit<CartLine, "qty">, qty?: number) => void;
   setQty: (id: string, qty: number) => void;
@@ -69,6 +74,7 @@ export function CartProvider({
   promo,
   schedule,
   autoShipping = false,
+  branchNames = [],
   children,
 }: {
   slug: string;
@@ -76,6 +82,7 @@ export function CartProvider({
   promo?: Promo;
   schedule?: Schedule;
   autoShipping?: boolean;
+  branchNames?: string[];
   children: React.ReactNode;
 }) {
   const key = `sopan-cart:${slug}`;
@@ -118,6 +125,18 @@ export function CartProvider({
     [status],
   );
 
+  const branchKey = `sopan-branch:${slug}`;
+  const [branch, setBranch] = useState<string | null>(branchNames[0] ?? null);
+  useEffect(() => {
+    const saved = localStorage.getItem(branchKey);
+    if (saved && branchNames.includes(saved)) setBranch(saved);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restore once per slug
+  }, [branchKey]);
+  useEffect(() => {
+    if (loaded && branch) localStorage.setItem(branchKey, branch);
+  }, [branchKey, branch, loaded]);
+  const allowedBranches = branchNames.filter((b) => lines.every((l) => !l.branches || l.branches.includes(b)));
+
   const setQty = (id: string, qty: number) =>
     setLines((ls) => (qty <= 0 ? ls.filter((l) => l.id !== id) : ls.map((l) => (l.id === id ? { ...l, qty } : l))));
 
@@ -151,6 +170,10 @@ export function CartProvider({
     warnClosed,
     closedNotice,
     setClosedNotice,
+    branch,
+    setBranch,
+    branchNames,
+    allowedBranches,
     countOf: (itemId) => lines.filter((l) => l.id === itemId || l.id.startsWith(`${itemId}|`)).reduce((n, l) => n + l.qty, 0),
     add: (line, qty = 1) => {
       warnClosed("cart");

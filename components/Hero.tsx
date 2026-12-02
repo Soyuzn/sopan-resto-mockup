@@ -151,8 +151,9 @@ function PlayfulHero({ r }: { r: Restaurant }) {
               </span>
             ))}
           </h1>
-          <p style={d(200)} className="rise font-neon text-[clamp(32px,5vw,54px)] leading-[1.2] text-accent [text-shadow:0_0_12px_rgb(255_77_153/0.35)]">
-            {r.name.toLowerCase()}.
+          <p style={d(200)} className="rise font-neon text-[clamp(32px,5vw,54px)] leading-[1.2] text-accent [text-shadow:0_0_12px_color-mix(in_srgb,currentColor_35%,transparent)]">
+            {r.name.toLowerCase()}
+            {/\.\w+$/.test(r.name) ? "" : "."}
           </p>
           <p style={d(300)} className="rise mt-1 text-base text-muted">
             {r.tagline}

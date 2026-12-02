@@ -16,6 +16,8 @@ export type MenuItem = {
   image: string;
   available: boolean;
   options?: OptionGroup[];
+  // Branch names that sell this item; missing = every branch.
+  branches?: string[];
 };
 
 // Category options apply to every item in it unless the item sets its own `options` ([] = none).
@@ -49,6 +51,12 @@ export type Restaurant = {
   // Optional: 2+ branches and ongkir rules. Checkout then picks the nearest branch and calculates ongkir.
   branches?: Branch[];
   delivery?: Delivery;
+  // false hides "Makan di tempat" at checkout (online-only shops).
+  dineIn?: boolean;
+  // Optional override for the template's accent color (e.g. playful's neon line).
+  accentColor?: string;
+  // Logo already works on the template background (transparent PNG), so no white chip behind it.
+  logoPlain?: boolean;
   meta: {
     scheme: "a" | "b";
     sources: string[];
@@ -129,6 +137,9 @@ export function validate(d: any, slug: string): string[] {
         str(it?.image, `${q}.image`);
         file(it?.image, `${q}.image`);
         if (typeof it?.available !== "boolean") e.push(`${q}.available harus true atau false`);
+        const ib = it?.branches;
+        if (ib !== undefined && (!Array.isArray(ib) || ib.length === 0 || ib.some((n) => !d.branches?.some?.((b: { name?: unknown }) => b?.name === n))))
+          e.push(`${q}.branches harus array nama cabang yang ada di branches`);
       });
     });
   const groups = (g: unknown, p: string) => {
@@ -171,6 +182,9 @@ export function validate(d: any, slug: string): string[] {
     const dl = d.delivery;
     if (![dl?.baseFee, dl?.baseKm, dl?.perKm].every((n) => Number.isInteger(n) && n >= 0)) e.push("branches butuh delivery { baseFee, baseKm, perKm } berupa bilangan bulat");
   }
+  if (d.dineIn !== undefined && typeof d.dineIn !== "boolean") e.push("dineIn harus true atau false");
+  if (d.logoPlain !== undefined && typeof d.logoPlain !== "boolean") e.push("logoPlain harus true atau false");
+  if (d.accentColor !== undefined && !/^#[0-9a-fA-F]{6}$/.test(d.accentColor)) e.push("accentColor harus hex 6 digit");
   const m = d.meta;
   if (!m || (m.scheme !== "a" && m.scheme !== "b")) e.push('meta.scheme harus "a" atau "b"');
   if (!Array.isArray(m?.sources)) e.push("meta.sources harus array");

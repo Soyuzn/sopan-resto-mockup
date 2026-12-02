@@ -89,6 +89,19 @@ try {
     const dialog = () => page.$eval("dialog[open]", (d) => d.getAttribute("aria-label")).catch(() => null);
     const tambah = (name) => page.getByRole("button", { name: new RegExp(`^Tambah ${esc(name)}`) }).first();
 
+    // Branch-only menus: at a branch that doesn't sell them, their button is disabled ("Hanya di ...").
+    const local = items.find((i) => i.available && i.branches);
+    const other = local && data.branches.find((b) => !local.branches.includes(b.name));
+    if (other) {
+      const picker = page.locator("[aria-label='Cabang pesanan']");
+      await picker.getByRole("radio", { name: other.name }).click();
+      await sleep(300);
+      const btn = page.getByRole("button", { name: new RegExp(`^${esc(local.name)} hanya di`) }).first();
+      check("cabang: menu khusus cabang lain tidak bisa ditambah", (await btn.count()) === 1 && (await btn.isDisabled()), `${local.name} di ${other.name}`);
+      await picker.getByRole("radio", { name: local.branches[0] }).click();
+      await sleep(300);
+    }
+
     if (plain) {
       await tambah(plain.name).click();
       await sleep(600);
@@ -171,15 +184,17 @@ try {
     if (data.branches) {
       const radios = page.locator("[role=radiogroup][aria-label='Pilih cabang'] [role=radio]");
       check("checkout: pilihan cabang tampil", (await radios.count()) === data.branches.length, `${await radios.count()} cabang`);
-      // Search next to the last branch: it must become the selected one ("Terdekat") and ongkir must be calculated.
+      // Search next to the last branch: it gets the "Terdekat" label. It becomes the selected one, unless the cart
+      // holds a menu it doesn't sell (radio disabled); then the first branch that sells everything stays selected.
       const far = data.branches.at(-1);
+      const farRadio = radios.filter({ hasText: far.name });
+      const want = (await farRadio.isDisabled()) ? (await radios.evaluateAll((r) => r.find((x) => !x.disabled)?.textContent)) ?? "" : far.name;
       await page.fill("#map-search", far.address.split(",").slice(-3).join(","));
       await page.press("#map-search", "Enter");
-      await page
-        .waitForFunction((n) => document.querySelector("[aria-label='Pilih cabang'] [aria-checked=true]")?.textContent?.includes(n), far.name, { timeout: 20000 })
-        .catch(() => {});
+      await page.waitForFunction(() => /Terdekat/.test(document.querySelector("[aria-label='Pilih cabang']")?.textContent ?? ""), null, { timeout: 20000 }).catch(() => {});
+      await sleep(500);
       const sel = await page.locator("[role=radiogroup][aria-label='Pilih cabang'] [aria-checked=true]").innerText();
-      check("checkout: cabang terdekat dipilih otomatis", sel.includes(far.name) && /Terdekat/.test(sel), sel.replace(/\s+/g, " "));
+      check("checkout: cabang terdekat yang tersedia dipilih otomatis", /Terdekat/.test(await farRadio.innerText()) && want.startsWith(sel.split("\n")[0].replace("Terdekat", "").trim()), `${sel.replace(/\s+/g, " ")} (diharapkan: ${want.slice(0, 20)})`);
       const summary = await page.locator("dl").innerText();
       check("checkout: ongkir dihitung dari cabang", /Ongkir\s*Rp/.test(summary), summary.replace(/\s+/g, " "));
       await page.screenshot({ path: `${out}/${cur}-390-4b-cabang.png` });
@@ -207,7 +222,7 @@ try {
     await page.reload();
     await sleep(1500);
     const notice = await page.locator("main").innerText();
-    check("tutup: beranda menjelaskan jam operasional dan pesan diproses besok", /Sedang tutup/.test(notice) && /diproses besok/.test(notice) && /09\.00 sampai 19\.00/.test(notice));
+    check("tutup: beranda menjelaskan jam operasional dan pesan diproses besok", /Sedang tutup/.test(notice) && /diproses besok/.test(notice) && notice.includes(`${data.schedule.open.replace(":", ".")} sampai ${data.schedule.close.replace(":", ".")}`));
     await page.screenshot({ path: `${out}/${cur}-390-6-tutup-beranda.png` });
     const item = plain ?? items.find((i) => i.available && i.opts.length === 0) ?? null;
     if (item) {

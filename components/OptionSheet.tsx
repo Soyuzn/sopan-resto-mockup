@@ -27,7 +27,7 @@ export default function OptionSheet() {
   const confirm = () => {
     if (!p || missing) return;
     const variant = chosen.map((c) => c.name).join(", ");
-    add({ id: variant ? `${p.id}|${variant}` : p.id, name: p.item.name, variant: variant || undefined, price: unit, image: p.item.image }, qty);
+    add({ id: variant ? `${p.id}|${variant}` : p.id, name: p.item.name, variant: variant || undefined, price: unit, image: p.item.image, branches: p.item.branches }, qty);
     close();
     setOpen(true);
   };

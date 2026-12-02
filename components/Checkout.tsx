@@ -43,13 +43,16 @@ export default function Checkout({
   restaurantAddress,
   branches,
   delivery,
+  dineIn = true,
 }: {
   restaurantName: string;
   restaurantAddress: string;
   branches?: Branch[];
   delivery?: Delivery;
+  dineIn?: boolean;
 }) {
-  const { lines, subtotal, discount, total, slug, base, clear, ready, setQty, schedule, status, warnClosed } = useCart();
+  const { lines, subtotal, discount, total, slug, base, clear, ready, setQty, schedule, status, warnClosed, branch: branchName, setBranch, allowedBranches } = useCart();
+  const types = dineIn ? TYPES : TYPES.filter((t) => t.id !== "Makan di tempat");
   const router = useRouter();
   const [form, setForm] = useState({ name: "", phone: "", type: TYPES[0].id, pin: "", address: "", addressDetail: "", note: "", payment: PAYMENTS[0].id });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -58,7 +61,8 @@ export default function Checkout({
 
   // With branches: distance (km) from the customer's pin to each branch, and which branch is chosen.
   const [geo, setGeo] = useState<{ state: "idle" | "loading" | "ok" | "fail"; km?: number[] }>({ state: "idle" });
-  const [branchIdx, setBranchIdx] = useState(0);
+  const branchIdx = Math.max(0, branches?.findIndex((b) => b.name === branchName) ?? 0);
+  const allowedKey = allowedBranches.join("|");
   useEffect(() => {
     if (!branches || form.type !== "Antar" || !form.pin) return;
     let live = true;
@@ -69,13 +73,19 @@ export default function Checkout({
         if (!pt) return setGeo({ state: "fail" });
         const km = branches.map((b) => roadKm(pt, b));
         setGeo({ state: "ok", km });
-        setBranchIdx(km.indexOf(Math.min(...km)));
       })
       .catch(() => live && setGeo({ state: "fail" }));
     return () => {
       live = false;
     };
   }, [form.pin, form.type, branches]);
+
+  // Nearest branch that sells everything in the cart becomes the chosen one.
+  useEffect(() => {
+    if (!branches || geo.state !== "ok" || !geo.km) return;
+    const ok = branches.map((b, i) => i).filter((i) => allowedKey.split("|").includes(branches[i].name));
+    if (ok.length) setBranch(branches[ok.reduce((a, i) => (geo.km![i] < geo.km![a] ? i : a), ok[0])].name);
+  }, [geo, allowedKey, branches, setBranch]);
 
   // Second warning (the first is on add to cart): the order form itself, when the shop is closed.
   useEffect(() => {
@@ -139,8 +149,8 @@ export default function Checkout({
       <div className="flex flex-col gap-4">
         <Reveal className={card}>
           <h2 className={sectionLabel}>Cara terima pesanan</h2>
-          <div role="radiogroup" aria-label="Tipe pesanan" className="grid gap-2 sm:grid-cols-3">
-            {TYPES.map(({ id, hint: baseHint, Icon }) => {
+          <div role="radiogroup" aria-label="Tipe pesanan" className={`grid gap-2 ${types.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+            {types.map(({ id, hint: baseHint, Icon }) => {
               const hint = branches && id === "Antar" ? "Ongkir dari cabang terdekat" : baseHint;
               return (
               <button
@@ -202,8 +212,9 @@ export default function Checkout({
                   type="button"
                   role="radio"
                   aria-checked={branchIdx === i}
-                  onClick={() => setBranchIdx(i)}
-                  className={`press flex items-start justify-between gap-3 border px-4 py-3 text-left transition-colors ${branchIdx === i ? "border-brand bg-brand/10" : "border-line bg-page hover:border-muted"}`}
+                  disabled={!allowedBranches.includes(b.name)}
+                  onClick={() => setBranch(b.name)}
+                  className={`press flex items-start justify-between gap-3 border px-4 py-3 text-left transition-colors disabled:opacity-50 ${branchIdx === i ? "border-brand bg-brand/10" : "border-line bg-page hover:border-muted"}`}
                 >
                   <span>
                     <span className="block text-sm font-bold">
@@ -211,6 +222,7 @@ export default function Checkout({
                       {form.type === "Antar" && nearest === i && <span className="ml-2 bg-brand px-1.5 py-0.5 text-[11px] text-onbrand">Terdekat</span>}
                     </span>
                     <span className="block text-xs text-muted">{b.address}</span>
+                    {!allowedBranches.includes(b.name) && <span className="mt-1 block text-xs font-semibold">Ada menu di keranjangmu yang tidak tersedia di cabang ini.</span>}
                   </span>
                   {form.type === "Antar" && geo.state === "ok" && geo.km && (
                     <span className="shrink-0 text-right text-xs">

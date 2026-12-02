@@ -25,13 +25,13 @@ export default async function TemplateLayout({ children, params }: Props) {
   const r = getRestaurant(slug);
   const templates = r ? templatesOf(r) : [];
   if (!r || !templates.includes(template as Template)) notFound();
-  const theme = { "--ds-brand": r.brandColor, "--ds-onbrand": onBrand(r.brandColor) } as React.CSSProperties;
+  const theme = { "--ds-brand": r.brandColor, "--ds-onbrand": onBrand(r.brandColor), ...(r.accentColor && { "--ds-accent": r.accentColor }) } as React.CSSProperties;
   return (
     // data-template switches the token set in globals.css (:root:has([data-template=...])).
     <div style={theme} data-template={template} className="min-h-dvh bg-page text-ink">
       <DemoBanner name={r.name} slug={r.slug} current={template as Template} templates={templates} />
       {/* Cart is keyed by slug, so switching template keeps what's in it. */}
-      <CartProvider slug={r.slug} base={`/r/${r.slug}/${template}`} promo={r.promo} schedule={r.schedule} autoShipping={!!r.branches}>
+      <CartProvider slug={r.slug} base={`/r/${r.slug}/${template}`} promo={r.promo} schedule={r.schedule} autoShipping={!!r.branches} branchNames={r.branches?.map((b) => b.name)}>
         {children}
         <ClosedDialog />
       </CartProvider>

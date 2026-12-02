@@ -10,23 +10,25 @@ import { btnPrimary, btnSecondary } from "./ui";
 // Simple, editorial and playful follow their reference frames (3893:1575, 3893:1204, 3893:462).
 // Tambah opens the option sheet when the dish has options, otherwise adds and opens the cart.
 export default function DishCard({ id, item, options, template, crumb }: { id: string; item: MenuItem; options: OptionGroup[]; template: Template; crumb: string }) {
-  const { countOf, add, setOpen, setPicking } = useCart();
+  const { countOf, add, setOpen, setPicking, branch } = useCart();
   const n = countOf(id);
+  // Sold only at other branches than the one picked on the landing page.
+  const elsewhere = item.branches && branch && !item.branches.includes(branch) ? item.branches.join(" dan ") : null;
   const onAdd = () => {
     if (options.length) return setPicking({ id, item, options });
-    add({ id, name: item.name, price: item.price, image: item.image });
+    add({ id, name: item.name, price: item.price, image: item.image, branches: item.branches });
     setOpen(true);
   };
 
   const button = (extra: string) => (
     <button
       type="button"
-      disabled={!item.available}
+      disabled={!item.available || !!elsewhere}
       onClick={onAdd}
       className={`${template === "luxury" || template === "editorial" ? btnSecondary : btnPrimary} press relative ${extra}`}
-      aria-label={item.available ? `Tambah ${item.name}${n ? `, ${n} di keranjang` : ""}` : `${item.name} habis`}
+      aria-label={!item.available ? `${item.name} habis` : elsewhere ? `${item.name} hanya di ${elsewhere}` : `Tambah ${item.name}${n ? `, ${n} di keranjang` : ""}`}
     >
-      {item.available ? "+ Tambah" : "Habis"}
+      {!item.available ? "Habis" : elsewhere ? `Hanya di ${elsewhere}` : "+ Tambah"}
       {n > 0 && (
         <span key={n} className="bump absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full border-2 border-page bg-ink text-xs text-page">
           {n}

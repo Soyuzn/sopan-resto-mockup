@@ -19,7 +19,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ slu
   return (
     <>
       <div className="relative">
-        <Header name={r.name} logo={r.logo} template={template} overlay={template === "editorial"} place={r.city} />
+        <Header name={r.name} logo={r.logo} plainLogo={r.logoPlain} template={template} overlay={template === "editorial"} place={r.city} />
         <Hero r={r} template={template} />
       </div>
       <main>

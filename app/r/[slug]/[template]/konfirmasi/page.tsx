@@ -11,7 +11,7 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ s
   if (!r) notFound();
   return (
     <>
-      <Header name={r.name} logo={r.logo} template={p.template as Template} />
+      <Header name={r.name} logo={r.logo} plainLogo={r.logoPlain} template={p.template as Template} />
       <main className="mx-auto max-w-[640px] px-4 py-6 md:py-12">
         <Confirmation restaurant={r.name} whatsapp={r.whatsapp} />
       </main>
