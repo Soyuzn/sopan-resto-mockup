@@ -10,10 +10,13 @@ import { btnPrimary, btnSecondary } from "./ui";
 // Simple, editorial and playful follow their reference frames (3893:1575, 3893:1204, 3893:462).
 // Tambah opens the option sheet when the dish has options, otherwise adds and opens the cart.
 export default function DishCard({ id, item, options, template, crumb }: { id: string; item: MenuItem; options: OptionGroup[]; template: Template; crumb: string }) {
-  const { countOf, add, setOpen, setPicking, branch } = useCart();
+  const { countOf, add, setOpen, setPicking, branch, clashes } = useCart();
   const n = countOf(id);
   // Sold only at other branches than the one picked on the landing page.
   const elsewhere = item.branches && branch && !item.branches.includes(branch) ? item.branches.join(" dan ") : null;
+  // Cart already holds menus of another branch; menus of different branches never share a cart.
+  const clash = !elsewhere && clashes(item.branches);
+  const note = clash && <p className="mt-2 text-xs leading-4 text-card-muted">Keranjangmu berisi menu dari cabang lain. Hapus dulu untuk pesan menu ini.</p>;
   const onAdd = () => {
     if (options.length) return setPicking({ id, item, options });
     if (add({ id, name: item.name, price: item.price, image: item.image, branches: item.branches })) setOpen(true);
@@ -22,12 +25,12 @@ export default function DishCard({ id, item, options, template, crumb }: { id: s
   const button = (extra: string) => (
     <button
       type="button"
-      disabled={!item.available || !!elsewhere}
+      disabled={!item.available || !!elsewhere || clash}
       onClick={onAdd}
       className={`${template === "luxury" || template === "editorial" ? btnSecondary : btnPrimary} press relative ${extra}`}
-      aria-label={!item.available ? `${item.name} habis` : elsewhere ? `${item.name} hanya di ${elsewhere}` : `Tambah ${item.name}${n ? `, ${n} di keranjang` : ""}`}
+      aria-label={!item.available ? `${item.name} habis` : elsewhere ? `${item.name} hanya di ${elsewhere}` : clash ? `${item.name} beda cabang dengan isi keranjang` : `Tambah ${item.name}${n ? `, ${n} di keranjang` : ""}`}
     >
-      {!item.available ? "Habis" : elsewhere ? `Hanya di ${elsewhere}` : "+ Tambah"}
+      {!item.available ? "Habis" : elsewhere ? `Hanya di ${elsewhere}` : clash ? "Beda cabang" : "+ Tambah"}
       {n > 0 && (
         <span key={n} className="bump absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full border-2 border-page bg-ink text-xs text-page">
           {n}
@@ -50,6 +53,7 @@ export default function DishCard({ id, item, options, template, crumb }: { id: s
           <p className="text-[15px] font-bold text-brand md:text-base">{rupiah(item.price)}</p>
           {button("w-full md:w-[116px]")}
         </div>
+        {note}
       </article>
     );
   }
@@ -69,6 +73,7 @@ export default function DishCard({ id, item, options, template, crumb }: { id: s
           <p className="font-mono text-[15px]">{rupiah(item.price)}</p>
           {button("w-[116px]")}
         </div>
+        {note}
       </article>
     );
   }
@@ -87,6 +92,7 @@ export default function DishCard({ id, item, options, template, crumb }: { id: s
             <p className="text-[15px] font-bold text-accent md:text-lg">{rupiah(item.price)}</p>
             {button("w-full md:w-[116px]")}
           </div>
+          {note}
         </div>
       </article>
     );
@@ -106,6 +112,7 @@ export default function DishCard({ id, item, options, template, crumb }: { id: s
             <p className="text-[15px] font-extrabold md:text-lg">{rupiah(item.price)}</p>
             {button("w-full md:w-[116px]")}
           </div>
+          {note}
         </div>
       </article>
     );
@@ -130,6 +137,7 @@ export default function DishCard({ id, item, options, template, crumb }: { id: s
           </p>
           {button("w-[104px] md:w-[116px]")}
         </div>
+        {note}
       </div>
     </article>
   );

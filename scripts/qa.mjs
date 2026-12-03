@@ -102,6 +102,30 @@ try {
       await sleep(300);
     }
 
+    // Menus of different branch sets never share a cart: once the cart has one, the other's button is greyed out.
+    if (data.branches) {
+      const set = (i) => (i.branches ?? data.branches.map((b) => b.name)).join(",");
+      const first = items.find((i) => i.available);
+      const odd = items.find((i) => i.available && set(i) !== set(first));
+      if (first && odd) {
+        await page.evaluate(() => document.querySelector("dialog[open]")?.close());
+        await page.evaluate(([k]) => localStorage.removeItem(k), [`sopan-cart:${slug}`]);
+        await page.reload();
+        await sleep(1200);
+        await page.getByRole("button", { name: new RegExp(`^Tambah ${esc(first.name)}`) }).first().click();
+        await sleep(500);
+        await page.keyboard.press("Escape");
+        await sleep(300);
+        const btn = page.getByRole("button", { name: new RegExp(`^${esc(odd.name)} beda cabang`) }).first();
+        const note = await page.getByText("Keranjangmu berisi menu dari cabang lain").count();
+        check("cabang: menu beda cabang abu-abu saat keranjang berisi cabang lain", (await btn.count()) === 1 && (await btn.isDisabled()) && note > 0, `${first.name} lalu ${odd.name}`);
+        await page.screenshot({ path: `${out}/${cur}-390-2b-beda-cabang.png` });
+        await page.evaluate(([k]) => localStorage.removeItem(k), [`sopan-cart:${slug}`]);
+        await page.reload();
+        await sleep(1200);
+      }
+    }
+
     if (plain) {
       await tambah(plain.name).click();
       await sleep(600);
@@ -110,6 +134,12 @@ try {
       await sleep(300);
     } else check("menu tanpa opsi langsung membuka keranjang", true, "dilewati: semua menu punya opsi");
 
+    if (withOpts && data.branches && (plain?.branches ?? []).join() !== (withOpts.branches ?? []).join()) {
+      // Different branch than the menu just added: start from an empty cart so its button is enabled.
+      await page.evaluate(([k]) => localStorage.removeItem(k), [`sopan-cart:${slug}`]);
+      await page.reload();
+      await sleep(1200);
+    }
     if (withOpts) {
       await tambah(withOpts.name).click();
       await sleep(600);
@@ -120,19 +150,11 @@ try {
       await page.screenshot({ path: `${out}/${cur}-390-2-opsi.png` });
       await add.click();
       await sleep(600);
-      // Menus of different branch sets never share a cart: a pop up lists the blocking lines to remove.
-      if ((await dialog()) === "Menu beda cabang") {
-        const txt = await page.locator("[data-blocking]").innerText();
-        check("cabang: pop up menu beda cabang menyebut menu yang menghalangi", !!plain && txt.includes(plain.name), txt.replace(/\n/g, " / "));
-        await page.getByRole("button", { name: "Hapus dan tambah" }).click();
-        await sleep(600);
-        const left = await page.locator("dialog[open]").innerText().catch(() => "");
-        check("cabang: setelah hapus, menu yang menghalangi keluar dari keranjang", !plain || !left.includes(plain.name));
-      }
       const cart = await page.locator("dialog[open]").innerText().catch(() => "");
       const variant = withOpts.opts.filter((g) => g.required).map((g) => g.choices[0].name).join(", ");
       check("setelah pilih opsi, keranjang terbuka dengan varian", (await dialog()) === "Keranjang" && (!variant || cart.includes(variant)), variant);
     } else check("menu dengan opsi membuka sheet opsi", true, "dilewati: tidak ada menu dengan opsi");
+
 
     if ((await dialog()) !== "Keranjang") {
       await page.locator("header button").click();

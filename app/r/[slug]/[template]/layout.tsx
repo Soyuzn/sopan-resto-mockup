@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ClosedDialog from "@/components/ClosedDialog";
-import BranchDialog from "@/components/BranchDialog";
 import DemoBanner from "@/components/DemoBanner";
 import { CartProvider } from "@/lib/cart";
 import { onBrand, type Template } from "@/lib/format";
@@ -35,7 +34,6 @@ export default async function TemplateLayout({ children, params }: Props) {
       <CartProvider slug={r.slug} base={`/r/${r.slug}/${template}`} promo={r.promo} schedule={r.schedule} autoShipping={!!r.branches} branchNames={r.branches?.map((b) => b.name)}>
         {children}
         <ClosedDialog />
-        <BranchDialog />
       </CartProvider>
     </div>
   );
