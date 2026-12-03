@@ -56,8 +56,12 @@ type Cart = {
   setBranch: (name: string) => void;
   branchNames: string[];
   allowedBranches: string[];
+  // Item refused because its branches differ from the cart's; shown in BranchDialog.
+  conflict: { line: Omit<CartLine, "qty">; qty: number; blocking: CartLine[] } | null;
+  resolveConflict: (replace: boolean) => void;
   countOf: (itemId: string) => number;
-  add: (line: Omit<CartLine, "qty">, qty?: number) => void;
+  // False when refused (branch conflict); callers then skip opening the cart.
+  add: (line: Omit<CartLine, "qty">, qty?: number) => boolean;
   setQty: (id: string, qty: number) => void;
   clear: () => void;
   open: boolean;
@@ -137,6 +141,12 @@ export function CartProvider({
   }, [branchKey, branch, loaded]);
   const allowedBranches = branchNames.filter((b) => lines.every((l) => !l.branches || l.branches.includes(b)));
 
+  // Menus sold at different branch sets never share one cart (e.g. Cipete-only sop vs brisket at both).
+  const branchSet = (l: { branches?: string[] }) => (l.branches ?? branchNames).join(",");
+  const [conflict, setConflict] = useState<Cart["conflict"]>(null);
+  const put = (line: Omit<CartLine, "qty">, qty: number, ls: CartLine[]) =>
+    ls.some((l) => l.id === line.id) ? ls.map((l) => (l.id === line.id ? { ...l, qty: l.qty + qty } : l)) : [...ls, { ...line, qty }];
+
   const setQty = (id: string, qty: number) =>
     setLines((ls) => (qty <= 0 ? ls.filter((l) => l.id !== id) : ls.map((l) => (l.id === id ? { ...l, qty } : l))));
 
@@ -174,12 +184,26 @@ export function CartProvider({
     setBranch,
     branchNames,
     allowedBranches,
+    conflict,
+    resolveConflict: (replace) => {
+      if (replace && conflict) {
+        const { line, qty, blocking } = conflict;
+        setLines((ls) => put(line, qty, ls.filter((l) => !blocking.some((b) => b.id === l.id))));
+        if (branch && line.branches && !line.branches.includes(branch)) setBranch(line.branches[0]);
+        setOpen(true);
+      }
+      setConflict(null);
+    },
     countOf: (itemId) => lines.filter((l) => l.id === itemId || l.id.startsWith(`${itemId}|`)).reduce((n, l) => n + l.qty, 0),
     add: (line, qty = 1) => {
+      const blocking = branchNames.length > 1 ? lines.filter((l) => branchSet(l) !== branchSet(line)) : [];
+      if (blocking.length) {
+        setConflict({ line, qty, blocking });
+        return false;
+      }
       warnClosed("cart");
-      setLines((ls) =>
-        ls.some((l) => l.id === line.id) ? ls.map((l) => (l.id === line.id ? { ...l, qty: l.qty + qty } : l)) : [...ls, { ...line, qty }],
-      );
+      setLines((ls) => put(line, qty, ls));
+      return true;
     },
     setQty,
     clear: () => setLines([]),

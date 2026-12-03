@@ -120,6 +120,15 @@ try {
       await page.screenshot({ path: `${out}/${cur}-390-2-opsi.png` });
       await add.click();
       await sleep(600);
+      // Menus of different branch sets never share a cart: a pop up lists the blocking lines to remove.
+      if ((await dialog()) === "Menu beda cabang") {
+        const txt = await page.locator("[data-blocking]").innerText();
+        check("cabang: pop up menu beda cabang menyebut menu yang menghalangi", !!plain && txt.includes(plain.name), txt.replace(/\n/g, " / "));
+        await page.getByRole("button", { name: "Hapus dan tambah" }).click();
+        await sleep(600);
+        const left = await page.locator("dialog[open]").innerText().catch(() => "");
+        check("cabang: setelah hapus, menu yang menghalangi keluar dari keranjang", !plain || !left.includes(plain.name));
+      }
       const cart = await page.locator("dialog[open]").innerText().catch(() => "");
       const variant = withOpts.opts.filter((g) => g.required).map((g) => g.choices[0].name).join(", ");
       check("setelah pilih opsi, keranjang terbuka dengan varian", (await dialog()) === "Keranjang" && (!variant || cart.includes(variant)), variant);

@@ -16,8 +16,7 @@ export default function DishCard({ id, item, options, template, crumb }: { id: s
   const elsewhere = item.branches && branch && !item.branches.includes(branch) ? item.branches.join(" dan ") : null;
   const onAdd = () => {
     if (options.length) return setPicking({ id, item, options });
-    add({ id, name: item.name, price: item.price, image: item.image, branches: item.branches });
-    setOpen(true);
+    if (add({ id, name: item.name, price: item.price, image: item.image, branches: item.branches })) setOpen(true);
   };
 
   const button = (extra: string) => (
