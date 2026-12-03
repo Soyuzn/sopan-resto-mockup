@@ -102,28 +102,31 @@ try {
       await sleep(300);
     }
 
-    // Menus of different branch sets never share a cart: once the cart has one, the other's button is greyed out.
-    if (data.branches) {
-      const set = (i) => (i.branches ?? data.branches.map((b) => b.name)).join(",");
-      const first = items.find((i) => i.available);
-      const odd = items.find((i) => i.available && set(i) !== set(first));
-      if (first && odd) {
-        await page.evaluate(() => document.querySelector("dialog[open]")?.close());
-        await page.evaluate(([k]) => localStorage.removeItem(k), [`sopan-cart:${slug}`]);
-        await page.reload();
-        await sleep(1200);
-        await page.getByRole("button", { name: new RegExp(`^Tambah ${esc(first.name)}`) }).first().click();
-        await sleep(500);
-        await page.keyboard.press("Escape");
-        await sleep(300);
-        const btn = page.getByRole("button", { name: new RegExp(`^${esc(odd.name)} beda cabang`) }).first();
-        const note = await page.getByText("Keranjangmu berisi menu dari cabang lain").count();
-        check("cabang: menu beda cabang abu-abu saat keranjang berisi cabang lain", (await btn.count()) === 1 && (await btn.isDisabled()) && note > 0, `${first.name} lalu ${odd.name}`);
-        await page.screenshot({ path: `${out}/${cur}-390-2b-beda-cabang.png` });
-        await page.evaluate(([k]) => localStorage.removeItem(k), [`sopan-cart:${slug}`]);
-        await page.reload();
-        await sleep(1200);
-      }
+    // Switching to a branch that doesn't sell a cart line asks first: Batal keeps the branch, the other removes it and switches.
+    if (other) {
+      const picker = page.locator("[aria-label='Cabang pesanan']");
+      const cartKey = `sopan-cart:${slug}`;
+      await page.evaluate(([k, l]) => localStorage.setItem(k, JSON.stringify([l])), [cartKey, { id: "qa-local", name: local.name, price: local.price, image: local.image, qty: 1, branches: local.branches }]);
+      await page.reload();
+      await sleep(1200);
+      await picker.getByRole("radio", { name: other.name }).click();
+      await sleep(500);
+      const txt = await page.locator("[data-blocking]").innerText().catch(() => "");
+      check("cabang: pindah cabang memunculkan pop up menu yang tidak tersedia", (await dialog()) === "Pindah cabang" && txt.includes(local.name), txt.replace(/\n/g, " "));
+      await page.screenshot({ path: `${out}/${cur}-390-2b-pindah-cabang.png` });
+      await page.getByRole("button", { name: "Batal" }).click();
+      await sleep(400);
+      const stay = await picker.getByRole("radio", { name: local.branches[0] }).getAttribute("aria-checked");
+      check("cabang: Batal tidak jadi pindah cabang", stay === "true" && (await page.evaluate((k) => localStorage.getItem(k), cartKey)).includes(local.name));
+      await picker.getByRole("radio", { name: other.name }).click();
+      await sleep(500);
+      await page.getByRole("button", { name: "Hapus dan pindah" }).click();
+      await sleep(400);
+      const moved = await picker.getByRole("radio", { name: other.name }).getAttribute("aria-checked");
+      check("cabang: Hapus dan pindah menghapus menu dan pindah cabang", moved === "true" && !(await page.evaluate((k) => localStorage.getItem(k), cartKey)).includes(local.name));
+      await page.evaluate(([k, bk, b]) => (localStorage.removeItem(k), localStorage.setItem(bk, b)), [cartKey, `sopan-branch:${slug}`, local.branches[0]]);
+      await page.reload();
+      await sleep(1200);
     }
 
     if (plain) {
@@ -134,12 +137,6 @@ try {
       await sleep(300);
     } else check("menu tanpa opsi langsung membuka keranjang", true, "dilewati: semua menu punya opsi");
 
-    if (withOpts && data.branches && (plain?.branches ?? []).join() !== (withOpts.branches ?? []).join()) {
-      // Different branch than the menu just added: start from an empty cart so its button is enabled.
-      await page.evaluate(([k]) => localStorage.removeItem(k), [`sopan-cart:${slug}`]);
-      await page.reload();
-      await sleep(1200);
-    }
     if (withOpts) {
       await tambah(withOpts.name).click();
       await sleep(600);

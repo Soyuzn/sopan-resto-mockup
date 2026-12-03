@@ -51,7 +51,7 @@ export default function Checkout({
   delivery?: Delivery;
   dineIn?: boolean;
 }) {
-  const { lines, subtotal, discount, total, slug, base, clear, ready, setQty, schedule, status, warnClosed, branch: branchName, setBranch, allowedBranches } = useCart();
+  const { lines, subtotal, discount, total, slug, base, clear, ready, setQty, schedule, status, warnClosed, branch: branchName, setBranch, requestBranch, allowedBranches } = useCart();
   const types = dineIn ? TYPES : TYPES.filter((t) => t.id !== "Makan di tempat");
   const router = useRouter();
   const [form, setForm] = useState({ name: "", phone: "", type: TYPES[0].id, pin: "", address: "", addressDetail: "", note: "", payment: PAYMENTS[0].id });
@@ -212,8 +212,7 @@ export default function Checkout({
                   type="button"
                   role="radio"
                   aria-checked={branchIdx === i}
-                  disabled={!allowedBranches.includes(b.name)}
-                  onClick={() => setBranch(b.name)}
+                  onClick={() => requestBranch(b.name)}
                   className={`press flex items-start justify-between gap-3 border px-4 py-3 text-left transition-colors disabled:opacity-50 ${branchIdx === i ? "border-brand bg-brand/10" : "border-line bg-page hover:border-muted"}`}
                 >
                   <span>

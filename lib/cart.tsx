@@ -56,10 +56,12 @@ type Cart = {
   setBranch: (name: string) => void;
   branchNames: string[];
   allowedBranches: string[];
-  // True when the cart holds menus of another branch set; such a menu can't join this cart.
-  clashes: (branches?: string[]) => boolean;
+  // Switching to a branch that doesn't sell some cart lines asks first (BranchDialog): cancel, or remove them and switch.
+  requestBranch: (name: string) => void;
+  switching: { branch: string; blocking: CartLine[] } | null;
+  resolveSwitch: (confirm: boolean) => void;
   countOf: (itemId: string) => number;
-  // False when refused (menu of another branch, see clashes); callers then skip opening the cart.
+  // False when refused (not sold at the chosen branch); callers then skip opening the cart.
   add: (line: Omit<CartLine, "qty">, qty?: number) => boolean;
   setQty: (id: string, qty: number) => void;
   clear: () => void;
@@ -140,9 +142,8 @@ export function CartProvider({
   }, [branchKey, branch, loaded]);
   const allowedBranches = branchNames.filter((b) => lines.every((l) => !l.branches || l.branches.includes(b)));
 
-  // Menus sold at different branch sets never share one cart (e.g. Cipete-only sop vs brisket at both).
-  const branchSet = (l: { branches?: string[] }) => (l.branches ?? branchNames).join(",");
-  const clashes = (branches?: string[]) => branchNames.length > 1 && lines.some((l) => branchSet(l) !== branchSet({ branches }));
+  const soldAt = (l: { branches?: string[] }, b: string) => !l.branches || l.branches.includes(b);
+  const [switching, setSwitching] = useState<Cart["switching"]>(null);
   const put = (line: Omit<CartLine, "qty">, qty: number, ls: CartLine[]) =>
     ls.some((l) => l.id === line.id) ? ls.map((l) => (l.id === line.id ? { ...l, qty: l.qty + qty } : l)) : [...ls, { ...line, qty }];
 
@@ -183,10 +184,23 @@ export function CartProvider({
     setBranch,
     branchNames,
     allowedBranches,
-    clashes,
+    requestBranch: (name) => {
+      const blocking = lines.filter((l) => !soldAt(l, name));
+      if (blocking.length) setSwitching({ branch: name, blocking });
+      else setBranch(name);
+    },
+    switching,
+    resolveSwitch: (confirm) => {
+      if (confirm && switching) {
+        setLines((ls) => ls.filter((l) => soldAt(l, switching.branch)));
+        setBranch(switching.branch);
+      }
+      setSwitching(null);
+    },
     countOf: (itemId) => lines.filter((l) => l.id === itemId || l.id.startsWith(`${itemId}|`)).reduce((n, l) => n + l.qty, 0),
     add: (line, qty = 1) => {
-      if (clashes(line.branches)) return false;
+      // Menus follow the chosen branch; DishCard already disables the others, this is the safety net.
+      if (branch && !soldAt(line, branch)) return false;
       warnClosed("cart");
       setLines((ls) => put(line, qty, ls));
       return true;
