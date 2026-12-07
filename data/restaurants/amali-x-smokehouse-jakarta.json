@@ -21,14 +21,14 @@
           "name": "Smoked Brisket 500 gr",
           "description": "Brisket ala Texas, bumbu garam lada, diasap 14 jam sampai empuk.",
           "price": 290000,
-          "image": "/restaurants/amali-x-smokehouse-jakarta/brisket-500.webp",
+          "image": "/restaurants/amali-x-smokehouse-jakarta/brisket-1kg.webp",
           "available": true
         },
         {
           "name": "Smoked Brisket 1 kg",
           "description": "Ukuran keluarga, diasap 14 jam. Tinggal dihangatkan.",
           "price": 570000,
-          "image": "/restaurants/amali-x-smokehouse-jakarta/brisket-1kg.webp",
+          "image": "/restaurants/amali-x-smokehouse-jakarta/brisket-500.webp",
           "available": true
         }
       ]
